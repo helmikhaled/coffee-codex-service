@@ -117,6 +117,29 @@ public sealed class AccountDeletionTest : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Delete_ThatLeavesARecipe_KeepsThePhotosEveryoneSees_NotTheOnesThatWait()
+    {
+        var added = await UseAsync((IPhotoService photos) => photos.AddAsync("ali", Jpeg, default));
+        var shown = Guid.Empty;
+        await _app.Catalogue.ChangeRecipeAsync(
+            _recipe,
+            recipe =>
+            {
+                shown = Assert.Single(recipe.Images).Id;
+                recipe.ReplaceImages([new(added, $"/photos/{added}", null, false, _ali)]);
+                return Task.FromResult(true);
+            },
+            default);
+
+        await DeleteAsync(keepRecipes: true);
+
+        var kept = (await _app.Catalogue.Recipes.RefreshAsync(default))[_recipe].Value;
+        Assert.Null(kept.EarlierImages);
+        Assert.Equal((shown, null), (Assert.Single(kept.Images).Id, kept.Images[0].UploadedBy));
+        Assert.Equal(Catalogue.Key(shown), Assert.Single(await _app.PhotoFileNamesAsync()));
+    }
+
+    [Fact]
     public async Task Delete_AgainOrForAStranger_DoesNothing_AndANewSignInStartsEmpty()
     {
         await DeleteAsync(keepRecipes: false);

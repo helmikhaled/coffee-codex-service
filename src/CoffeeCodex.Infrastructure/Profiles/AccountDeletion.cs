@@ -44,7 +44,7 @@ internal sealed class AccountDeletion(
     {
         var own = (await catalogue.Recipes.RefreshAsync(cancellationToken)).Values
             .Select(row => row.Value)
-            .Where(recipe => recipe.OwnerProfileId == id || recipe.Images.Exists(image => image.UploadedBy == id))
+            .Where(recipe => recipe.OwnerProfileId == id || recipe.GetAllImages().Exists(image => image.UploadedBy == id))
             .Select(recipe => recipe.Id)
             .ToList();
         foreach (var recipeId in own)
@@ -54,29 +54,33 @@ internal sealed class AccountDeletion(
                 recipeId,
                 recipe =>
                 {
-                    var before = recipe.Images;
+                    var before = recipe.GetAllImages();
                     if (recipe.OwnerProfileId != id)
                     {
                         // A moderator's photo on someone else's recipe belongs to the recipe.
-                        recipe.Images = recipe.Images.ConvertAll(image => image.UploadedBy == id ? image with { UploadedBy = null } : image);
+                        recipe.Images = recipe.Images.ConvertAll(WithoutUploader);
+                        recipe.EarlierImages = recipe.EarlierImages?.ConvertAll(WithoutUploader);
                     }
                     else if (keepLive && recipe.Status == RecipeStatus.Live)
                     {
                         recipe.OwnerProfileId = Guid.Empty;
                         recipe.Author = new Author(Guid.Empty, FormerMember, null);
-                        recipe.Images = recipe.Images.FindAll(image => image.IsApproved).ConvertAll(image => image with { UploadedBy = null });
+                        recipe.Images = recipe.GetShownImages().ConvertAll(image => image with { UploadedBy = null });
+                        recipe.EarlierImages = null;
                     }
                     else
                     {
                         Empty(recipe);
                     }
 
-                    removed = before.ExceptBy(recipe.Images.Select(image => image.Id), image => image.Id).ToList();
+                    removed = before.ExceptBy(recipe.GetAllImages().Select(image => image.Id), image => image.Id).ToList();
                     return Task.FromResult(true);
                 },
                 cancellationToken);
             await photoFiles.DeleteAsync(removed.Select(image => image.Id), cancellationToken);
         }
+
+        RecipeImage WithoutUploader(RecipeImage image) => image.UploadedBy == id ? image with { UploadedBy = null } : image;
     }
 
     /// <summary>The empty row stays, as remixes and other people's cups point to it.</summary>
@@ -93,6 +97,7 @@ internal sealed class AccountDeletion(
         recipe.Ingredients = [];
         recipe.Steps = [];
         recipe.Images = [];
+        recipe.EarlierImages = null;
         recipe.Tags = [];
     }
 
@@ -136,7 +141,7 @@ internal sealed class AccountDeletion(
             var partition = Catalogue.Key(id);
             var rows = await storage.ListAsync(Tables.Members, partition, cancellationToken);
             var onRecipes = (await catalogue.Recipes.RefreshAsync(cancellationToken)).Values
-                .SelectMany(row => row.Value.Images)
+                .SelectMany(row => row.Value.GetAllImages())
                 .Select(image => image.Id)
                 .ToHashSet();
             var photos = rows.Where(row => row.RowKey.StartsWith(Members.PhotoPrefix, StringComparison.Ordinal))
