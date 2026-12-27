@@ -187,6 +187,21 @@ public sealed class RecipeServiceTest : IAsyncLifetime
         Assert.Equal((5, 5), (recipes.DistinctBy(recipe => recipe.Slug).Count(), recipes.DistinctBy(recipe => recipe.DisplayOrder).Count()));
     }
 
+    [Theory]
+    [InlineData(ProfileRole.Moderator)]
+    [InlineData(ProfileRole.Admin)]
+    public async Task Create_ByAModeratorOrAdmin_GoesOnPastFiveADay(ProfileRole role)
+    {
+        await _app.AddPersonAsync("adder", _clock.Now.UtcDateTime, role);
+
+        for (var i = 0; i < 7; i++)
+        {
+            await CreateAsync("adder");
+        }
+
+        Assert.Equal(7, (await UseAsync(recipes => recipes.GetOwnAsync("adder", default))).Count);
+    }
+
     [Fact]
     public async Task Remix_LinksToTheOriginal_WhileThatIsLive()
     {

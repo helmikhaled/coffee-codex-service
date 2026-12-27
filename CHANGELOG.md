@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.2
+
+### Fixed
+
+- Moderators and admins can add more than 10 places and 5 recipes a day
+
 ## 1.0.1
 
 ### Fixed
