@@ -56,7 +56,7 @@ public sealed class GetRecipeDetailHandlerTest
             new BrewSpecsDto(18m, 36m, null, 250, DifficultyLevel.Beginner, 5),
             [new IngredientDto("Espresso", 18m, "g", 1)],
             [new StepDto(1, "Pull espresso.")],
-            [new ImageDto("https://cdn.example.com/espresso-tonic.jpg", "Hero", 1)],
+            [new ImageDto(Guid.NewGuid(), "https://cdn.example.com/espresso-tonic.jpg", "Hero", 1)],
             ["citrus", "sparkling"]);
 
     private sealed class FakeRecipeDetailReader(Func<GetRecipeDetailQuery, RecipeDetailDto?> selector)

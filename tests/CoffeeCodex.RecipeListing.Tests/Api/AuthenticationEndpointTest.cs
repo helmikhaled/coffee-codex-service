@@ -58,12 +58,26 @@ public sealed class AuthenticationEndpointTest : IClassFixture<AuthenticationApi
     }
 
     [Fact]
-    public async Task GetAuthCheck_WhenTokenIsValid_ReturnsNoContent()
+    public async Task GetAuthCheck_WhenPersonIsAdmin_ReturnsNoContent()
     {
-        using var request = CreateRequest(AuthTestTokenFactory.CreateToken());
+        var token = AuthTestTokenFactory.CreateToken();
+        using var signIn = new HttpRequestMessage(HttpMethod.Get, "/me");
+        signIn.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        using var signInResponse = await _httpClient.SendAsync(signIn);
+
+        using var request = CreateRequest(token);
         using var response = await _httpClient.SendAsync(request);
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAuthCheck_WhenPersonIsNotAdmin_ReturnsForbidden()
+    {
+        using var request = CreateRequest(AuthTestTokenFactory.CreateToken(subject: "auth0|someone-else"));
+        using var response = await _httpClient.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
     private static HttpRequestMessage CreateRequest(string token)

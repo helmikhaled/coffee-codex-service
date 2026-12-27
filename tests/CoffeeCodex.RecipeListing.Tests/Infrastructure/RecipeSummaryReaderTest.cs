@@ -1,18 +1,14 @@
 using CoffeeCodex.Application.Recipes.Queries.GetRecipes;
-using CoffeeCodex.Infrastructure.Persistence;
 using CoffeeCodex.Infrastructure.Recipes;
-using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeCodex.RecipeListing.Tests.Infrastructure;
 
-public sealed class RecipeSummaryReaderTest
+public sealed class RecipeSummaryReaderTest(SeededRecipes seeded) : IClassFixture<SeededRecipes>
 {
     [Fact]
     public async Task GetRecipesAsync_ReturnsPagedResultsWithTotalCount()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(Page: 1, PageSize: 2));
 
@@ -25,9 +21,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_OrdersByDisplayOrderThenId()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(Page: 1, PageSize: 4));
 
@@ -42,9 +36,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_SelectsThumbnailFromPositionOne()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(Page: 1, PageSize: 4));
 
@@ -56,9 +48,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_ReturnsNullThumbnailWhenRecipeHasNoImage()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(Page: 1, PageSize: 4));
 
@@ -68,8 +58,8 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_ReturnsEmptySetWhenNoRecipesExist()
     {
-        await using var dbContext = CreateDbContext();
-        var reader = new RecipeSummaryReader(dbContext);
+        await using var app = await TestApp.StartAsync();
+        var reader = new RecipeReader(app.Catalogue);
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(Page: 1, PageSize: 12));
 
@@ -80,9 +70,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenCategoryFilterIsProvided_ReturnsOnlyMatchingCategory()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -97,9 +85,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenTagFilterIsProvided_ReturnsMatchingRecipes()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -114,9 +100,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenMultipleTagsAreProvided_UsesOrMatching()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -133,9 +117,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenCategoryAndTagFiltersAreCombined_AppliesAndSemantics()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -151,9 +133,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenFiltersAreApplied_PreservesPaginationAndTotalCount()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -171,9 +151,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenNoFilteredMatchesExist_ReturnsEmptyItemsAndZeroTotalCount()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -187,9 +165,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchMatchesTitle_ReturnsMatchingRecipes()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -204,9 +180,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchMatchesTag_ReturnsMatchingRecipes()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -221,9 +195,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchMatchesIngredient_ReturnsMatchingRecipes()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -238,9 +210,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchIsCaseInsensitive_ReturnsMatchingRecipes()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -257,9 +227,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchAndCategoryAreCombined_UsesAndSemantics()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -275,9 +243,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchAndTagAreCombined_UsesAndSemantics()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -293,9 +259,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchMatchesTitleAndIngredient_TitleMatchesArePrioritized()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -312,9 +276,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchIsApplied_PreservesPaginationAndTotalCount()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -329,9 +291,7 @@ public sealed class RecipeSummaryReaderTest
     [Fact]
     public async Task GetRecipesAsync_WhenSearchHasNoMatches_ReturnsEmptyItemsAndZeroTotalCount()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeSummaryReader(dbContext);
+        var reader = seeded.Reader;
 
         var response = await reader.GetRecipesAsync(new GetRecipesQuery(
             Page: 1,
@@ -340,14 +300,5 @@ public sealed class RecipeSummaryReaderTest
 
         Assert.Equal(0, response.TotalCount);
         Assert.Empty(response.Items);
-    }
-
-    private static CoffeeCodexDbContext CreateDbContext()
-    {
-        var options = new DbContextOptionsBuilder<CoffeeCodexDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        return new CoffeeCodexDbContext(options);
     }
 }

@@ -37,7 +37,7 @@ public sealed class AuthenticationConfigurationTest
     [Fact]
     public async Task CreateClient_WhenAuth0ConfigurationIsValid_BootsSuccessfully()
     {
-        await using var factory = new Api.RecipeListingApiFactory($"auth-config-valid-{Guid.NewGuid():N}");
+        await using var factory = new Api.RecipeListingApiFactory();
         using var client = factory.CreateClient();
         using var response = await client.GetAsync("/health");
 
@@ -50,7 +50,7 @@ internal sealed class InvalidAuthenticationConfigurationApiFactory : Api.RecipeL
     private readonly IReadOnlyDictionary<string, string?> _configurationOverrides;
 
     public InvalidAuthenticationConfigurationApiFactory(IReadOnlyDictionary<string, string?> configurationOverrides)
-        : base($"auth-config-invalid-{Guid.NewGuid():N}")
+        : base(seedData: false)
     {
         _configurationOverrides = configurationOverrides;
     }

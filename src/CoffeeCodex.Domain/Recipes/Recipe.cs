@@ -2,7 +2,10 @@ namespace CoffeeCodex.Domain.Recipes;
 
 public sealed class Recipe
 {
-    public Guid Id { get; set; }
+    public const int TastesLikeMaxLength = 100;
+    public const int MaxDrinks = 3;
+
+    public Guid Id { get; init; }
 
     public string Title { get; set; } = string.Empty;
 
@@ -12,25 +15,73 @@ public sealed class Recipe
 
     public string Slug { get; set; } = string.Empty;
 
-    public Guid AuthorId { get; set; }
-
+    /// <summary>Page views from before the relaunch.</summary>
     public int BrewCount { get; set; }
 
-    public int DisplayOrder { get; set; }
+    /// <summary>How many times people logged that they brewed it. Kept up to date from their cups.</summary>
+    public int HomeBrews { get; set; }
 
-    public DateTime CreatedAt { get; set; }
+    /// <summary>What people who brewed it give it, or null below 3 people. Kept up to date from their cups.</summary>
+    public decimal? CrowdScore { get; set; }
+
+    public int Raters { get; set; }
+
+    public int DisplayOrder { get; init; }
+
+    /// <summary>Null when the author has no account, and empty when they deleted it.</summary>
+    public Guid? OwnerProfileId { get; set; }
+
+    /// <summary>A drink people may know, such as one from a chain.</summary>
+    public string? TastesLike { get; set; }
+
+    /// <summary>The drinks that it makes, the main one first. When empty, the title says it.</summary>
+    public List<Guid> Drinks { get; set; } = [];
+
+    public Guid? RemixOfId { get; init; }
+
+    public RecipeStatus Status { get; set; } = RecipeStatus.Live;
+
+    /// <summary>Why a moderator rejected it, while it is rejected.</summary>
+    public string? RejectionReason { get; set; }
+
+    /// <summary>When a moderator last looked at it or changed it.</summary>
+    public DateTime? ReviewedAt { get; set; }
+
+    public DateTime CreatedAt { get; init; }
 
     public DateTime UpdatedAt { get; set; }
 
-    public Author Author { get; set; } = null!;
+    public Author Author { get; set; } = new(Guid.Empty, string.Empty, null);
 
     public RecipeBrewSpecs? BrewSpecs { get; set; }
 
-    public ICollection<RecipeIngredient> Ingredients { get; set; } = [];
+    /// <summary>In order.</summary>
+    public List<RecipeIngredient> Ingredients { get; set; } = [];
 
-    public ICollection<RecipeStep> Steps { get; set; } = [];
+    /// <summary>In order.</summary>
+    public List<string> Steps { get; set; } = [];
 
-    public ICollection<RecipeImage> Images { get; set; } = [];
+    /// <summary>The cover first.</summary>
+    public List<RecipeImage> Images { get; set; } = [];
 
-    public ICollection<RecipeTag> RecipeTags { get; set; } = [];
+    public List<string> Tags { get; set; } = [];
 }
+
+/// <summary>For a member, a copy of their name and picture that follows their profile.</summary>
+public sealed record Author(Guid Id, string Name, string? AvatarUrl);
+
+public sealed record RecipeIngredient(string Name, decimal QuantityValue, string Unit);
+
+public sealed record RecipeBrewSpecs(
+    decimal? CoffeeDoseInGrams,
+    decimal? CoffeeYieldInGrams,
+    int? MilkInMl,
+    int? CupSizeInMl,
+    DifficultyLevel Difficulty,
+    int TimeInMinutes);
+
+/// <param name="Id">Also the id of the photo, unless it is on another site.</param>
+/// <param name="Url"><c>/photos/{id}</c> when the photo is on this API.</param>
+/// <param name="IsApproved">A photo that someone adds stays hidden until a moderator has seen it, also on a live recipe.</param>
+/// <param name="UploadedBy">The profile that uploaded it, or null when it came with the recipe.</param>
+public sealed record RecipeImage(Guid Id, string Url, string? Caption, bool IsApproved, Guid? UploadedBy);

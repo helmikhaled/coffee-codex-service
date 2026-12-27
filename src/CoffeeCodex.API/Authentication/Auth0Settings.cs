@@ -8,9 +8,8 @@ public sealed class Auth0Settings
 
     public string Audience { get; init; } = string.Empty;
 
-    public string ClientId { get; init; } = string.Empty;
-
-    public string ClientSecret { get; init; } = string.Empty;
+    /// <summary>Auth0 user ids that are given the admin role when they sign in.</summary>
+    public string[] AdminSubjects { get; init; } = [];
 
     public string Authority => NormalizeDomain(Domain);
 

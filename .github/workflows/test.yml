@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  workflow_call: # the deploy workflow runs these tests first
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/architecture/draw.mjs --check # the pictures match the ArchiMate model
+      - run: npm ci # a local copy of Azure Storage for the tests
+        working-directory: tools/local-storage
+      - run: dotnet test CoffeeCodex.slnx --configuration Release

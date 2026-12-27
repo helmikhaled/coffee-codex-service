@@ -11,7 +11,10 @@ COPY ["src/CoffeeCodex.Shared/CoffeeCodex.Shared.csproj", "src/CoffeeCodex.Share
 RUN dotnet restore "src/CoffeeCodex.API/CoffeeCodex.API.csproj"
 
 COPY . .
-RUN dotnet publish "src/CoffeeCodex.API/CoffeeCodex.API.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Set by the deploy pipeline from the version tag.
+ARG APP_VERSION=0.0.0
+RUN dotnet publish "src/CoffeeCodex.API/CoffeeCodex.API.csproj" -c Release -o /app/publish /p:UseAppHost=false /p:Version=${APP_VERSION}
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app

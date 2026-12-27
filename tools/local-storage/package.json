@@ -1,0 +1,11 @@
+{
+  "name": "coffee-codex-local-storage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "dependencies": {
+    "azurite": "3.38.0"
+  }
+}

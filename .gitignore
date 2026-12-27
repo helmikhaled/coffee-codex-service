@@ -53,3 +53,13 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Local-only settings, may hold secrets
+appsettings.Local.json
+
+# Local development storage
+tools/local-storage/node_modules/
+tools/local-storage/data/
+
+# The database used before it, which may still be on disk
+tools/local-db/

@@ -9,3 +9,7 @@
 **/TestResults
 tests
 docs
+
+**/appsettings.Local.json
+
+tools/
