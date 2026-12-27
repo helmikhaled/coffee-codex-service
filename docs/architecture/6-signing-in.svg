@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1230 540" width="1230" height="540" role="img" aria-labelledby="title description" font-family="'Segoe UI', Helvetica, Arial, sans-serif" fill="#222">
+<title id="title">6. Signing in</title>
+<desc id="description">How a person is recognised, and what is kept about them.</desc>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M3 2l8 4-8 4" fill="none" stroke="#444"/></marker><marker id="filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 2l9 4-9 4z" fill="#444"/></marker><marker id="triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1l10 5-10 5z" fill="#fff" stroke="#444"/></marker><marker id="dot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="8" cy="6" r="3" fill="#444"/></marker><marker id="diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 6l5.500-3.500L11 6 5.500 9.500z" fill="#444"/></marker><marker id="open-diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.500 6l5-3.200L11 6 5.500 9.200z" fill="#fff" stroke="#444"/></marker></defs>
+<rect width="1230" height="540" fill="#fff"/>
+<g stroke="#5c5c5c"><rect x="30" y="40" width="190" height="54" rx="0" fill="rgb(194,236,247)"/><g transform="translate(201 45)" fill="none" stroke="#333"><path d="M4 1h9v12H4V10.500M4 7.500V6M4 3V1"/><path d="M1.500 3h5v3h-5zM1.500 7.500h5v3h-5z"/></g></g><text x="125" y="73" font-size="12" font-weight="400" text-anchor="middle"><tspan x="125" dy="0">Coffee Codex app</tspan></text>
+<g stroke="#5c5c5c"><rect x="250" y="40" width="190" height="54" rx="0" fill="rgb(194,236,247)"/><g transform="translate(421 45)" fill="none" stroke="#333"><path d="M4 1h9v12H4V10.500M4 7.500V6M4 3V1"/><path d="M1.500 3h5v3h-5zM1.500 7.500h5v3h-5z"/></g></g><text x="345" y="73" font-size="12" font-weight="400" text-anchor="middle"><tspan x="345" dy="0">Auth0</tspan></text>
+<g stroke="#5c5c5c"><rect x="500" y="40" width="700" height="54" rx="0" fill="rgb(194,236,247)"/><g transform="translate(1181 45)" fill="none" stroke="#333"><path d="M4 1h9v12H4V10.500M4 7.500V6M4 3V1"/><path d="M1.500 3h5v3h-5zM1.500 7.500h5v3h-5z"/></g></g><text x="850" y="73" font-size="12" font-weight="400" text-anchor="middle"><tspan x="850" dy="0">Coffee Codex API</tspan></text>
+<g stroke="#5c5c5c"><rect x="250" y="360" width="190" height="60" rx="0" fill="rgb(194,236,247)"/><g transform="translate(421 365)" fill="none" stroke="#333"><path d="M4 1h9v12H4V10.500M4 7.500V6M4 3V1"/><path d="M1.500 3h5v3h-5zM1.500 7.500h5v3h-5z"/></g></g><text x="345" y="388.5" font-size="12" font-weight="400" text-anchor="middle"><tspan x="345" dy="0">Mail service (not connected</tspan><tspan x="345" dy="15">yet)</tspan></text>
+<g stroke="#5c5c5c"><rect x="140" y="170" width="190" height="70" rx="10" fill="rgb(194,236,247)"/><g transform="translate(311 175)" fill="none" stroke="#333"><path d="M1 5h7V2l5 5-5 5V9H1z"/></g></g><text x="235" y="203.5" font-size="12" font-weight="400" text-anchor="middle"><tspan x="235" dy="0">Sign in with Google, a</tspan><tspan x="235" dy="15">password or a code</tspan></text>
+<g stroke="#5c5c5c"><rect x="500" y="170" width="160" height="70" rx="10" fill="rgb(194,236,247)"/><g transform="translate(641 175)" fill="none" stroke="#333"><path d="M1 5h7V2l5 5-5 5V9H1z"/></g></g><text x="580" y="211" font-size="12" font-weight="400" text-anchor="middle"><tspan x="580" dy="0">Check the token</tspan></text>
+<g stroke="#5c5c5c"><rect x="680" y="170" width="160" height="70" rx="10" fill="rgb(194,236,247)"/><g transform="translate(821 175)" fill="none" stroke="#333"><path d="M1 5h7V2l5 5-5 5V9H1z"/></g></g><text x="760" y="203.5" font-size="12" font-weight="400" text-anchor="middle"><tspan x="760" dy="0">Find or create the</tspan><tspan x="760" dy="15">profile</tspan></text>
+<g stroke="#5c5c5c"><rect x="860" y="170" width="160" height="70" rx="10" fill="rgb(194,236,247)"/><g transform="translate(1001 175)" fill="none" stroke="#333"><path d="M1 5h7V2l5 5-5 5V9H1z"/></g></g><text x="940" y="203.5" font-size="12" font-weight="400" text-anchor="middle"><tspan x="940" dy="0">Join by confirmed</tspan><tspan x="940" dy="15">address</tspan></text>
+<g stroke="#5c5c5c"><rect x="1040" y="170" width="160" height="70" rx="10" fill="rgb(194,236,247)"/><g transform="translate(1181 175)" fill="none" stroke="#333"><path d="M1 5h7V2l5 5-5 5V9H1z"/></g></g><text x="1120" y="211" font-size="12" font-weight="400" text-anchor="middle"><tspan x="1120" dy="0">Check the role</tspan></text>
+<g stroke="#5c5c5c"><rect x="480" y="360" width="160" height="60" rx="0" fill="rgb(194,236,247)"/><g transform="translate(621 365)" fill="none" stroke="#333"><path d="M1 2.500h12v9H1zM1 5.500h12"/></g></g><text x="560" y="396" font-size="12" font-weight="400" text-anchor="middle"><tspan x="560" dy="0">Access token</tspan></text>
+<g stroke="#5c5c5c"><rect x="680" y="360" width="190" height="60" rx="0" fill="rgb(194,236,247)"/><g transform="translate(851 365)" fill="none" stroke="#333"><path d="M1 2.500h12v9H1zM1 5.500h12"/></g></g><text x="775" y="388.5" font-size="12" font-weight="400" text-anchor="middle"><tspan x="775" dy="0">Sign-in, address and handle</tspan><tspan x="775" dy="15">links</tspan></text>
+<g stroke="#5c5c5c"><rect x="960" y="360" width="190" height="60" rx="0" fill="rgb(194,236,247)"/><g transform="translate(1131 365)" fill="none" stroke="#333"><path d="M1 2.500h12v9H1zM1 5.500h12"/></g></g><text x="1055" y="396" font-size="12" font-weight="400" text-anchor="middle"><tspan x="1055" dy="0">Member rows</tspan></text>
+<g font-style="italic"><path d="M680 460v50" stroke="#b9b9b9" stroke-width="3"/><text x="692" y="481.8" font-size="11.5" font-weight="400" text-anchor="start"><tspan x="692" dy="0">Passwords and addresses stay in Auth0. The address link is a keyed fingerprint</tspan><tspan x="692" dy="14.375">(HMAC) that leads to one profile.</tspan></text></g>
+<g fill="none" stroke="#444" stroke-linejoin="round">
+<path d="M180 94L180 130L180 170" marker-start="url(#dot)" marker-end="url(#filled)"/>
+<path d="M290 94L290 130L290 170" marker-start="url(#dot)" marker-end="url(#filled)"/>
+<path d="M580 94L580 170" marker-start="url(#dot)" marker-end="url(#filled)"/>
+<path d="M760 94L760 170" marker-start="url(#dot)" marker-end="url(#filled)"/>
+<path d="M940 94L940 170" marker-start="url(#dot)" marker-end="url(#filled)"/>
+<path d="M1120 94L1120 170" marker-start="url(#dot)" marker-end="url(#filled)"/>
+<path d="M330 205L500 205" marker-end="url(#filled)"/>
+<path d="M660 205L680 205" marker-end="url(#filled)"/>
+<path d="M840 205L860 205" marker-end="url(#filled)"/>
+<path d="M1020 205L1040 205" marker-end="url(#filled)"/>
+<path d="M300 360L300 300L300 240" marker-end="url(#arrow)"/>
+<path d="M315 240L315 300L505 300L505 360" stroke-dasharray="2 3" marker-end="url(#arrow)"/>
+<path d="M570 240L570 360" stroke-dasharray="2 3" marker-start="url(#arrow)"/>
+<path d="M760 240L760 300L760 360" stroke-dasharray="2 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M865 240L865 300L865 360" stroke-dasharray="2 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M820 240L820 320L985 320L985 360" stroke-dasharray="2 3" marker-end="url(#arrow)"/>
+<path d="M1010 240L1010 300L1010 360" stroke-dasharray="2 3" marker-end="url(#arrow)"/>
+<path d="M1100 240L1100 300L1100 360" stroke-dasharray="2 3" marker-start="url(#arrow)"/>
+</g>
+
+</svg>
