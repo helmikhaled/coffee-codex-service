@@ -11,12 +11,11 @@ public sealed class StreetFinderTest
     [InlineData("Jalan Telawi 3, 59100, Kuala Lumpur", "Jalan Telawi 3")]
     [InlineData("No. 49, Jln Telawi 3", "Jalan Telawi 3")]
     [InlineData("49 Jln. Telawi 3 59100 Kuala Lumpur", "Jalan Telawi 3")]
-    [InlineData("9, Jalan PJU 1A/42, Ara Permata, 47301, Petaling Jaya", "Jalan PJU 1A/42")]
     public async Task FindMiddle_AsksForTheStreetInTheAddress_NearTheArea(string address, string street)
     {
         var map = new FakeMap { Answer = FakeMap.Telawi };
 
-        var (latitude, longitude) = (await Finder(map).FindMiddleAsync(address, "bangsar", default))!.Value;
+        var (latitude, longitude) = (await Finder(map).FindMiddleAsync("Kopi", address, "bangsar", default))!.Value;
 
         Assert.Equal((3.1314, 101.6709), (Math.Round(latitude, 4), Math.Round(longitude, 4)));
         var asked = Assert.Single(map.Asked);
@@ -28,12 +27,12 @@ public sealed class StreetFinderTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData("Bangsar")]
-    [InlineData("D9-1-G, Dana 1 Commercial Centre, 47301, Petaling Jaya")]
-    public async Task FindMiddle_WithoutAStreet_AsksNothing(string? address)
+    [InlineData("D9-1-G, Block C, 3rd Floor, SS 7, Seksyen 51, 47301, Petaling Jaya, Selangor")]
+    public async Task FindMiddle_WithoutAStreetOrBuilding_AsksNothing(string? address)
     {
         var map = new FakeMap { Answer = FakeMap.Telawi };
 
-        Assert.Null(await Finder(map).FindMiddleAsync(address, "bangsar", default));
+        Assert.Null(await Finder(map).FindMiddleAsync("Kopi", address, "bangsar", default));
         Assert.Empty(map.Asked);
     }
 
@@ -41,11 +40,52 @@ public sealed class StreetFinderTest
     [InlineData(null)]
     [InlineData("not json")]
     [InlineData("[]")]
-    [InlineData("""[{"category":"shop","boundingbox":["3.13","3.131","101.67","101.671"]}]""")]
+    [InlineData("""[{"category":"shop","name":"Jalan Telawi 3","boundingbox":["3.13","3.131","101.67","101.671"]}]""")]
+    // The next street.
+    [InlineData("""[{"category":"highway","name":"Jalan Telawi 2","boundingbox":["3.13","3.131","101.67","101.671"]}]""")]
     // 4 km long: the middle says too little.
-    [InlineData("""[{"category":"highway","boundingbox":["3.040","3.076","101.590","101.591"]}]""")]
+    [InlineData("""[{"category":"highway","name":"Jalan Telawi 3","boundingbox":["3.040","3.076","101.590","101.591"]}]""")]
     public async Task FindMiddle_WithoutAGoodAnswer_IsNothing(string? answer) =>
-        Assert.Null(await Finder(new FakeMap { Answer = answer }).FindMiddleAsync("Jalan Telawi 3", "bangsar", default));
+        Assert.Null(await Finder(new FakeMap { Answer = answer }).FindMiddleAsync("Kopi", "Jalan Telawi 3", "bangsar", default));
+
+    [Theory]
+    [InlineData("Foremula", "D9-1-G, Dana 1 Commercial Centre, Jalan PJU 1A/46, 47301, Petaling Jaya", 2)]
+    [InlineData("Foremula", "D9-1-G, Dana 1 Commercial Centre, 47301, Petaling Jaya", 1)]
+    [InlineData("Foremula @ Dana 1 Commercial Centre", null, 1)]
+    public async Task FindMiddle_WithoutTheStreet_LooksForTheBuildingByItsExactName(string name, string? address, int questions)
+    {
+        var map = new FakeMap { Answer = "[]", BuildingAnswer = FakeMap.Dana };
+
+        var (latitude, longitude) = (await Finder(map).FindMiddleAsync(name, address, "ara-damansara", default))!.Value;
+
+        Assert.Equal((3.1108, 101.5834), (Math.Round(latitude, 4), Math.Round(longitude, 4)));
+        Assert.Equal(questions, map.Asked.Count);
+        Assert.Contains("&q=Dana 1 Commercial Centre&viewbox=101.", map.Asked[^1]);
+    }
+
+    [Fact]
+    public async Task FindMiddle_AsksForAtMostTwoBuildings()
+    {
+        var map = new FakeMap { Answer = "[]" };
+
+        Assert.Null(await Finder(map).FindMiddleAsync("Kopi", "Menara Satu, Wisma Dua, Plaza Tiga", "bangsar", default));
+        Assert.Equal(2, map.Asked.Count);
+    }
+
+    [Fact]
+    public async Task NightlyJob_FindsAPosition_ThatTheMapDidNotGiveBefore()
+    {
+        await using var app = await TestApp.StartAsync();
+        var place = NewPlace("Missing");
+        await app.AddAsync(Catalogue.PlacePartition, place.Id, place);
+
+        app.Map.Answer = FakeMap.Telawi;
+        await app.Nightly.RunIfDueAsync(default);
+        await app.Nightly.RunIfDueAsync(default);
+
+        Assert.True((await app.PlacesAsync()).Single().IsStreetPosition);
+        Assert.Single(app.Map.Asked);
+    }
 
     [Fact]
     public async Task FindPositions_TellsFirst_ThenSavesOnlyTheMissingOnes()

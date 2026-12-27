@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.4
+
+### Fixed
+
+- Added cafes also show for "near me" when only their building is on the map, and not their street
+- Cafes that were added while the map did not answer get their position the next night
+
 ## 1.0.3
 
 ### Fixed

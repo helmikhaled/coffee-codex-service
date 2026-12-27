@@ -6,4 +6,4 @@
 - [x] Tell street positions from real ones: distance, same place, open list
 - [x] Command for the places that are already there
 - [x] No test asks the real map
-- [ ] Run the command on the live data, after a look at what it finds
+- [x] Run the command on the live data, after a look at what it finds

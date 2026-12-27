@@ -193,7 +193,7 @@ These commands use the storage in the current settings, then stop. All are safe 
 | --- | --- |
 | `import-places` | Adds and updates cafes in Klang Valley from OpenStreetMap. Deletes nothing. An admin can do the same from Admin, Cafes. Add a file name to read a saved answer instead |
 | `import-menus <file>` | Saves chain menus that were checked by hand, in place of the ones we had. Changes nothing when the file has a mistake |
-| `find-positions` | Lists the middle of the street for places without a position, from OpenStreetMap. With `save` after it, saves them |
+| `find-positions` | Lists the middle of the street or building for places without a position, from OpenStreetMap. With `save` after it, saves them |
 | `rebuild-read-models` | Works out all ratings, usual prices and counts again |
 | `back-up` | Saves all tables to the `backups` container, as happens every night |
 | `restore <file name>` | Puts back rows that are missing. Rows that exist stay as they are |

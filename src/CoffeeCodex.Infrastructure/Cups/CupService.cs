@@ -330,7 +330,7 @@ internal sealed class CupService(
                 if (addedBy is null)
                 {
                     addedBy = await CountPlaceAsync(subject, cancellationToken);
-                    street = hasPosition ? null : await streets.FindMiddleAsync(address, area.Slug, cancellationToken);
+                    street = hasPosition ? null : await streets.FindMiddleAsync(name, address, area.Slug, cancellationToken);
                 }
 
                 var slugName = SearchText.Slug(name);
