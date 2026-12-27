@@ -309,7 +309,7 @@ internal sealed class RecipeService(
 
     /// <summary>
     /// Checks the photos and marks the new ones as used, so that no upload is on two recipes.
-    /// A new recipe also counts toward today's limit.
+    /// A new recipe also counts toward today's limit, which moderators do not have.
     /// </summary>
     /// <param name="current">Null when the recipe is new.</param>
     private Task<Profile> UsePhotosAsync(
@@ -333,7 +333,7 @@ internal sealed class RecipeService(
             {
                 var member = await members.LoadAsync(subject, cancellationToken);
                 var state = member.StateFor(UtcNow);
-                if (isNew && state.RecipesAdded >= RecipesPerDay)
+                if (isNew && state.RecipesAdded >= RecipesPerDay && member.Profile.Role < ProfileRole.Moderator)
                 {
                     throw new RefusedException(
                         RefusalReason.DailyLimit,

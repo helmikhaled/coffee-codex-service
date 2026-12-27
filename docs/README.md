@@ -52,6 +52,7 @@ Built means that the code and its tests are in this repository.
 | [019 Email code](specs/019-email-code/prd.md) | First part built, waits for the mail service | [EmailReader](../src/CoffeeCodex.Infrastructure/Profiles/EmailReader.cs), [YoungScores](../src/CoffeeCodex.Infrastructure/Moderation/YoungScores.cs) | [EmailReaderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/EmailReaderTest.cs), [ProfileRepositoryTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/ProfileRepositoryTest.cs) |
 | [020 Architecture model](specs/020-architecture-model/prd.md) | Built | [draw.mjs](../tools/architecture/draw.mjs) | It checks the model in the test workflow |
 | [021 Pictures until approved](specs/021-pictures-until-approved/prd.md) | Built | [Recipe](../src/CoffeeCodex.Domain/Recipes/Recipe.cs), [RecipeService](../src/CoffeeCodex.Infrastructure/Recipes/RecipeService.cs) | [RecipeServiceTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/RecipeServiceTest.cs), [AccountDeletionTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/AccountDeletionTest.cs) |
+| [022 No daily limit for moderators](specs/022-no-daily-limit-for-moderators/prd.md) | Built | [CupService](../src/CoffeeCodex.Infrastructure/Cups/CupService.cs), [RecipeService](../src/CoffeeCodex.Infrastructure/Recipes/RecipeService.cs) | [CupServiceTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/CupServiceTest.cs), [RecipeServiceTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/RecipeServiceTest.cs) |
 
 ## Where SPEC.md and the code differ
 

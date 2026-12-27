@@ -360,13 +360,13 @@ internal sealed class CupService(
             cancellationToken);
     }
 
-    /// <summary>Counts toward today's limit, or refuses. Returns the person's profile.</summary>
+    /// <summary>Counts toward today's limit, or refuses. Moderators have no limit. Returns the person's profile.</summary>
     private Task<Profile> CountPlaceAsync(string subject, CancellationToken cancellationToken) => TableStorage.RetryAsync(
         async () =>
         {
             var member = await members.LoadAsync(subject, cancellationToken);
             var state = member.StateFor(UtcNow);
-            if (state.PlacesAdded >= PlacesPerDay)
+            if (state.PlacesAdded >= PlacesPerDay && member.Profile.Role < ProfileRole.Moderator)
             {
                 throw new RefusedException(RefusalReason.DailyLimit, $"You can add {PlacesPerDay} places a day. Come back tomorrow.");
             }

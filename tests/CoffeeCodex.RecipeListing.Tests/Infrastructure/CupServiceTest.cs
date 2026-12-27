@@ -209,6 +209,20 @@ public sealed class CupServiceTest : IAsyncLifetime
     }
 
     [Theory]
+    [InlineData(ProfileRole.Moderator)]
+    [InlineData(ProfileRole.Admin)]
+    public async Task AddPlace_ByAModeratorOrAdmin_GoesOnPastTenADay(ProfileRole role)
+    {
+        await _app.AddPersonAsync("adder", Noon.UtcDateTime, role);
+
+        for (var i = 0; i < 12; i++)
+        {
+            var command = new AddPlaceCommand($"Place {i}", PlaceKind.Specialty, "bangsar", null, null, null, true);
+            Assert.NotNull((await UseAsync(cups => cups.AddPlaceAsync("adder", command, default))).Added);
+        }
+    }
+
+    [Theory]
     [InlineData(ProfileRole.Member, false)]
     [InlineData(ProfileRole.Moderator, true)]
     [InlineData(ProfileRole.Admin, true)]
