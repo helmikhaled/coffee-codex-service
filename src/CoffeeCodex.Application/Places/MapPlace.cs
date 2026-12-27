@@ -34,7 +34,10 @@ public sealed partial record MapPlace(
     double Longitude,
     string? HoursText)
 {
-    private const double MaxAreaDistanceKm = 9;
+    public const double MaxAreaDistanceKm = 9;
+
+    /// <summary>One degree north, and here nearly one degree east.</summary>
+    public const double DegreeKm = 111.2;
 
     private static readonly string[] OtherNameKeys = ["name:en", "name:ms", "name:zh", "alt_name", "old_name"];
 
@@ -84,9 +87,8 @@ public sealed partial record MapPlace(
 
     public static double DistanceKm(double fromLatitude, double fromLongitude, double latitude, double longitude)
     {
-        const double degreeKm = 111.2;
         var east = (fromLongitude - longitude) * Math.Cos(latitude * Math.PI / 180);
-        return Math.Sqrt((east * east) + Math.Pow(fromLatitude - latitude, 2)) * degreeKm;
+        return Math.Sqrt((east * east) + Math.Pow(fromLatitude - latitude, 2)) * DegreeKm;
     }
 
     private static StartingLists.ChainItem? FindChain(string searchName) =>

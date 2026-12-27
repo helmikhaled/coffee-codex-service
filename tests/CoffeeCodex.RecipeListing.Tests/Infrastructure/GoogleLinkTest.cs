@@ -28,6 +28,23 @@ public sealed class GoogleLinkTest
     }
 
     [Theory]
+    [InlineData("https://www.google.com/maps/place/Kopi+Penang/data=!3d5.4141!4d100.3288", true)]
+    [InlineData("https://maps.google.com/?q=Kopi+Penang,+12,+Lebuh+Chulia,+10200+George+Town&ftid=0x1:0x2", true)]
+    // The pin counts more than the text.
+    [InlineData("https://www.google.com/maps/place/Kopi+Bangsar/data=!3d5.4141!4d100.3288", true)]
+    [InlineData("https://www.google.com/maps/place/Kopi+Penang/data=!3d3.1308!4d101.6709", false)]
+    [InlineData("https://maps.google.com/?q=VCR,+2,+Jalan+Galloway,+50150+Kuala+Lumpur&ftid=0x1:0x2", false)]
+    // A name alone does not tell.
+    [InlineData("https://www.google.com/search?q=Kopi+Penang", false)]
+    public void Read_TellsWhenAPlaceIsOutsideKlangValley(string link, bool isOutside)
+    {
+        var place = GoogleLink.Read(new Uri(link))!;
+
+        Assert.Equal(isOutside, place.IsOutside);
+        Assert.False(place.IsOutside && place.AreaSlug is not null);
+    }
+
+    [Theory]
     [InlineData("Kopitiam Ah Seng", PlaceKind.Kopitiam)]
     [InlineData("Starbucks Bangsar", PlaceKind.ChainOutlet)]
     [InlineData("Coffee Stain", PlaceKind.Other)]
@@ -165,7 +182,7 @@ public sealed class GoogleLinkTest
         public async Task<PlaceFromLink> ReadAsync(string? text)
         {
             using var http = new HttpClient(_handler, disposeHandler: false);
-            return await new GoogleLinkReader(http, new StreetFinder(http, TimeProvider.System)).ReadAsync(text, default);
+            return await new GoogleLinkReader(http, new StreetFinder(http, new StreetQueue(TimeProvider.System))).ReadAsync(text, default);
         }
 
         private sealed class Handler(FakeWeb web) : HttpMessageHandler

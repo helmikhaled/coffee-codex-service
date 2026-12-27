@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.3
+
+### Fixed
+
+- Cafes that people add with an address show for "near me", by the middle of their street
+- A cafe outside Klang Valley is refused, also from a Google link or by its postcode
+
 ## 1.0.2
 
 ### Fixed

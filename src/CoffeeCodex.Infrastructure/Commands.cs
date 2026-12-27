@@ -30,6 +30,12 @@ public static class Commands
                     return $"Saved {await provider.GetRequiredService<MenuService>().ImportAsync(file, default)} menus.";
                 }
 
+            case ["find-positions"]:
+                return string.Join(Environment.NewLine, await provider.GetRequiredService<StreetPositions>().FindAsync(save: false, default));
+
+            case ["find-positions", "save"]:
+                return string.Join(Environment.NewLine, await provider.GetRequiredService<StreetPositions>().FindAsync(save: true, default));
+
             case ["rebuild-read-models"]:
                 await provider.GetRequiredService<ReadModelBuilder>().RebuildAllAsync(default);
                 return "Ratings, prices and counts are rebuilt.";

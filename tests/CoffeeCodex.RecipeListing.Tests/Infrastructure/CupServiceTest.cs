@@ -292,6 +292,60 @@ public sealed class CupServiceTest : IAsyncLifetime
         }
     }
 
+    [Theory]
+    [InlineData("Lebuh Chulia, 10200 George Town", true)]
+    [InlineData("Genting Highlands, 69000", true)]
+    [InlineData("Jalan Telawi 3, 59100, Kuala Lumpur", false)]
+    [InlineData("Jalan Besar, 68100 Batu Caves", false)]
+    [InlineData("Persiaran Multimedia, 63100 Cyberjaya", false)]
+    [InlineData("Lot 12345, Jalan Reko, 43000 Kajang", false)]
+    [InlineData("Jalan Telawi 3", false)]
+    public async Task AddPlace_WithAPostcodeOutsideKlangValley_IsRefused(string address, bool isRefused)
+    {
+        var command = new AddPlaceCommand("Kopi Jauh", PlaceKind.Other, "bangsar", address, null, null, false);
+
+        var refusal = await Record.ExceptionAsync(() => UseAsync(cups => cups.AddPlaceAsync("ali", command, default)));
+
+        Assert.Equal(isRefused, refusal is RefusedException { Reason: RefusalReason.Invalid });
+        Assert.Equal(isRefused ? 0 : 1, (await _app.PlacesAsync()).Count);
+    }
+
+    [Fact]
+    public async Task AddPlace_WithOnlyAnAddress_IsFoundNearby_ByItsStreet()
+    {
+        _app.Map.Answer = FakeMap.Telawi;
+        await _app.AddPersonAsync("adder", Noon.UtcDateTime, ProfileRole.Moderator);
+        var command = new AddPlaceCommand("Coffee Stain", PlaceKind.Specialty, "bangsar", "Jalan Telawi 3, 59100, Kuala Lumpur", null, null, false);
+
+        var added = (await UseAsync(cups => cups.AddPlaceAsync("adder", command, default))).Added!;
+        await LogAsync("ali", added.Id);
+        await _app.WorkAsync();
+
+        var near = Assert.Single((await ForDrinkAsync("latte", new DrinkPlacesQuery(null, 3.1315, 101.6710)))!.Places);
+        Assert.Equal((added.Id, 0.5), (near.Place.Id, near.DistanceKm));
+        Assert.Empty((await ForDrinkAsync("latte", new DrinkPlacesQuery(null, 5.4164, 100.3327)))!.Places);
+        Assert.True(Assert.Single(await _app.PlacesAsync()).IsStreetPosition);
+
+        // Someone who stands there, at the other end of the street.
+        var again = await UseAsync(cups => cups.AddPlaceAsync("ali", command with { Latitude = 3.1340, Longitude = 101.6725 }, default));
+        Assert.True(again.IsSame);
+    }
+
+    [Fact]
+    public async Task AddPlace_KeepsThePositionOfThePerson_AndWorksWhenTheMapIsDown()
+    {
+        var command = new AddPlaceCommand("Coffee Stain", PlaceKind.Specialty, "bangsar", "Jalan Telawi 3", 3.1308, 101.6709, false);
+        await UseAsync(cups => cups.AddPlaceAsync("ali", command, default));
+        Assert.Empty(_app.Map.Asked);
+
+        await UseAsync(cups => cups.AddPlaceAsync("ali", command with { Name = "Other", Address = "Jalan Maarof", Latitude = null, Longitude = null }, default));
+        Assert.Single(_app.Map.Asked);
+
+        var places = (await _app.PlacesAsync()).ToDictionary(place => place.Name);
+        Assert.Equal((3.1308, false), (places["Coffee Stain"].Latitude, places["Coffee Stain"].IsStreetPosition));
+        Assert.Null(places["Other"].Latitude);
+    }
+
     [Fact]
     public async Task AddPlace_WithAKnownNameInAnotherArea_AsksFirst()
     {
