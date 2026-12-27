@@ -1,18 +1,13 @@
 using CoffeeCodex.Application.Recipes.Queries.GetRecipeDetail;
-using CoffeeCodex.Infrastructure.Persistence;
-using CoffeeCodex.Infrastructure.Recipes;
-using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeCodex.RecipeListing.Tests.Infrastructure;
 
-public sealed class RecipeDetailReaderTest
+public sealed class RecipeDetailReaderTest(SeededRecipes seeded) : IClassFixture<SeededRecipes>
 {
     [Fact]
     public async Task GetRecipeDetailAsync_ReturnsCompleteDetailPayload()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeDetailReader(dbContext);
+        var reader = seeded.Reader;
 
         var result = await reader.GetRecipeDetailAsync(
             new GetRecipeDetailQuery(RecipeListingTestData.EspressoTonicId));
@@ -37,9 +32,7 @@ public sealed class RecipeDetailReaderTest
     [Fact]
     public async Task GetRecipeDetailAsync_ReturnsOrderedCollectionsAndTags()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeDetailReader(dbContext);
+        var reader = seeded.Reader;
 
         var result = await reader.GetRecipeDetailAsync(
             new GetRecipeDetailQuery(RecipeListingTestData.EspressoTonicId));
@@ -54,9 +47,7 @@ public sealed class RecipeDetailReaderTest
     [Fact]
     public async Task GetRecipeDetailAsync_ForNonEspressoRecipe_KeepsNullableCoffeeFields()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeDetailReader(dbContext);
+        var reader = seeded.Reader;
 
         var result = await reader.GetRecipeDetailAsync(
             new GetRecipeDetailQuery(RecipeListingTestData.MatchaCloudId));
@@ -70,9 +61,7 @@ public sealed class RecipeDetailReaderTest
     [Fact]
     public async Task GetRecipeDetailAsync_WhenRecipeHasNoImages_ReturnsEmptyImageList()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeDetailReader(dbContext);
+        var reader = seeded.Reader;
 
         var result = await reader.GetRecipeDetailAsync(
             new GetRecipeDetailQuery(RecipeListingTestData.MatchaCloudId));
@@ -84,9 +73,7 @@ public sealed class RecipeDetailReaderTest
     [Fact]
     public async Task GetRecipeDetailAsync_PreservesNullImageCaption()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeDetailReader(dbContext);
+        var reader = seeded.Reader;
 
         var result = await reader.GetRecipeDetailAsync(
             new GetRecipeDetailQuery(RecipeListingTestData.IcedMapleLatteId));
@@ -99,21 +86,10 @@ public sealed class RecipeDetailReaderTest
     [Fact]
     public async Task GetRecipeDetailAsync_WhenRecipeDoesNotExist_ReturnsNull()
     {
-        await using var dbContext = CreateDbContext();
-        await RecipeListingTestData.SeedAsync(dbContext);
-        var reader = new RecipeDetailReader(dbContext);
+        var reader = seeded.Reader;
 
         var result = await reader.GetRecipeDetailAsync(new GetRecipeDetailQuery(Guid.NewGuid()));
 
         Assert.Null(result);
-    }
-
-    private static CoffeeCodexDbContext CreateDbContext()
-    {
-        var options = new DbContextOptionsBuilder<CoffeeCodexDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        return new CoffeeCodexDbContext(options);
     }
 }

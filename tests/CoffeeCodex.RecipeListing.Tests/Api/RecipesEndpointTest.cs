@@ -6,10 +6,10 @@ using CoffeeCodex.Application.Recipes.Queries.GetRecipeDetail;
 using CoffeeCodex.Application.Recipes.Queries.GetRandomRecipe;
 using CoffeeCodex.Application.Recipes.Queries.GetRecipes;
 using Microsoft.AspNetCore.Hosting;
-using CoffeeCodex.Infrastructure.Persistence;
+using CoffeeCodex.Infrastructure.Storage;
+using CoffeeCodex.RecipeListing.Tests.Infrastructure;
 using CoffeeCodex.Shared.Pagination;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -31,9 +31,17 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
     }
 
     [Fact]
+    public async Task Version_WhenAnonymous_ReturnsThreePartVersion()
+    {
+        var body = await _httpClient.GetStringAsync("/version");
+
+        Assert.Matches("^\\{\"version\":\"\\d+\\.\\d+\\.\\d+\"\\}$", body);
+    }
+
+    [Fact]
     public async Task PublicRecipeEndpoints_WhenAnonymous_RemainAccessible()
     {
-        await using var factory = new RecipeListingApiFactory($"public-endpoints-anonymous-{Guid.NewGuid():N}");
+        await using var factory = new RecipeListingApiFactory();
         using var client = factory.CreateClient();
         using var listResponse = await client.GetAsync("/recipes?page=1&pageSize=1");
         using var detailResponse = await client.GetAsync($"/recipes/{RecipeListingTestData.EspressoTonicId}");
@@ -242,7 +250,7 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
     [Fact]
     public async Task RecordRecipeView_WhenRecipeExists_ReturnsNoContent()
     {
-        await using var factory = new RecipeListingApiFactory($"recipe-view-success-{Guid.NewGuid():N}");
+        await using var factory = new RecipeListingApiFactory();
         using var client = factory.CreateClient();
         using var response = await client.PostAsync(
             $"/recipes/{RecipeListingTestData.EspressoTonicId}/view",
@@ -254,7 +262,7 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
     [Fact]
     public async Task RecordRecipeView_WhenRecipeDoesNotExist_ReturnsNotFound()
     {
-        await using var factory = new RecipeListingApiFactory($"recipe-view-missing-{Guid.NewGuid():N}");
+        await using var factory = new RecipeListingApiFactory();
         using var client = factory.CreateClient();
         using var response = await client.PostAsync(
             $"/recipes/{Guid.NewGuid()}/view",
@@ -266,7 +274,7 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
     [Fact]
     public async Task RecordRecipeView_WhenRecipeExists_DetailEndpointReturnsIncrementedBrewCount()
     {
-        await using var factory = new RecipeListingApiFactory($"recipe-view-detail-{Guid.NewGuid():N}");
+        await using var factory = new RecipeListingApiFactory();
         using var client = factory.CreateClient();
 
         using var postResponse = await client.PostAsync(
@@ -284,7 +292,7 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
     [Fact]
     public async Task RecordRecipeView_WhenRecipeExists_ListEndpointReturnsIncrementedBrewCount()
     {
-        await using var factory = new RecipeListingApiFactory($"recipe-view-list-{Guid.NewGuid():N}");
+        await using var factory = new RecipeListingApiFactory();
         using var client = factory.CreateClient();
 
         using var postResponse = await client.PostAsync(
@@ -303,7 +311,7 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
     [Fact]
     public async Task RecordRecipeView_WhenCalledTwice_DetailEndpointReturnsCumulativeBrewCount()
     {
-        await using var factory = new RecipeListingApiFactory($"recipe-view-cumulative-{Guid.NewGuid():N}");
+        await using var factory = new RecipeListingApiFactory();
         using var client = factory.CreateClient();
 
         using var firstResponse = await client.PostAsync(
@@ -410,72 +418,35 @@ public sealed class RecipesEndpointTest : IClassFixture<RecipeListingApiFactory>
 
 public class RecipeListingApiFactory : WebApplicationFactory<Program>
 {
-    private readonly string _databaseName;
     private readonly bool _seedData;
-    private readonly object _databaseInitializationLock = new();
-    private bool _databaseInitialized;
 
     public RecipeListingApiFactory()
-        : this($"recipe-listing-api-tests-{Guid.NewGuid():N}")
+        : this(seedData: true)
     {
     }
 
-    internal RecipeListingApiFactory(string databaseName, bool seedData = true)
-    {
-        _databaseName = databaseName;
-        _seedData = seedData;
-    }
+    internal RecipeListingApiFactory(bool seedData) => _seedData = seedData;
 
-    protected override void ConfigureWebHost(Microsoft.AspNetCore.Hosting.IWebHostBuilder builder)
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        Environment.SetEnvironmentVariable("Persistence__UseInMemory", "true");
-        Environment.SetEnvironmentVariable("Persistence__InMemoryDatabaseName", _databaseName);
+        foreach (var (key, value) in TestApp.Settings(TestApp.NewPrefix()))
+        {
+            builder.UseSetting(key, value);
+        }
 
         builder.UseEnvironment("Testing");
-        builder.ConfigureAppConfiguration((_, configurationBuilder) =>
-        {
-            configurationBuilder.AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["Persistence:UseInMemory"] = "true",
-                ["Persistence:InMemoryDatabaseName"] = _databaseName,
-            });
-        });
-
     }
 
     protected override IHost CreateHost(IHostBuilder builder)
     {
         var host = base.CreateHost(builder);
-
-        lock (_databaseInitializationLock)
+        if (_seedData)
         {
-            if (_databaseInitialized)
-            {
-                return host;
-            }
-
-            using var scope = host.Services.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<CoffeeCodexDbContext>();
-
-            dbContext.Database.EnsureDeleted();
-            dbContext.Database.EnsureCreated();
-
-            if (_seedData)
-            {
-                RecipeListingTestData.SeedAsync(dbContext).GetAwaiter().GetResult();
-            }
-
-            _databaseInitialized = true;
+            RecipeListingTestData.SeedAsync(host.Services.GetRequiredService<Catalogue>()).GetAwaiter().GetResult();
         }
 
         return host;
     }
 }
 
-public sealed class EmptyRecipeListingApiFactory : RecipeListingApiFactory
-{
-    public EmptyRecipeListingApiFactory()
-        : base($"recipe-listing-api-tests-empty-{Guid.NewGuid():N}", seedData: false)
-    {
-    }
-}
+public sealed class EmptyRecipeListingApiFactory() : RecipeListingApiFactory(seedData: false);

@@ -1,0 +1,29 @@
+# Changelog
+
+Versions follow [Semantic Versioning](https://semver.org/).
+
+## 1.0.0
+
+"Rank Every Cup": from a library of recipes to a place where people who drink coffee help the people who make it. Why and how is in
+the [build spec](docs/SPEC.md).
+
+### Added
+
+- Cafes in Klang Valley from OpenStreetMap, by area, distance and drink, and adding one from a Google Maps link
+- Logging a cup with scores, a photo and the price paid, also without an account
+- Ratings for each drink at each cafe, once 3 people have scored it, and usual prices
+- One list of 48 drinks that ties cups, menus and recipes together
+- Recipes from members, with a review by moderators, remixes and ratings
+- Photos from members, private until they may be seen
+- Moderators, reports, and deleting your own account
+- Pictures for shared links
+
+### Changed
+
+- Data moved from PostgreSQL to Azure Table, Blob and Queue Storage, see the [decision records](docs/adr/README.md)
+- Everyone can have an account. Roles are member, moderator and admin, and are kept in our own data
+
+### Removed
+
+- The recipes of the first version. They are [kept to read](docs/first-recipes.md)
+- Invitations and approval of accounts

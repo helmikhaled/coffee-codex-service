@@ -15,12 +15,15 @@ internal static class AuthTestTokenFactory
 
     public const string Audience = "https://coffee-codex-tests-api";
 
+    public const string AdminSubject = "auth0|coffee-codex-admin";
+
     public static SecurityKey ValidationKey => SigningKey;
 
     public static string CreateToken(
         string? issuer = null,
         string? audience = null,
-        DateTimeOffset? expiresAt = null)
+        DateTimeOffset? expiresAt = null,
+        string? subject = null)
     {
         var now = DateTimeOffset.UtcNow;
         var expires = expiresAt ?? now.AddMinutes(5);
@@ -32,7 +35,7 @@ internal static class AuthTestTokenFactory
             audience: audience ?? Audience,
             claims:
             [
-                new Claim(JwtRegisteredClaimNames.Sub, Guid.NewGuid().ToString("N")),
+                new Claim(JwtRegisteredClaimNames.Sub, subject ?? AdminSubject),
             ],
             notBefore: notBefore.UtcDateTime,
             expires: expires.UtcDateTime,
