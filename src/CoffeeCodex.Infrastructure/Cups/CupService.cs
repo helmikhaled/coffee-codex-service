@@ -15,6 +15,7 @@ internal sealed class CupService(
     Members members,
     Catalogue catalogue,
     PhotoFiles photoFiles,
+    StreetFinder streets,
     TimeProvider timeProvider) : ICupService
 {
     private const int CupsPerDay = 30;
@@ -296,15 +297,16 @@ internal sealed class CupService(
             || name!.Length > 200
             || address?.Length > 500
             || !Enum.IsDefined(command.Kind)
-            || (hasPosition && MapPlace.NearestArea(command.Latitude!.Value, command.Longitude!.Value) is null))
+            || KlangValley.IsOutside(command.Latitude, command.Longitude, address))
         {
-            throw new RefusedException(RefusalReason.Invalid, "Give the place a name and an area in Klang Valley.");
+            throw new RefusedException(RefusalReason.Invalid, "Give the place a name and an area. Only places in Klang Valley for now.");
         }
 
         var area = StartingLists.FindArea(command.AreaSlug)
             ?? throw new RefusedException(RefusalReason.Invalid, "Choose an area.");
 
         Profile? addedBy = null;
+        (double Latitude, double Longitude)? street = null;
         return await TableStorage.RetryAsync(
             async () =>
             {
@@ -324,8 +326,12 @@ internal sealed class CupService(
                     return new AddPlaceResult(null, similar);
                 }
 
-                // Counted once, also when saving the place takes another try.
-                addedBy ??= await CountPlaceAsync(subject, cancellationToken);
+                // Counted and looked up once, also when saving the place takes another try.
+                if (addedBy is null)
+                {
+                    addedBy = await CountPlaceAsync(subject, cancellationToken);
+                    street = hasPosition ? null : await streets.FindMiddleAsync(address, area.Slug, cancellationToken);
+                }
 
                 var slugName = SearchText.Slug(name);
                 var slug = $"{(slugName.Length > 0 ? slugName : "cafe")}-{area.Slug}";
@@ -344,8 +350,9 @@ internal sealed class CupService(
                     Status = addedBy.Role >= ProfileRole.Moderator ? PlaceStatus.Active : PlaceStatus.Pending,
                     AreaSlug = area.Slug,
                     Address = address,
-                    Latitude = hasPosition ? command.Latitude : null,
-                    Longitude = hasPosition ? command.Longitude : null,
+                    Latitude = hasPosition ? command.Latitude : street?.Latitude,
+                    Longitude = hasPosition ? command.Longitude : street?.Longitude,
+                    IsStreetPosition = street is not null,
                     CreatedByProfileId = addedBy.Id,
                     CreatedAt = UtcNow,
                     UpdatedAt = UtcNow,
@@ -393,7 +400,7 @@ internal sealed class CupService(
         var similarity = new WordSimilarity(searchText);
         return places
             .Where(place => (place.ChainSlug is null && added.HasNameOf(place))
-                || (latitude is null || longitude is null || place.Latitude is null
+                || (latitude is null || longitude is null || place.Latitude is null || place.IsStreetPosition
                     ? place.AreaSlug == areaSlug
                     : Math.Abs(place.Latitude.Value - latitude.Value) < NearbyDegrees
                         && Math.Abs(place.Longitude!.Value - longitude.Value) < NearbyDegrees))

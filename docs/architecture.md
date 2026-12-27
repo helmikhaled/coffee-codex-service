@@ -87,7 +87,7 @@ is in its repository.
 | System | Used for | When it does not answer |
 | --- | --- | --- |
 | Auth0 | Signing in, and the name and confirmed address of a new member | Signed-in people go on until their token ends. A new member gets a name they can change |
-| OpenStreetMap | The cafe import, and the street of one cafe | The import can be repeated, and the street stays empty |
+| OpenStreetMap | The cafe import, and the street of one cafe or the middle of that street | The import can be repeated, the street stays empty, and `find-positions` looks again |
 | Google short links | The name of a cafe from a shared link. Only the redirect is read, never the page | The form is filled in by hand |
 | Azure Communication Services | Sending sign-in codes for Auth0. Not connected yet | Google and a password still work |
 | Google Analytics | Counting visits, as before the revamp | Nothing is lost |

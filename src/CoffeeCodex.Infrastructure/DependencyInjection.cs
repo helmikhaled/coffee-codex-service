@@ -65,6 +65,8 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(5));
         services.AddHttpClient<IPlaceLinkReader, GoogleLinkReader>(client => client.Timeout = TimeSpan.FromSeconds(5))
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false });
+        services.AddSingleton<StreetQueue>();
+        services.AddScoped<StreetPositions>();
         services.AddHttpClient<StreetFinder>(client =>
             client.DefaultRequestHeaders.UserAgent.ParseAdd("coffee-place-lookup/1.0"));
         services.AddHttpClient<IPlaceImporter, PlaceImporter>(client =>

@@ -24,7 +24,7 @@ public sealed partial record SamePlace(string Name, string AreaSlug, string? Add
             return false;
         }
 
-        if (Latitude is { } latitude && Longitude is { } longitude && place is { Latitude: { } otherLatitude, Longitude: { } otherLongitude })
+        if (Latitude is { } latitude && Longitude is { } longitude && place is { IsStreetPosition: false, Latitude: { } otherLatitude, Longitude: { } otherLongitude })
         {
             return MapPlace.DistanceKm(latitude, longitude, otherLatitude, otherLongitude) * 1000 <= SameMetres;
         }

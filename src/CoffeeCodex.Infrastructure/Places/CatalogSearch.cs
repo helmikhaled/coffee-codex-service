@@ -126,7 +126,7 @@ internal sealed class CatalogSearch(Catalogue catalogue, Contributions contribut
                 PlaceSummaryDto.From(found.Place),
                 found.Rating?.Score,
                 found.Rating?.Raters ?? 0,
-                found.Km is { } km ? Math.Round(km, 1) : null,
+                found.Km is { } km ? Rounded(km, found.Place.IsStreetPosition) : null,
                 found.Served?.LastHadAt,
                 found.Served?.HadBy ?? 0,
                 found.Served?.SaidYes ?? 0,
@@ -204,6 +204,9 @@ internal sealed class CatalogSearch(Catalogue catalogue, Contributions contribut
     };
 
     /// <summary>All we know about a drink at one place.</summary>
+    /// <summary>In half kilometres when only the street is known, as "under 100 m" would then be a guess.</summary>
+    private static double Rounded(double km, bool isStreet) => isStreet ? Math.Max(1, Math.Round(km * 2)) / 2 : Math.Round(km, 1);
+
     private sealed record Found(Place Place, double? Km, DrinkRating? Rating, DrinkServed? Served, Menu? Menu, Guid DrinkId)
     {
         public bool IsOnMenu => Menu?.Drinks.Contains(DrinkId) == true;

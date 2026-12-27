@@ -29,6 +29,9 @@ public sealed class Place
 
     public double? Longitude { get; set; }
 
+    /// <summary>The position is the middle of its street, from the address, and not the place itself.</summary>
+    public bool IsStreetPosition { get; set; }
+
     /// <summary>For example "node/123"; null for places added by members.</summary>
     public string? OsmId { get; set; }
 

@@ -11,7 +11,8 @@ public sealed record ReadPlaceLinkCommand(string? Link);
 /// <summary>A suggestion for the form. Nothing is saved.</summary>
 /// <param name="AreaSlug">Null when the link does not tell.</param>
 /// <param name="Address">Null when not known.</param>
-public sealed record PlaceFromLink(string Name, PlaceKind Kind, string? AreaSlug, string? Address = null);
+/// <param name="IsOutside">The link says that it is not in Klang Valley, so it cannot be added.</param>
+public sealed record PlaceFromLink(string Name, PlaceKind Kind, string? AreaSlug, string? Address = null, bool IsOutside = false);
 
 public interface IPlaceLinkReader
 {
@@ -68,16 +69,21 @@ public static partial class GoogleLink
 
         // The Google Maps app puts the address after the name. After a search, a comma can mean anything.
         var address = parts is [_, { Length: > 0 and <= 500 } rest] && link.AbsolutePath != "/search" ? rest : null;
-        return new PlaceFromLink(name, MapPlace.KindOf(name), (AreaByPosition(link) ?? AreaByName(text!))?.Slug, address);
+        var pin = Pin(link);
+        return KlangValley.IsOutside(pin?.Latitude, pin?.Longitude, address)
+            ? new PlaceFromLink(name, MapPlace.KindOf(name), AreaSlug: null, address, IsOutside: true)
+            : new PlaceFromLink(name, MapPlace.KindOf(name), (AreaByPosition(link) ?? AreaByName(text!))?.Slug, address);
     }
 
     /// <summary>Only to suggest the area and street. The position itself is Google's and is not kept.</summary>
     /// <returns>Null without a pin in Klang Valley.</returns>
     public static (double Latitude, double Longitude)? Position(Uri link) =>
+        Pin(link) is var (latitude, longitude) && MapPlace.NearestArea(latitude, longitude) is not null ? (latitude, longitude) : null;
+
+    private static (double Latitude, double Longitude)? Pin(Uri link) =>
         PinInPath().Match(link.AbsolutePath) is { Success: true } match
         && double.TryParse(match.Groups["lat"].Value, CultureInfo.InvariantCulture, out var latitude)
         && double.TryParse(match.Groups["lng"].Value, CultureInfo.InvariantCulture, out var longitude)
-        && MapPlace.NearestArea(latitude, longitude) is not null
             ? (latitude, longitude)
             : null;
 

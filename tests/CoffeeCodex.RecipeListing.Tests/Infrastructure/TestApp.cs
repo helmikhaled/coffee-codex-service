@@ -5,6 +5,7 @@ using CoffeeCodex.Domain.Places;
 using CoffeeCodex.Domain.Profiles;
 using CoffeeCodex.Domain.Recipes;
 using CoffeeCodex.Infrastructure;
+using CoffeeCodex.Infrastructure.Places;
 using CoffeeCodex.Infrastructure.ReadModels;
 using CoffeeCodex.Infrastructure.Storage;
 using Microsoft.Extensions.Configuration;
@@ -17,13 +18,17 @@ internal sealed class TestApp : IAsyncDisposable
 {
     private readonly ServiceProvider _services;
 
-    private TestApp(ServiceProvider services, string prefix)
+    private TestApp(ServiceProvider services, FakeMap map, string prefix)
     {
         _services = services;
+        Map = map;
         Prefix = prefix;
     }
 
     public string Prefix { get; }
+
+    /// <summary>Down, until a test gives it an answer.</summary>
+    public FakeMap Map { get; }
 
     public TableStorage Storage => _services.GetRequiredService<TableStorage>();
 
@@ -42,12 +47,14 @@ internal sealed class TestApp : IAsyncDisposable
     {
         prefix ??= NewPrefix();
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(Settings(prefix)).Build();
-        var services = new ServiceCollection()
+        var map = new FakeMap();
+        var collection = new ServiceCollection()
             .AddSingleton(clock ?? TimeProvider.System)
-            .AddInfrastructureServices(configuration)
-            .BuildServiceProvider();
+            .AddInfrastructureServices(configuration);
+        collection.AddHttpClient<StreetFinder>().ConfigurePrimaryHttpMessageHandler(() => map);
+        var services = collection.BuildServiceProvider();
         await services.InitializeStorageAsync();
-        var app = new TestApp(services, prefix);
+        var app = new TestApp(services, map, prefix);
         app.Changes.Delay = TimeSpan.Zero;
         return app;
     }
