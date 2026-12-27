@@ -99,6 +99,8 @@ internal sealed class ProfileRepository(
             return false;
         }
 
+        // Finish it even when the visitor leaves now: an address without a profile could never sign in again.
+        cancellationToken = CancellationToken.None;
         if (profile.EmailKey is not null && !await TryTakeEmailAsync(profile.EmailKey, profile.Id, cancellationToken))
         {
             await FreeHandleAsync(profile.Handle);

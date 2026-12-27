@@ -188,8 +188,14 @@ public sealed class ProfileService(
             handle = Handles.WithSuffix(handle);
         }
 
-        for (var attempt = 0; attempt < 3; attempt++)
+        for (var attempt = 0; attempt < 5; attempt++)
         {
+            // Another first visit may still be saving this person: 0.1, 0.2, 0.4 and 0.8 seconds.
+            if (attempt > 0)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(50 << attempt), cancellationToken);
+            }
+
             if (email is not null && await repository.FindByEmailAsync(email.Key, cancellationToken) is { } known)
             {
                 // The same person, who signed in another way before.
