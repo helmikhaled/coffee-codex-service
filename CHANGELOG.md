@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.5
+
+### Fixed
+
+- Added cafes also show for "near me" when their address has a section without a space, such as "Jalan SS21/58"
+
 ## 1.0.4
 
 ### Fixed

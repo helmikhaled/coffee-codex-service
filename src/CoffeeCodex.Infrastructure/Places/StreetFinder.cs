@@ -115,11 +115,14 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
             .Where(part => !Towns.Contains(SearchText.From(part)))
             .DistinctBy(part => SearchText.From(part));
 
-    /// <summary>"2, Jln Galloway, 50150 Kuala Lumpur" gives "Jalan Galloway".</summary>
+    /// <summary>"2, Jln Galloway, 50150 Kuala Lumpur" gives "Jalan Galloway", and "38, Jalan SS21/58" gives "Jalan SS 21/58".</summary>
     private static string? Street(string? address) =>
         StreetName().Match(address ?? string.Empty) is { Success: true } match
-            ? ShortForStreet().Replace(match.Value.Trim(), "Jalan ")
+            ? WithSpace(ShortForStreet().Replace(match.Value.Trim(), "Jalan "))
             : null;
+
+    /// <summary>The map writes a space between the letters and number of a section, and finds nothing without it.</summary>
+    private static string WithSpace(string street) => SectionWithoutSpace().Replace(street, "$1 ");
 
     private async Task<T?> AskAsync<T>(string question, CancellationToken cancellationToken)
         where T : class
@@ -141,6 +144,9 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
 
     [GeneratedRegex(@"\b(jalan|jln\.?|lorong|persiaran|lebuh|lebuhraya|lingkaran|changkat|medan)\s+((?!\b[0-9]{5}\b)[^,])+", RegexOptions.IgnoreCase)]
     private static partial Regex StreetName();
+
+    [GeneratedRegex(@"\b(ss|pjs|pju|usj|bu|bk)(?=[0-9])", RegexOptions.IgnoreCase)]
+    private static partial Regex SectionWithoutSpace();
 
     /// <summary>Units, floors, postcodes, sections of a town, and councils.</summary>
     [GeneratedRegex(@"\b(unit|lot|block|blok|level|floor|tingkat|seksyen|section|council|majlis|taman)\b|\b[0-9]{5}\b|^(ss|pjs|pju|usj)\s*[0-9]+$|^[a-z]{0,3}[0-9]*(-[a-z0-9]+)+$", RegexOptions.IgnoreCase)]
@@ -168,7 +174,7 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         public bool HasName(string text) => (OtherNames?.Values ?? Enumerable.Empty<string>())
             .Append(Name ?? string.Empty)
             .SelectMany(name => name.Split(" - ").Append(name))
-            .Any(name => SearchText.From(name) == text);
+            .Any(name => SearchText.From(WithSpace(name)) == text);
     }
 }
 

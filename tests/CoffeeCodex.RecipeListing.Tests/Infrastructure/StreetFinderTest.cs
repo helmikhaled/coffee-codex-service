@@ -24,6 +24,19 @@ public sealed class StreetFinderTest
     }
 
     [Theory]
+    [InlineData("38, Jalan SS21/58", "Jalan SS 21/58")]
+    [InlineData("70,Jalan SS2/67, SS2, 47300 Petaling Jaya", "Jalan SS 2/67")]
+    [InlineData("9, Jln PJU1A/42", "Jalan PJU 1A/42")]
+    [InlineData("9, Jalan PJU 1A/42", "Jalan PJU 1A/42")]
+    public async Task FindMiddle_WritesSectionsAsTheMapDoes(string address, string street)
+    {
+        var map = new FakeMap { Answer = $$"""[{"category":"highway","name":"{{street}}","boundingbox":["3.13","3.131","101.67","101.671"]}]""" };
+
+        Assert.NotNull(await Finder(map).FindMiddleAsync("Kopi", address, "bangsar", default));
+        Assert.Contains($"&street={street}&viewbox=", Assert.Single(map.Asked));
+    }
+
+    [Theory]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("Bangsar")]
