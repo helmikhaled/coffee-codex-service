@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.1
+
+### Fixed
+
+- The pictures of a live recipe stay until the ones that replace them are approved
+- New pictures that a moderator saves in the form are approved, instead of staying hidden
+
 ## 1.0.0
 
 "Rank Every Cup": from a library of recipes to a place where people who drink coffee help the people who make it. Why and how is in

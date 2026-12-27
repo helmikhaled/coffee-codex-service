@@ -51,6 +51,7 @@ Built means that the code and its tests are in this repository.
 | [018 Share it](specs/018-share-it/prd.md) | First part built, to be tried in real chat apps once it is live | [DrinkCards](../src/CoffeeCodex.Infrastructure/Share/DrinkCards.cs) | [DrinkCardsTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/DrinkCardsTest.cs), [ShareEndpointTest](../tests/CoffeeCodex.RecipeListing.Tests/Api/ShareEndpointTest.cs) |
 | [019 Email code](specs/019-email-code/prd.md) | First part built, waits for the mail service | [EmailReader](../src/CoffeeCodex.Infrastructure/Profiles/EmailReader.cs), [YoungScores](../src/CoffeeCodex.Infrastructure/Moderation/YoungScores.cs) | [EmailReaderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/EmailReaderTest.cs), [ProfileRepositoryTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/ProfileRepositoryTest.cs) |
 | [020 Architecture model](specs/020-architecture-model/prd.md) | Built | [draw.mjs](../tools/architecture/draw.mjs) | It checks the model in the test workflow |
+| [021 Pictures until approved](specs/021-pictures-until-approved/prd.md) | Built | [Recipe](../src/CoffeeCodex.Domain/Recipes/Recipe.cs), [RecipeService](../src/CoffeeCodex.Infrastructure/Recipes/RecipeService.cs) | [RecipeServiceTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/RecipeServiceTest.cs), [AccountDeletionTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/AccountDeletionTest.cs) |
 
 ## Where SPEC.md and the code differ
 

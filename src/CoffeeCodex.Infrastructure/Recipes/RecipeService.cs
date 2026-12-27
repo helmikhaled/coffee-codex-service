@@ -77,7 +77,7 @@ internal sealed class RecipeService(
 
         var id = Guid.CreateVersion7();
         var createdAt = UtcNow;
-        var owner = await UsePhotosAsync(subject, id, [], draft.Photos, isNew: true, cancellationToken);
+        var owner = await UsePhotosAsync(subject, id, null, draft.Photos, cancellationToken);
         await TableStorage.RetryAsync(
             async () =>
             {
@@ -119,7 +119,7 @@ internal sealed class RecipeService(
             throw new RefusedException(RefusalReason.NotFound, "This recipe was not found.");
         }
 
-        await UsePhotosAsync(subject, id, current.Images, draft.Photos, isNew: false, cancellationToken);
+        await UsePhotosAsync(subject, id, current, draft.Photos, cancellationToken);
         var updatedAt = UtcNow;
         var isModerating = current.OwnerProfileId != editor.Id;
 
@@ -134,9 +134,9 @@ internal sealed class RecipeService(
                 id,
                 recipe =>
                 {
-                    var before = recipe.Images;
+                    var before = recipe.GetAllImages();
                     Apply(draft, recipe, editor);
-                    removed = before.ExceptBy(recipe.Images.Select(image => image.Id), image => image.Id).ToList();
+                    removed = FindRemoved(before, recipe);
                     recipe.UpdatedAt = updatedAt;
                     if (isModerating)
                     {
@@ -158,12 +158,7 @@ internal sealed class RecipeService(
             throw;
         }
 
-        foreach (var uploads in removed.Where(image => image.UploadedBy is not null).GroupBy(image => image.UploadedBy!.Value))
-        {
-            await ForgetPhotosAsync(uploads.Key, uploads.Select(image => image.Id).ToList(), cancellationToken);
-        }
-
-        await photoFiles.DeleteAsync(removed.Select(image => image.Id), cancellationToken);
+        await DeletePhotosAsync(removed, cancellationToken);
     }
 
     public async Task<IReadOnlyList<RecipeForReviewDto>> GetQueueAsync(CancellationToken cancellationToken)
@@ -197,6 +192,7 @@ internal sealed class RecipeService(
         var moderator = (await members.LoadAsync(subject, cancellationToken)).Profile;
         var now = UtcNow;
         Func<Task> takeBack = () => Task.CompletedTask;
+        List<RecipeImage> removed = [];
         try
         {
             var isLogged = false;
@@ -224,11 +220,17 @@ internal sealed class RecipeService(
                     recipe.Status = command.Approve ? RecipeStatus.Live : RecipeStatus.Rejected;
                     recipe.RejectionReason = command.Approve ? null : reason;
                     recipe.ReviewedAt = now;
+                    var before = recipe.GetAllImages();
                     if (command.Approve)
                     {
-                        recipe.Images = recipe.Images.ConvertAll(image => image with { IsApproved = true });
+                        recipe.ApproveImages();
+                    }
+                    else
+                    {
+                        recipe.EarlierImages = null;
                     }
 
+                    removed = FindRemoved(before, recipe);
                     return true;
                 },
                 cancellationToken);
@@ -242,7 +244,12 @@ internal sealed class RecipeService(
             await takeBack();
             throw;
         }
+
+        await DeletePhotosAsync(removed, cancellationToken);
     }
+
+    private static List<RecipeImage> FindRemoved(List<RecipeImage> before, Recipe recipe) =>
+        before.ExceptBy(recipe.GetAllImages().Select(image => image.Id), image => image.Id).ToList();
 
     private static bool MayEdit(Profile editor, Recipe recipe) =>
         editor.Role >= ProfileRole.Moderator || recipe.OwnerProfileId == editor.Id;
@@ -288,31 +295,39 @@ internal sealed class RecipeService(
             draft.TimeInMinutes);
         recipe.Ingredients = draft.Ingredients!.Select(item => new RecipeIngredient(item.Name!, item.QuantityValue, item.Unit!)).ToList();
         recipe.Steps = draft.Steps!.Select(step => step!).ToList();
-        recipe.Images = draft.Photos?
-            .Select(id => recipe.Images.Find(image => image.Id == id)
-                ?? new RecipeImage(id, $"/photos/{id}", null, editor.Role >= ProfileRole.Moderator, editor.Id))
-            .ToList() ?? recipe.Images;
+        if (draft.Photos is not null)
+        {
+            // A moderator has seen the photos in the form, so saving them approves them.
+            var isModerator = editor.Role >= ProfileRole.Moderator;
+            var known = recipe.GetAllImages();
+            recipe.ReplaceImages(draft.Photos
+                .Select(id => known.Find(image => image.Id == id) ?? new RecipeImage(id, $"/photos/{id}", null, false, editor.Id))
+                .Select(image => image with { IsApproved = image.IsApproved || isModerator })
+                .ToList());
+        }
     }
 
     /// <summary>
     /// Checks the photos and marks the new ones as used, so that no upload is on two recipes.
     /// A new recipe also counts toward today's limit.
     /// </summary>
+    /// <param name="current">Null when the recipe is new.</param>
     private Task<Profile> UsePhotosAsync(
         string subject,
         Guid recipeId,
-        List<RecipeImage> current,
+        Recipe? current,
         IReadOnlyList<Guid>? photos,
-        bool isNew,
         CancellationToken cancellationToken)
     {
+        var isNew = current is null;
+
         // Older recipes may have more photos, and keep them.
-        if (photos is not null && (photos.Count > Math.Max(MaxPhotos, current.Count) || photos.Distinct().Count() != photos.Count))
+        if (photos is not null && (photos.Count > Math.Max(MaxPhotos, current?.Images.Count ?? 0) || photos.Distinct().Count() != photos.Count))
         {
             throw new RefusedException(RefusalReason.Invalid, $"Add up to {MaxPhotos} photos.");
         }
 
-        var added = (photos ?? []).Except(current.Select(image => image.Id)).ToList();
+        var added = (photos ?? []).Except(current?.GetAllImages().Select(image => image.Id) ?? []).ToList();
         return TableStorage.RetryAsync(
             async () =>
             {
@@ -342,6 +357,16 @@ internal sealed class RecipeService(
                 return member.Profile;
             },
             cancellationToken);
+    }
+
+    private async Task DeletePhotosAsync(List<RecipeImage> images, CancellationToken cancellationToken)
+    {
+        foreach (var uploads in images.Where(image => image.UploadedBy is not null).GroupBy(image => image.UploadedBy!.Value))
+        {
+            await ForgetPhotosAsync(uploads.Key, uploads.Select(image => image.Id).ToList(), cancellationToken);
+        }
+
+        await photoFiles.DeleteAsync(images.Select(image => image.Id), cancellationToken);
     }
 
     private Task ForgetPhotosAsync(Guid uploader, List<Guid> photos, CancellationToken cancellationToken) =>

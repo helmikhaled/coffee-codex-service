@@ -247,6 +247,68 @@ public sealed class RecipeServiceTest : IAsyncLifetime
         Assert.Equal([$"{extra}"], await _app.PhotoFileNamesAsync());
     }
 
+    [Fact]
+    public async Task ReplacedPhotos_OfALiveRecipe_StayUntilTheNewOnesAreApproved()
+    {
+        var (old, kept) = (await UploadAsync("ali"), await UploadAsync("ali"));
+        var id = await CreateAsync("ali", old, kept);
+        await ReviewAsync(id, approve: true);
+
+        var added = await UploadAsync("ali");
+        await EditAsync("ali", id, Draft with { Photos = [added, kept] });
+        await EditAsync("ali", id, Draft with { Title = "Magic" });
+        Assert.Equal([old, kept], await ShownAsync(id));
+        Assert.NotNull(await SeeAsync(null, old));
+        Assert.Null(await SeeAsync(null, added));
+        Assert.Equal([added, kept], Assert.Single(await QueueAsync()).Recipe.Images.Select(image => image.Id));
+
+        // A second thought does not lose what visitors see, and deletes what nobody will.
+        var better = await UploadAsync("ali");
+        await EditAsync("ali", id, Draft with { Photos = [better] });
+        Assert.Equal([old, kept], await ShownAsync(id));
+        Assert.Null(await SeeAsync("ali", added));
+
+        await ReviewAsync(id, approve: true);
+        Assert.Equal([better], await ShownAsync(id));
+        Assert.Equal([$"{better}"], await _app.PhotoFileNamesAsync());
+        Assert.Null(await SeeAsync("ali", old));
+    }
+
+    [Fact]
+    public async Task RemovedPhotos_OfALiveRecipe_GoAtOnce_WhenNothingNewWaits()
+    {
+        var (old, kept) = (await UploadAsync("ali"), await UploadAsync("ali"));
+        var id = await CreateAsync("ali", old, kept);
+        await ReviewAsync(id, approve: true);
+
+        await EditAsync("ali", id, Draft with { Photos = [await UploadAsync("ali")] });
+        await EditAsync("ali", id, Draft with { Photos = [kept] });
+        Assert.Equal([kept], await ShownAsync(id));
+        Assert.Equal([$"{kept}"], await _app.PhotoFileNamesAsync());
+    }
+
+    [Fact]
+    public async Task NewPhotos_ThatAModeratorSavesOrRejects_DoNotLeaveOldOnesBehind()
+    {
+        var old = await UploadAsync("ali");
+        var id = await CreateAsync("ali", old);
+        await ReviewAsync(id, approve: true);
+
+        var added = await UploadAsync("ali");
+        await EditAsync("ali", id, Draft with { Photos = [added] });
+        await EditAsync("mod", id, Draft with { Title = "Magic", Photos = [added] });
+        Assert.Equal([added], await ShownAsync(id));
+        Assert.Empty(await QueueAsync());
+
+        var blurred = await UploadAsync("ali");
+        await EditAsync("ali", id, Draft with { Photos = [blurred] });
+        await ReviewAsync(id, approve: false, reason: "Blurred.");
+        Assert.Null(await SeeAsync(null, added));
+        Assert.Equal([$"{blurred}"], await _app.PhotoFileNamesAsync());
+    }
+
+    private async Task<IEnumerable<Guid>> ShownAsync(Guid id) => (await PublicAsync(id))!.Images.Select(image => image.Id);
+
     private Task<Guid> CreateAsync(string person, params Guid[] photos) =>
         UseAsync(recipes => recipes.CreateAsync(person, Draft with { Photos = photos }, default));
 

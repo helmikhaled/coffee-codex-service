@@ -57,7 +57,7 @@ internal sealed class PhotoService(
     {
         var recipes = await catalogue.Recipes.GetAsync(cancellationToken);
         return recipes.Values.Any(row => row.Value.Status == RecipeStatus.Live
-                && row.Value.Images.Exists(image => image.Id == id && image.IsApproved))
+                && row.Value.GetShownImages().Exists(image => image.Id == id))
             ? await files.FindAsync(id, cancellationToken)
             : null;
     }
@@ -74,7 +74,7 @@ internal sealed class PhotoService(
         {
             // Someone else's photo shows only on a recipe, to its author and to moderators.
             var recipes = await catalogue.Recipes.RefreshAsync(cancellationToken);
-            var recipe = recipes.Values.FirstOrDefault(row => row.Value.Images.Exists(image => image.Id == id))?.Value;
+            var recipe = recipes.Values.FirstOrDefault(row => row.Value.GetAllImages().Exists(image => image.Id == id))?.Value;
             var profile = await storage.FindAsync<Profile>(Tables.Members, partition, Members.ProfileKey, cancellationToken);
             if (recipe is null || (recipe.OwnerProfileId != viewer && !(profile?.Value.Role >= ProfileRole.Moderator)))
             {

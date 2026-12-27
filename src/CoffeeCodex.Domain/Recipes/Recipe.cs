@@ -64,7 +64,36 @@ public sealed class Recipe
     /// <summary>The cover first.</summary>
     public List<RecipeImage> Images { get; set; } = [];
 
+    /// <summary>What everyone still sees while the photos that replace them wait for a moderator. Null when nothing waits.</summary>
+    public List<RecipeImage>? EarlierImages { get; set; }
+
     public List<string> Tags { get; set; } = [];
+
+    /// <summary>The photos that everyone may see.</summary>
+    public List<RecipeImage> GetShownImages() => EarlierImages ?? Images.FindAll(image => image.IsApproved);
+
+    /// <summary>Every photo that still belongs to the recipe, shown or waiting.</summary>
+    public List<RecipeImage> GetAllImages() => Images.Concat(EarlierImages ?? []).DistinctBy(image => image.Id).ToList();
+
+    /// <summary>
+    /// Takes new photos. On a live recipe the approved ones that they replace stay until <see cref="ApproveImages"/>.
+    /// Photos that are only taken off go at once.
+    /// </summary>
+    public void ReplaceImages(List<RecipeImage> images)
+    {
+        var shown = GetShownImages();
+        var isWaiting = Status == RecipeStatus.Live
+            && images.Exists(image => !image.IsApproved)
+            && shown.Exists(image => !images.Exists(other => other.Id == image.Id));
+        Images = images;
+        EarlierImages = isWaiting ? shown : null;
+    }
+
+    public void ApproveImages()
+    {
+        Images = Images.ConvertAll(image => image with { IsApproved = true });
+        EarlierImages = null;
+    }
 }
 
 /// <summary>For a member, a copy of their name and picture that follows their profile.</summary>

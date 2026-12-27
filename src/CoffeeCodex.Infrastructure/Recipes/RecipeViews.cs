@@ -14,7 +14,7 @@ internal static class RecipeViews
         recipe.Slug,
         recipe.Title,
         recipe.Category,
-        recipe.Images.Find(image => image.IsApproved)?.Url,
+        recipe.GetShownImages().FirstOrDefault()?.Url,
         recipe.BrewCount,
         recipe.Author.Name,
         recipe.BrewSpecs?.Difficulty)
@@ -39,7 +39,7 @@ internal static class RecipeViews
         return chosen.OfType<Drink>().Distinct().Select(DrinkSummaryDto.From).ToList();
     }
 
-    /// <param name="withNewPhotos">Whether to include photos that no moderator has approved yet.</param>
+    /// <param name="withNewPhotos">Whether to give the photos as the author left them, also those that wait for a moderator.</param>
     public static RecipeDetailDto ToDetail(
         Recipe recipe,
         IReadOnlyDictionary<Guid, Row<Recipe>> all,
@@ -65,10 +65,8 @@ internal static class RecipeViews
                 : null,
             recipe.Ingredients.Select((item, index) => new IngredientDto(item.Name, item.QuantityValue, item.Unit, index + 1)).ToList(),
             recipe.Steps.Select((step, index) => new StepDto(index + 1, step)).ToList(),
-            recipe.Images
-                .Select((image, index) => (Image: image, Position: index + 1))
-                .Where(item => withNewPhotos || item.Image.IsApproved)
-                .Select(item => new ImageDto(item.Image.Id, item.Image.Url, item.Image.Caption, item.Position))
+            (withNewPhotos ? recipe.Images : recipe.GetShownImages())
+                .Select((image, index) => new ImageDto(image.Id, image.Url, image.Caption, index + 1))
                 .ToList(),
             recipe.Tags.Order(StringComparer.Ordinal).ToList())
         {
