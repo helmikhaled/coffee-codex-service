@@ -7,11 +7,17 @@ using CoffeeCodex.Application.Places;
 
 namespace CoffeeCodex.Infrastructure.Places;
 
-/// <summary>Asks OpenStreetMap which street a position is on, and where a street is. Its free service allows one question a second.</summary>
+/// <summary>Asks OpenStreetMap which street a position is on, and where a street or building is. Its free service allows one question a second.</summary>
 internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
 {
     /// <summary>The middle of a longer street says too little about where a cafe on it is.</summary>
     private const double MaxStreetKm = 2;
+
+    /// <summary>Someone may be waiting, a second for each.</summary>
+    private const int MaxBuildings = 2;
+
+    private static readonly HashSet<string> Towns =
+        [.. StartingLists.Areas.Select(area => SearchText.From(area.Name)), "selangor", "malaysia", "wilayah persekutuan", "bangi", "damansara", "sunway"];
 
     /// <summary>As far from the centre of its area as a place can be.</summary>
     private const double AreaDegrees = MapPlace.MaxAreaDistanceKm / MapPlace.DegreeKm;
@@ -29,27 +35,64 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
             : null;
     }
 
-    /// <summary>The middle of the street in the address, at most 1 km from any end of it. Null when it is not found.</summary>
+    /// <summary>
+    /// The middle of the street in the address, or else of the building in the name or address. At most 1 km from any end of it.
+    /// Null when the map has neither by exactly that name, or gives no quick answer.
+    /// </summary>
     public async Task<(double Latitude, double Longitude)?> FindMiddleAsync(
+        string name,
         string? address,
         string areaSlug,
         CancellationToken cancellationToken)
     {
-        if (Street(address) is not { } street || StartingLists.FindArea(areaSlug) is not { } area)
+        if (StartingLists.FindArea(areaSlug) is not { } area)
         {
             return null;
         }
 
-        var parts = await AskAsync<List<StreetPart>>(
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        limit.CancelAfter(TimeSpan.FromSeconds(6));
+        try
+        {
+            if (Street(address) is { } street && await FindMiddleAsync("street", street, area, limit.Token) is { } middle)
+            {
+                return middle;
+            }
+
+            foreach (var building in Buildings(name, address).Take(MaxBuildings))
+            {
+                if (await FindMiddleAsync("q", building, area, limit.Token) is { } found)
+                {
+                    return found;
+                }
+            }
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            // Took too long, which is no reason to keep the person waiting.
+        }
+
+        return null;
+    }
+
+    private async Task<(double Latitude, double Longitude)?> FindMiddleAsync(
+        string field,
+        string wanted,
+        StartingLists.AreaItem area,
+        CancellationToken cancellationToken)
+    {
+        var found = await AskAsync<List<MapItem>>(
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"search?format=jsonv2&countrycodes=my&limit=20&bounded=1&street={Uri.EscapeDataString(street)}&viewbox={area.Longitude - AreaDegrees},{area.Latitude + AreaDegrees},{area.Longitude + AreaDegrees},{area.Latitude - AreaDegrees}"),
+                $"search?format=jsonv2&countrycodes=my&limit=20&namedetails=1&bounded=1&{field}={Uri.EscapeDataString(wanted)}&viewbox={area.Longitude - AreaDegrees},{area.Latitude + AreaDegrees},{area.Longitude + AreaDegrees},{area.Latitude - AreaDegrees}"),
             cancellationToken);
 
         // Four numbers: south, north, west and east.
-        var boxes = parts?
-            .Where(part => part.Category == "highway" && part.Box is { Length: 4 })
-            .Select(part => Array.ConvertAll(part.Box!, side => double.Parse(side, CultureInfo.InvariantCulture)))
+        var text = SearchText.From(wanted);
+        var boxes = found?
+            .Where(item => field == "street" ? item.Category == "highway" : item.Category is not ("highway" or "place" or "boundary"))
+            .Where(item => item.Box is { Length: 4 } && item.HasName(text))
+            .Select(item => Array.ConvertAll(item.Box!, side => double.Parse(side, CultureInfo.InvariantCulture)))
             .ToList();
         if (boxes is not { Count: > 0 })
         {
@@ -59,6 +102,18 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         var (south, north, west, east) = (boxes.Min(box => box[0]), boxes.Max(box => box[1]), boxes.Min(box => box[2]), boxes.Max(box => box[3]));
         return MapPlace.DistanceKm(south, west, north, east) <= MaxStreetKm ? ((south + north) / 2, (west + east) / 2) : null;
     }
+
+    /// <summary>
+    /// "W Cafe @ Ara Damansara Medical Centre" gives "Ara Damansara Medical Centre", and "Unit 63-3, 3rd Floor, The Highway Centre,
+    /// Jalan Kilang, 46050 Petaling Jaya" gives "The Highway Centre".
+    /// </summary>
+    private static IEnumerable<string> Buildings(string name, string? address) =>
+        name.Split('@').Skip(1)
+            .Concat((address ?? string.Empty).Split(','))
+            .Select(part => part.Trim())
+            .Where(part => part.Count(char.IsLetter) >= 3 && !NotABuilding().IsMatch(part) && !StreetName().IsMatch(part))
+            .Where(part => !Towns.Contains(SearchText.From(part)))
+            .DistinctBy(part => SearchText.From(part));
 
     /// <summary>"2, Jln Galloway, 50150 Kuala Lumpur" gives "Jalan Galloway".</summary>
     private static string? Street(string? address) =>
@@ -87,6 +142,10 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
     [GeneratedRegex(@"\b(jalan|jln\.?|lorong|persiaran|lebuh|lebuhraya|lingkaran|changkat|medan)\s+((?!\b[0-9]{5}\b)[^,])+", RegexOptions.IgnoreCase)]
     private static partial Regex StreetName();
 
+    /// <summary>Units, floors, postcodes, sections of a town, and councils.</summary>
+    [GeneratedRegex(@"\b(unit|lot|block|blok|level|floor|tingkat|seksyen|section|council|majlis|taman)\b|\b[0-9]{5}\b|^(ss|pjs|pju|usj)\s*[0-9]+$|^[a-z]{0,3}[0-9]*(-[a-z0-9]+)+$", RegexOptions.IgnoreCase)]
+    private static partial Regex NotABuilding();
+
     [GeneratedRegex(@"^jln\.?\s+", RegexOptions.IgnoreCase)]
     private static partial Regex ShortForStreet();
 
@@ -98,10 +157,19 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         [property: JsonPropertyName("city")] string? City,
         [property: JsonPropertyName("town")] string? Town);
 
-    /// <summary>The map cuts a street into parts, for example where it becomes one-way.</summary>
-    private sealed record StreetPart(
+    /// <summary>A building, or a part of a street. The map cuts streets where they change, such as to one-way.</summary>
+    private sealed record MapItem(
         [property: JsonPropertyName("category")] string? Category,
-        [property: JsonPropertyName("boundingbox")] string[]? Box);
+        [property: JsonPropertyName("boundingbox")] string[]? Box,
+        [property: JsonPropertyName("name")] string? Name,
+        [property: JsonPropertyName("namedetails")] Dictionary<string, string>? OtherNames)
+    {
+        /// <summary>The map also answers with what is spelled alike, such as the next street. "A Place Where - APW" is also "APW".</summary>
+        public bool HasName(string text) => (OtherNames?.Values ?? Enumerable.Empty<string>())
+            .Append(Name ?? string.Empty)
+            .SelectMany(name => name.Split(" - ").Append(name))
+            .Any(name => SearchText.From(name) == text);
+    }
 }
 
 /// <summary>One question at a time, and at most one a second.</summary>

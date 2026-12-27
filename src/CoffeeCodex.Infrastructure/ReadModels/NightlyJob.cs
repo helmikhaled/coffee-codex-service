@@ -6,22 +6,27 @@ using Azure.Storage.Blobs.Models;
 using CoffeeCodex.Domain.Photos;
 using CoffeeCodex.Infrastructure.Moderation;
 using CoffeeCodex.Infrastructure.Photos;
+using CoffeeCodex.Infrastructure.Places;
 using CoffeeCodex.Infrastructure.Profiles;
 using CoffeeCodex.Infrastructure.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CoffeeCodex.Infrastructure.ReadModels;
 
-/// <summary>Once a day: copies all tables to one file, and deletes uploads that nothing uses.</summary>
+/// <summary>Once a day: copies all tables to one file, deletes uploads that nothing uses, and looks for missing positions.</summary>
 internal sealed class NightlyJob(
     TableStorage storage,
     Members members,
     PhotoFiles photoFiles,
     DeletedAccounts deletedAccounts,
     [FromKeyedServices(StorageSetup.BackupContainer)] BlobContainerClient backups,
+    IServiceScopeFactory scopes,
     TimeProvider timeProvider)
 {
     private const int DaysToKeepBackups = 30;
+
+    /// <summary>Some seconds each, in which ratings wait. The rest comes another night.</summary>
+    private const int PositionsPerNight = 10;
 
     /// <summary>Someone may come back to an unfinished recipe.</summary>
     private static readonly TimeSpan KeepUnused = TimeSpan.FromDays(7);
@@ -34,6 +39,8 @@ internal sealed class NightlyJob(
         {
             await DeleteUnusedPhotosAsync(cancellationToken);
             await BackUpAsync(cancellationToken);
+            await using var scope = scopes.CreateAsyncScope();
+            await scope.ServiceProvider.GetRequiredService<StreetPositions>().FindAsync(save: true, cancellationToken, PositionsPerNight);
         }
     }
 
