@@ -103,6 +103,40 @@ public sealed class ProfileRepositoryTest : IAsyncLifetime
     }
 
     [Fact]
+    public async Task AFirstVisit_WaitsForAnotherOne_ThatIsStillSavingTheProfile()
+    {
+        var first = new Profile { Auth0Subject = "way|1", Handle = "ali", DisplayName = "Ali" };
+        var email = await _app.UseAsync((IEmailReader emails) => Task.FromResult(emails.Read("ali@example.com")!));
+        Assert.True(await _app.UseAsync((IProfileRepository profiles) => profiles.TryTakeEmailAsync(email.Key, first.Id, default)));
+
+        var second = SignInAsync("way|2", new("Ali", null, "ali@example.com"));
+        await Task.Delay(250);
+        await _app.Storage.SaveAsync(
+            Tables.Members,
+            Catalogue.Key(first.Id),
+            [Change.Add(Members.ProfileKey, first), Change.Add(Members.StateKey, new MemberState())],
+            default);
+
+        Assert.Equal(first.Id, (await second).Id);
+    }
+
+    [Fact]
+    public async Task AFirstVisitThatIsCutOff_DoesNotKeepTheAddress()
+    {
+        for (var visit = 0; visit < 30; visit++)
+        {
+            var identity = new IdentityProfile("Ali", null, $"ali{visit}@example.com");
+            using var closed = new CancellationTokenSource();
+            var cutOff = UseAsync(service => service.GetOrCreateAsync($"way|{visit}", "token", false, true, closed.Token), identity);
+            await Task.Delay(visit / 2);
+            await closed.CancelAsync();
+            await Record.ExceptionAsync(() => cutOff);
+
+            Assert.Equal(ProfileStanding.Counts, (await SignInAsync($"way|{visit}", identity)).Standing);
+        }
+    }
+
+    [Fact]
     public async Task AnAddressThatIsConfirmedLater_StartsToCount_AndAThrowawayOneDoesNot()
     {
         Assert.Equal(ProfileStanding.NeedsEmail, (await SignInAsync("auth0|1", new("Ali", null))).Standing);
