@@ -1,0 +1,2377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="coffee-codex">
+  <name xml:lang="en">Coffee Codex</name>
+  <documentation xml:lang="en">The architecture of Coffee Codex, for both repositories. Import it in Archi or another ArchiMate tool. After a change, run "node tools/architecture/draw.mjs".</documentation>
+  <elements>
+    <element identifier="st-drinkers" xsi:type="Stakeholder">
+      <name xml:lang="en">Coffee drinkers</name>
+    </element>
+    <element identifier="st-home" xsi:type="Stakeholder">
+      <name xml:lang="en">Home baristas</name>
+    </element>
+    <element identifier="st-cafes" xsi:type="Stakeholder">
+      <name xml:lang="en">Baristas and cafe owners</name>
+    </element>
+    <element identifier="st-team" xsi:type="Stakeholder">
+      <name xml:lang="en">Owner and moderators</name>
+    </element>
+    <element identifier="st-members" xsi:type="Stakeholder">
+      <name xml:lang="en">Members</name>
+    </element>
+    <element identifier="dr-find" xsi:type="Driver">
+      <name xml:lang="en">Good cups are hard to find</name>
+    </element>
+    <element identifier="dr-halves" xsi:type="Driver">
+      <name xml:lang="en">Recipes and cafes were two separate halves</name>
+    </element>
+    <element identifier="dr-feedback" xsi:type="Driver">
+      <name xml:lang="en">Cafes rarely hear what to improve</name>
+    </element>
+    <element identifier="dr-trust" xsi:type="Driver">
+      <name xml:lang="en">Ratings elsewhere can be bought</name>
+    </element>
+    <element identifier="dr-money" xsi:type="Driver">
+      <name xml:lang="en">A passion project without income</name>
+    </element>
+    <element identifier="dr-privacy" xsi:type="Driver">
+      <name xml:lang="en">Personal data protection law</name>
+      <documentation xml:lang="en">The Personal Data Protection Act 2010 of Malaysia.</documentation>
+    </element>
+    <element identifier="go-find" xsi:type="Goal">
+      <name xml:lang="en">Find it: the best cup nearby</name>
+    </element>
+    <element identifier="go-make" xsi:type="Goal">
+      <name xml:lang="en">Make it: great coffee at home</name>
+    </element>
+    <element identifier="go-improve" xsi:type="Goal">
+      <name xml:lang="en">Coffee gets better with every cup</name>
+    </element>
+    <element identifier="go-rank" xsi:type="Goal">
+      <name xml:lang="en">Rank it: scores people can trust</name>
+    </element>
+    <element identifier="go-free" xsi:type="Goal">
+      <name xml:lang="en">Free for everyone, and not for sale</name>
+    </element>
+    <element identifier="go-data" xsi:type="Goal">
+      <name xml:lang="en">Hold as little about people as possible</name>
+    </element>
+    <element identifier="pr-drink" xsi:type="Principle">
+      <name xml:lang="en">We rank the drink, not the place</name>
+    </element>
+    <element identifier="pr-kinds" xsi:type="Principle">
+      <name xml:lang="en">Every kind of coffee counts</name>
+    </element>
+    <element identifier="pr-kind" xsi:type="Principle">
+      <name xml:lang="en">Honest, kind and specific</name>
+    </element>
+    <element identifier="pr-real" xsi:type="Principle">
+      <name xml:lang="en">Real people, real cups</name>
+    </element>
+    <element identifier="pr-nopay" xsi:type="Principle">
+      <name xml:lang="en">No payments, ads or paid places</name>
+    </element>
+    <element identifier="pr-little" xsi:type="Principle">
+      <name xml:lang="en">What we do not keep cannot leak</name>
+    </element>
+    <element identifier="rq-list" xsi:type="Requirement">
+      <name xml:lang="en">One list of drinks, with add-ons</name>
+      <documentation xml:lang="en">Spec 016 of the service.</documentation>
+    </element>
+    <element identifier="rq-link" xsi:type="Requirement">
+      <name xml:lang="en">Every recipe leads to a drink and its cafes</name>
+      <documentation xml:lang="en">Spec 014.</documentation>
+    </element>
+    <element identifier="rq-notes" xsi:type="Requirement">
+      <name xml:lang="en">Quick notes about the drink, never about people</name>
+      <documentation xml:lang="en">Spec 017.</documentation>
+    </element>
+    <element identifier="rq-once" xsi:type="Requirement">
+      <name xml:lang="en">One person counts once, and it takes 3 for a score</name>
+      <documentation xml:lang="en">Specs 014 and 019.</documentation>
+    </element>
+    <element identifier="co-hosting" xsi:type="Constraint">
+      <name xml:lang="en">Free or low-cost hosting only</name>
+      <documentation xml:lang="en">docs/SPEC.md, working rules.</documentation>
+    </element>
+    <element identifier="rq-print" xsi:type="Requirement">
+      <name xml:lang="en">Keep a fingerprint of the address, never a position</name>
+      <documentation xml:lang="en">Specs 014 and 019.</documentation>
+    </element>
+    <element identifier="ro-visitor" xsi:type="BusinessRole">
+      <name xml:lang="en">Visitor</name>
+      <documentation xml:lang="en">Anyone, without an account.</documentation>
+    </element>
+    <element identifier="ro-member" xsi:type="BusinessRole">
+      <name xml:lang="en">Member</name>
+      <documentation xml:lang="en">Signed in. Every new account starts here.</documentation>
+    </element>
+    <element identifier="ro-mod" xsi:type="BusinessRole">
+      <name xml:lang="en">Moderator</name>
+    </element>
+    <element identifier="ro-admin" xsi:type="BusinessRole">
+      <name xml:lang="en">Admin</name>
+    </element>
+    <element identifier="bs-find" xsi:type="BusinessService">
+      <name xml:lang="en">Find the best cup nearby</name>
+    </element>
+    <element identifier="bs-log" xsi:type="BusinessService">
+      <name xml:lang="en">Keep a ranked list of cups</name>
+    </element>
+    <element identifier="bs-make" xsi:type="BusinessService">
+      <name xml:lang="en">Learn to make a drink</name>
+    </element>
+    <element identifier="bs-share" xsi:type="BusinessService">
+      <name xml:lang="en">Share an answer or a cup</name>
+    </element>
+    <element identifier="bs-clean" xsi:type="BusinessService">
+      <name xml:lang="en">Fair and safe content</name>
+    </element>
+    <element identifier="bs-run" xsi:type="BusinessService">
+      <name xml:lang="en">Cafes and roles in order</name>
+    </element>
+    <element identifier="bp-find" xsi:type="BusinessProcess">
+      <name xml:lang="en">Find cafes for a drink</name>
+    </element>
+    <element identifier="bp-log" xsi:type="BusinessProcess">
+      <name xml:lang="en">Log and compare a cup</name>
+    </element>
+    <element identifier="bp-recipe" xsi:type="BusinessProcess">
+      <name xml:lang="en">Share and review a recipe</name>
+    </element>
+    <element identifier="bp-share" xsi:type="BusinessProcess">
+      <name xml:lang="en">Share a drink, recipe or cup</name>
+    </element>
+    <element identifier="bp-mod" xsi:type="BusinessProcess">
+      <name xml:lang="en">Handle reports, menus and new accounts</name>
+    </element>
+    <element identifier="bp-admin" xsi:type="BusinessProcess">
+      <name xml:lang="en">Import cafes and set roles</name>
+    </element>
+    <element identifier="bo-drink" xsi:type="BusinessObject">
+      <name xml:lang="en">Drink</name>
+      <documentation xml:lang="en">One of 48, kept in the code.</documentation>
+    </element>
+    <element identifier="bo-cafe" xsi:type="BusinessObject">
+      <name xml:lang="en">Cafe</name>
+    </element>
+    <element identifier="bo-cup" xsi:type="BusinessObject">
+      <name xml:lang="en">Cup</name>
+      <documentation xml:lang="en">A drink that someone had, with a reaction and a place on their list.</documentation>
+    </element>
+    <element identifier="bo-score" xsi:type="BusinessObject">
+      <name xml:lang="en">Score</name>
+      <documentation xml:lang="en">Of a drink at a cafe, or of a recipe.</documentation>
+    </element>
+    <element identifier="bo-recipe" xsi:type="BusinessObject">
+      <name xml:lang="en">Recipe</name>
+    </element>
+    <element identifier="bo-report" xsi:type="BusinessObject">
+      <name xml:lang="en">Report</name>
+    </element>
+    <element identifier="bo-menu" xsi:type="BusinessObject">
+      <name xml:lang="en">Menu</name>
+      <documentation xml:lang="en">Which drinks a chain or cafe serves.</documentation>
+    </element>
+    <element identifier="bo-profile" xsi:type="BusinessObject">
+      <name xml:lang="en">Profile</name>
+    </element>
+    <element identifier="bo-photo" xsi:type="BusinessObject">
+      <name xml:lang="en">Photo</name>
+    </element>
+    <element identifier="ac-app" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Coffee Codex app</name>
+      <documentation xml:lang="en">coffee-codex-client: Angular 21, in the browser.</documentation>
+    </element>
+    <element identifier="ac-api" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Coffee Codex API</name>
+      <documentation xml:lang="en">coffee-codex-service: .NET 10.</documentation>
+    </element>
+    <element identifier="as-find" xsi:type="ApplicationService">
+      <name xml:lang="en">Drink finder</name>
+    </element>
+    <element identifier="as-log" xsi:type="ApplicationService">
+      <name xml:lang="en">Cup log and ranked list</name>
+    </element>
+    <element identifier="as-recipes" xsi:type="ApplicationService">
+      <name xml:lang="en">Recipe library</name>
+    </element>
+    <element identifier="as-share" xsi:type="ApplicationService">
+      <name xml:lang="en">Links and cup pictures</name>
+    </element>
+    <element identifier="as-admin" xsi:type="ApplicationService">
+      <name xml:lang="en">Admin pages</name>
+    </element>
+    <element identifier="as-catalog" xsi:type="ApplicationService">
+      <name xml:lang="en">Public API</name>
+      <documentation xml:lang="en">Search, drinks, cafes, recipes and latest cups. No account needed.</documentation>
+    </element>
+    <element identifier="as-member" xsi:type="ApplicationService">
+      <name xml:lang="en">Member API</name>
+      <documentation xml:lang="en">/me: profile, cups, recipes, photos, answers and reports.</documentation>
+    </element>
+    <element identifier="as-mod" xsi:type="ApplicationService">
+      <name xml:lang="en">Moderator and admin API</name>
+      <documentation xml:lang="en">/mod and /admin.</documentation>
+    </element>
+    <element identifier="as-pictures" xsi:type="ApplicationService">
+      <name xml:lang="en">Preview pictures</name>
+      <documentation xml:lang="en">/share: a JPEG for each drink, area and language.</documentation>
+    </element>
+    <element identifier="ap-pages" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Pages</name>
+      <documentation xml:lang="en">src/app/features</documentation>
+    </element>
+    <element identifier="ap-auth" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Sign-in</name>
+      <documentation xml:lang="en">src/app/core/auth. Its library loads only when it is needed.</documentation>
+    </element>
+    <element identifier="ap-guest" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Cups on this device</name>
+      <documentation xml:lang="en">guest-cups.service.ts and cup-ranking.ts: up to 30 cups without an account.</documentation>
+    </element>
+    <element identifier="ap-i18n" xsi:type="ApplicationComponent">
+      <name xml:lang="en">English and Malay texts</name>
+      <documentation xml:lang="en">src/app/core/i18n</documentation>
+    </element>
+    <element identifier="ap-share" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Cup pictures</name>
+      <documentation xml:lang="en">Drawn on the device and never sent to us.</documentation>
+    </element>
+    <element identifier="ai-http" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Controllers and roles</name>
+      <documentation xml:lang="en">CoffeeCodex.API</documentation>
+    </element>
+    <element identifier="ai-app" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Rules and contracts</name>
+      <documentation xml:lang="en">CoffeeCodex.Application: ranking, drink list, links, validation.</documentation>
+    </element>
+    <element identifier="ai-domain" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Domain model</name>
+      <documentation xml:lang="en">CoffeeCodex.Domain</documentation>
+    </element>
+    <element identifier="ai-infra" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Storage and other systems</name>
+      <documentation xml:lang="en">CoffeeCodex.Infrastructure</documentation>
+    </element>
+    <element identifier="ai-memory" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Catalogue in memory</name>
+      <documentation xml:lang="en">PartitionCache, Catalogue and CatalogSearch.</documentation>
+    </element>
+    <element identifier="ai-worker" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Background worker</name>
+      <documentation xml:lang="en">ReadModelWorker, ReadModelBuilder and NightlyJob. Runs inside the API.</documentation>
+    </element>
+    <element identifier="ai-cards" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Picture drawer</name>
+      <documentation xml:lang="en">DrinkCards, with SkiaSharp.</documentation>
+    </element>
+    <element identifier="ac-auth0" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Auth0</name>
+      <documentation xml:lang="en">Keeps sign-ins, passwords and email addresses.</documentation>
+    </element>
+    <element identifier="ac-osm" xsi:type="ApplicationComponent">
+      <name xml:lang="en">OpenStreetMap</name>
+      <documentation xml:lang="en">Overpass for the cafes, Nominatim for the street of one cafe.</documentation>
+    </element>
+    <element identifier="ac-google" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Google short links</name>
+      <documentation xml:lang="en">Only the redirect is read, never the page.</documentation>
+    </element>
+    <element identifier="ac-ga" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Google Analytics</name>
+      <documentation xml:lang="en">Was there before the revamp, and is named in the privacy notice.</documentation>
+    </element>
+    <element identifier="ac-chat" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Chat apps</name>
+      <documentation xml:lang="en">WhatsApp, Telegram and others that show previews.</documentation>
+    </element>
+    <element identifier="ac-mail" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Mail service (not connected yet)</name>
+      <documentation xml:lang="en">Azure Communication Services. Sends the codes for Auth0.</documentation>
+    </element>
+    <element identifier="ac-previews" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Preview page writer</name>
+      <documentation xml:lang="en">tools/write-previews.mjs in the client. Runs after each build.</documentation>
+    </element>
+    <element identifier="px-choose" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Take drink, cafe and reaction</name>
+    </element>
+    <element identifier="px-compare" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Ask "which was better?" up to 3 times</name>
+    </element>
+    <element identifier="px-save" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Queue a message, then save the cup</name>
+      <documentation xml:lang="en">CupService and Members.SaveAsync</documentation>
+    </element>
+    <element identifier="px-part" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Work out what this person adds</name>
+      <documentation xml:lang="en">ReadModelBuilder.UpdateMemberAsync</documentation>
+    </element>
+    <element identifier="px-publish" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Publish scores, prices and counts</name>
+      <documentation xml:lang="en">ReadModelBuilder.PublishAsync</documentation>
+    </element>
+    <element identifier="px-answer" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Answer from memory</name>
+      <documentation xml:lang="en">CatalogSearch</documentation>
+    </element>
+    <element identifier="px-signin" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Sign in with Google, a password or a code</name>
+    </element>
+    <element identifier="px-token" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Check the token</name>
+    </element>
+    <element identifier="px-profile" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Find or create the profile</name>
+      <documentation xml:lang="en">ProfileService.GetOrCreateAsync</documentation>
+    </element>
+    <element identifier="px-join" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Join by confirmed address</name>
+      <documentation xml:lang="en">One address is one person, however they sign in.</documentation>
+    </element>
+    <element identifier="px-role" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Check the role</name>
+      <documentation xml:lang="en">MinimumRoleHandler. Runs again for every request.</documentation>
+    </element>
+    <element identifier="px-write" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Write a page for each drink, area and recipe</name>
+    </element>
+    <element identifier="px-read" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Read title and picture address</name>
+    </element>
+    <element identifier="px-draw" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Draw the picture</name>
+      <documentation xml:lang="en">Kept for an hour.</documentation>
+    </element>
+    <element identifier="do-member" xsi:type="DataObject">
+      <name xml:lang="en">Member rows</name>
+      <documentation xml:lang="en">Profile, state, cups, photos and answers of one person.</documentation>
+    </element>
+    <element identifier="do-links" xsi:type="DataObject">
+      <name xml:lang="en">Sign-in, address and handle links</name>
+      <documentation xml:lang="en">Hashes that lead to a profile.</documentation>
+    </element>
+    <element identifier="do-cafes" xsi:type="DataObject">
+      <name xml:lang="en">Cafes with scores and prices</name>
+    </element>
+    <element identifier="do-recipes" xsi:type="DataObject">
+      <name xml:lang="en">Recipes with scores</name>
+    </element>
+    <element identifier="do-menus" xsi:type="DataObject">
+      <name xml:lang="en">Menus</name>
+    </element>
+    <element identifier="do-part" xsi:type="DataObject">
+      <name xml:lang="en">Contribution of one person</name>
+      <documentation xml:lang="en">What their cups add to scores, prices and counts.</documentation>
+    </element>
+    <element identifier="do-mod" xsi:type="DataObject">
+      <name xml:lang="en">Reports, log and deleted accounts</name>
+    </element>
+    <element identifier="do-photos" xsi:type="DataObject">
+      <name xml:lang="en">Photo files</name>
+    </element>
+    <element identifier="do-message" xsi:type="DataObject">
+      <name xml:lang="en">Change message</name>
+      <documentation xml:lang="en">Only the id of the profile. Shows up 5 seconds after it was sent.</documentation>
+    </element>
+    <element identifier="do-token" xsi:type="DataObject">
+      <name xml:lang="en">Access token</name>
+    </element>
+    <element identifier="do-page" xsi:type="DataObject">
+      <name xml:lang="en">Preview page</name>
+      <documentation xml:lang="en">index.html with its own title, description and picture address.</documentation>
+    </element>
+    <element identifier="do-picture" xsi:type="DataObject">
+      <name xml:lang="en">Preview picture</name>
+    </element>
+    <element identifier="ar-members" xsi:type="Artifact">
+      <name xml:lang="en">Members table</name>
+    </element>
+    <element identifier="ar-lookups" xsi:type="Artifact">
+      <name xml:lang="en">Lookups table</name>
+    </element>
+    <element identifier="ar-catalogue" xsi:type="Artifact">
+      <name xml:lang="en">Catalogue table</name>
+    </element>
+    <element identifier="ar-read" xsi:type="Artifact">
+      <name xml:lang="en">ReadModels table</name>
+    </element>
+    <element identifier="ar-mod" xsi:type="Artifact">
+      <name xml:lang="en">Moderation table</name>
+    </element>
+    <element identifier="ar-photos" xsi:type="Artifact">
+      <name xml:lang="en">photos container</name>
+    </element>
+    <element identifier="ar-backups" xsi:type="Artifact">
+      <name xml:lang="en">backups container</name>
+    </element>
+    <element identifier="ar-queue" xsi:type="Artifact">
+      <name xml:lang="en">member-changes queue</name>
+    </element>
+    <element identifier="ar-app" xsi:type="Artifact">
+      <name xml:lang="en">Built app and preview pages</name>
+    </element>
+    <element identifier="ar-image" xsi:type="Artifact">
+      <name xml:lang="en">API image</name>
+    </element>
+    <element identifier="no-device" xsi:type="Device">
+      <name xml:lang="en">Phone or computer</name>
+    </element>
+    <element identifier="sw-browser" xsi:type="SystemSoftware">
+      <name xml:lang="en">Browser</name>
+    </element>
+    <element identifier="no-swa" xsi:type="Node">
+      <name xml:lang="en">Azure Static Web Apps</name>
+    </element>
+    <element identifier="no-aca" xsi:type="Node">
+      <name xml:lang="en">Azure Container Apps</name>
+    </element>
+    <element identifier="sw-dotnet" xsi:type="SystemSoftware">
+      <name xml:lang="en">ASP.NET Core 10 on Linux</name>
+    </element>
+    <element identifier="no-storage" xsi:type="Node">
+      <name xml:lang="en">Azure Storage account</name>
+    </element>
+    <element identifier="no-actions" xsi:type="Node">
+      <name xml:lang="en">GitHub Actions</name>
+    </element>
+    <element identifier="no-hub" xsi:type="Node">
+      <name xml:lang="en">Docker Hub</name>
+    </element>
+    <element identifier="no-auth0" xsi:type="Node">
+      <name xml:lang="en">Auth0 tenant</name>
+    </element>
+    <element identifier="no-mail" xsi:type="Node">
+      <name xml:lang="en">Azure Communication Services (not connected yet)</name>
+    </element>
+    <element identifier="lo-azure" xsi:type="Location">
+      <name xml:lang="en">Azure</name>
+    </element>
+    <element identifier="ts-web" xsi:type="TechnologyService">
+      <name xml:lang="en">Static web hosting</name>
+    </element>
+    <element identifier="ts-run" xsi:type="TechnologyService">
+      <name xml:lang="en">Container hosting</name>
+    </element>
+    <element identifier="ts-table" xsi:type="TechnologyService">
+      <name xml:lang="en">Tables</name>
+    </element>
+    <element identifier="ts-queue" xsi:type="TechnologyService">
+      <name xml:lang="en">Queue</name>
+    </element>
+    <element identifier="ts-blob" xsi:type="TechnologyService">
+      <name xml:lang="en">Files</name>
+    </element>
+    <element identifier="ts-auth" xsi:type="TechnologyService">
+      <name xml:lang="en">Sign-in</name>
+    </element>
+    <element identifier="te-push" xsi:type="TechnologyEvent">
+      <name xml:lang="en">Push to main, or 03:17 every night</name>
+    </element>
+    <element identifier="tp-test" xsi:type="TechnologyProcess">
+      <name xml:lang="en">Build the app, on a push also test it and set the version</name>
+    </element>
+    <element identifier="tp-publish" xsi:type="TechnologyProcess">
+      <name xml:lang="en">Publish the app</name>
+    </element>
+    <element identifier="pl-before" xsi:type="Plateau">
+      <name xml:lang="en">Recipe library (before)</name>
+    </element>
+    <element identifier="pl-revamp" xsi:type="Plateau">
+      <name xml:lang="en">Rank Every Cup</name>
+    </element>
+    <element identifier="pl-later" xsi:type="Plateau">
+      <name xml:lang="en">After the launch</name>
+    </element>
+    <element identifier="ac-pg" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Recipe API on Entity Framework</name>
+    </element>
+    <element identifier="no-pg" xsi:type="Node">
+      <name xml:lang="en">Azure Database for PostgreSQL</name>
+    </element>
+    <element identifier="wp-access" xsi:type="WorkPackage">
+      <name xml:lang="en">Give the API access to storage</name>
+    </element>
+    <element identifier="wp-copy" xsi:type="WorkPackage">
+      <name xml:lang="en">Import cafes, start without recipes</name>
+    </element>
+    <element identifier="wp-deploy" xsi:type="WorkPackage">
+      <name xml:lang="en">Deploy the API, then the app</name>
+    </element>
+    <element identifier="wp-mail" xsi:type="WorkPackage">
+      <name xml:lang="en">Connect the mail service to Auth0</name>
+    </element>
+    <element identifier="wp-off" xsi:type="WorkPackage">
+      <name xml:lang="en">Back up and turn off Postgres</name>
+    </element>
+    <element identifier="ga-data" xsi:type="Gap">
+      <name xml:lang="en">Relational database replaced by tables, a queue and read models</name>
+    </element>
+    <element identifier="ga-people" xsi:type="Gap">
+      <name xml:lang="en">Accounts, cafes, cups, ranking and sharing are new</name>
+    </element>
+    <element identifier="ga-next" xsi:type="Gap">
+      <name xml:lang="en">Menu Battles, quiz, cafe pages and cafe codes</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="r-association-st-drinkers-dr-find" source="st-drinkers" target="dr-find" xsi:type="Association" />
+    <relationship identifier="r-influence-dr-find-go-find" source="dr-find" target="go-find" xsi:type="Influence" />
+    <relationship identifier="r-realization-pr-drink-go-find" source="pr-drink" target="go-find" xsi:type="Realization" />
+    <relationship identifier="r-realization-rq-list-pr-drink" source="rq-list" target="pr-drink" xsi:type="Realization" />
+    <relationship identifier="r-association-st-home-dr-halves" source="st-home" target="dr-halves" xsi:type="Association" />
+    <relationship identifier="r-influence-dr-halves-go-make" source="dr-halves" target="go-make" xsi:type="Influence" />
+    <relationship identifier="r-realization-pr-kinds-go-make" source="pr-kinds" target="go-make" xsi:type="Realization" />
+    <relationship identifier="r-realization-rq-link-pr-kinds" source="rq-link" target="pr-kinds" xsi:type="Realization" />
+    <relationship identifier="r-association-st-cafes-dr-feedback" source="st-cafes" target="dr-feedback" xsi:type="Association" />
+    <relationship identifier="r-influence-dr-feedback-go-improve" source="dr-feedback" target="go-improve" xsi:type="Influence" />
+    <relationship identifier="r-realization-pr-kind-go-improve" source="pr-kind" target="go-improve" xsi:type="Realization" />
+    <relationship identifier="r-realization-rq-notes-pr-kind" source="rq-notes" target="pr-kind" xsi:type="Realization" />
+    <relationship identifier="r-influence-dr-trust-go-rank" source="dr-trust" target="go-rank" xsi:type="Influence" />
+    <relationship identifier="r-realization-pr-real-go-rank" source="pr-real" target="go-rank" xsi:type="Realization" />
+    <relationship identifier="r-realization-rq-once-pr-real" source="rq-once" target="pr-real" xsi:type="Realization" />
+    <relationship identifier="r-association-st-team-dr-money" source="st-team" target="dr-money" xsi:type="Association" />
+    <relationship identifier="r-influence-dr-money-go-free" source="dr-money" target="go-free" xsi:type="Influence" />
+    <relationship identifier="r-realization-pr-nopay-go-free" source="pr-nopay" target="go-free" xsi:type="Realization" />
+    <relationship identifier="r-realization-co-hosting-pr-nopay" source="co-hosting" target="pr-nopay" xsi:type="Realization" />
+    <relationship identifier="r-association-st-members-dr-privacy" source="st-members" target="dr-privacy" xsi:type="Association" />
+    <relationship identifier="r-influence-dr-privacy-go-data" source="dr-privacy" target="go-data" xsi:type="Influence" />
+    <relationship identifier="r-realization-pr-little-go-data" source="pr-little" target="go-data" xsi:type="Realization" />
+    <relationship identifier="r-realization-rq-print-pr-little" source="rq-print" target="pr-little" xsi:type="Realization" />
+    <relationship identifier="r-association-st-drinkers-dr-trust" source="st-drinkers" target="dr-trust" xsi:type="Association" />
+    <relationship identifier="r-specialization-ro-member-ro-visitor" source="ro-member" target="ro-visitor" xsi:type="Specialization" />
+    <relationship identifier="r-specialization-ro-mod-ro-member" source="ro-mod" target="ro-member" xsi:type="Specialization" />
+    <relationship identifier="r-specialization-ro-admin-ro-mod" source="ro-admin" target="ro-mod" xsi:type="Specialization" />
+    <relationship identifier="r-serving-bs-find-ro-visitor" source="bs-find" target="ro-visitor" xsi:type="Serving" />
+    <relationship identifier="r-serving-bs-log-ro-visitor" source="bs-log" target="ro-visitor" xsi:type="Serving" />
+    <relationship identifier="r-serving-bs-make-ro-visitor" source="bs-make" target="ro-visitor" xsi:type="Serving" />
+    <relationship identifier="r-serving-bs-share-ro-visitor" source="bs-share" target="ro-visitor" xsi:type="Serving" />
+    <relationship identifier="r-serving-bs-log-ro-member" source="bs-log" target="ro-member" xsi:type="Serving" />
+    <relationship identifier="r-serving-bs-clean-ro-mod" source="bs-clean" target="ro-mod" xsi:type="Serving" />
+    <relationship identifier="r-serving-bs-run-ro-admin" source="bs-run" target="ro-admin" xsi:type="Serving" />
+    <relationship identifier="r-realization-bp-find-bs-find" source="bp-find" target="bs-find" xsi:type="Realization" />
+    <relationship identifier="r-realization-bp-log-bs-log" source="bp-log" target="bs-log" xsi:type="Realization" />
+    <relationship identifier="r-realization-bp-recipe-bs-make" source="bp-recipe" target="bs-make" xsi:type="Realization" />
+    <relationship identifier="r-realization-bp-share-bs-share" source="bp-share" target="bs-share" xsi:type="Realization" />
+    <relationship identifier="r-realization-bp-mod-bs-clean" source="bp-mod" target="bs-clean" xsi:type="Realization" />
+    <relationship identifier="r-realization-bp-admin-bs-run" source="bp-admin" target="bs-run" xsi:type="Realization" />
+    <relationship identifier="r-access-bp-find-bo-drink" source="bp-find" target="bo-drink" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-bp-find-bo-cafe" source="bp-find" target="bo-cafe" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-bp-find-bo-score" source="bp-find" target="bo-score" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-bp-log-bo-cup" source="bp-log" target="bo-cup" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-bp-recipe-bo-recipe" source="bp-recipe" target="bo-recipe" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-access-bp-share-bo-score" source="bp-share" target="bo-score" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-bp-share-bo-recipe" source="bp-share" target="bo-recipe" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-bp-mod-bo-menu" source="bp-mod" target="bo-menu" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-access-bp-mod-bo-report" source="bp-mod" target="bo-report" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-access-bp-admin-bo-profile" source="bp-admin" target="bo-profile" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-access-bp-admin-bo-cafe" source="bp-admin" target="bo-cafe" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-serving-as-find-bp-find" source="as-find" target="bp-find" xsi:type="Serving" />
+    <relationship identifier="r-realization-ac-app-as-find" source="ac-app" target="as-find" xsi:type="Realization" />
+    <relationship identifier="r-serving-as-log-bp-log" source="as-log" target="bp-log" xsi:type="Serving" />
+    <relationship identifier="r-realization-ac-app-as-log" source="ac-app" target="as-log" xsi:type="Realization" />
+    <relationship identifier="r-serving-as-recipes-bp-recipe" source="as-recipes" target="bp-recipe" xsi:type="Serving" />
+    <relationship identifier="r-realization-ac-app-as-recipes" source="ac-app" target="as-recipes" xsi:type="Realization" />
+    <relationship identifier="r-serving-as-share-bp-share" source="as-share" target="bp-share" xsi:type="Serving" />
+    <relationship identifier="r-realization-ac-app-as-share" source="ac-app" target="as-share" xsi:type="Realization" />
+    <relationship identifier="r-serving-as-admin-bp-mod" source="as-admin" target="bp-mod" xsi:type="Serving" />
+    <relationship identifier="r-realization-ac-app-as-admin" source="ac-app" target="as-admin" xsi:type="Realization" />
+    <relationship identifier="r-serving-as-catalog-ac-app" source="as-catalog" target="ac-app" xsi:type="Serving" />
+    <relationship identifier="r-serving-as-member-ac-app" source="as-member" target="ac-app" xsi:type="Serving" />
+    <relationship identifier="r-serving-as-mod-ac-app" source="as-mod" target="ac-app" xsi:type="Serving" />
+    <relationship identifier="r-realization-ac-api-as-catalog" source="ac-api" target="as-catalog" xsi:type="Realization" />
+    <relationship identifier="r-realization-ac-api-as-member" source="ac-api" target="as-member" xsi:type="Realization" />
+    <relationship identifier="r-realization-ac-api-as-mod" source="ac-api" target="as-mod" xsi:type="Realization" />
+    <relationship identifier="r-realization-ac-api-as-pictures" source="ac-api" target="as-pictures" xsi:type="Realization" />
+    <relationship identifier="r-serving-as-pictures-ac-chat" source="as-pictures" target="ac-chat" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-web-ac-app" source="ts-web" target="ac-app" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-run-ac-api" source="ts-run" target="ac-api" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-table-ac-api" source="ts-table" target="ac-api" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-queue-ac-api" source="ts-queue" target="ac-api" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-blob-ac-api" source="ts-blob" target="ac-api" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-auth-ac-app" source="ts-auth" target="ac-app" xsi:type="Serving" />
+    <relationship identifier="r-serving-ts-auth-ac-api" source="ts-auth" target="ac-api" xsi:type="Serving" />
+    <relationship identifier="r-realization-no-swa-ts-web" source="no-swa" target="ts-web" xsi:type="Realization" />
+    <relationship identifier="r-realization-no-aca-ts-run" source="no-aca" target="ts-run" xsi:type="Realization" />
+    <relationship identifier="r-realization-no-auth0-ts-auth" source="no-auth0" target="ts-auth" xsi:type="Realization" />
+    <relationship identifier="r-realization-no-storage-ts-table" source="no-storage" target="ts-table" xsi:type="Realization" />
+    <relationship identifier="r-realization-no-storage-ts-queue" source="no-storage" target="ts-queue" xsi:type="Realization" />
+    <relationship identifier="r-realization-no-storage-ts-blob" source="no-storage" target="ts-blob" xsi:type="Realization" />
+    <relationship identifier="r-composition-ac-app-ap-pages" source="ac-app" target="ap-pages" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-app-ap-auth" source="ac-app" target="ap-auth" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-app-ap-guest" source="ac-app" target="ap-guest" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-app-ap-share" source="ac-app" target="ap-share" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-app-ap-i18n" source="ac-app" target="ap-i18n" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-http" source="ac-api" target="ai-http" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-app" source="ac-api" target="ai-app" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-domain" source="ac-api" target="ai-domain" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-cards" source="ac-api" target="ai-cards" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-memory" source="ac-api" target="ai-memory" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-worker" source="ac-api" target="ai-worker" xsi:type="Composition" />
+    <relationship identifier="r-composition-ac-api-ai-infra" source="ac-api" target="ai-infra" xsi:type="Composition" />
+    <relationship identifier="r-serving-ai-app-ai-http" source="ai-app" target="ai-http" xsi:type="Serving" />
+    <relationship identifier="r-serving-ai-cards-ai-http" source="ai-cards" target="ai-http" xsi:type="Serving" />
+    <relationship identifier="r-serving-ai-domain-ai-app" source="ai-domain" target="ai-app" xsi:type="Serving" />
+    <relationship identifier="r-serving-ai-memory-ai-cards" source="ai-memory" target="ai-cards" xsi:type="Serving" />
+    <relationship identifier="r-serving-ai-app-ai-infra" source="ai-app" target="ai-infra" xsi:type="Serving" />
+    <relationship identifier="r-serving-ai-memory-ai-http" source="ai-memory" target="ai-http" xsi:type="Serving" />
+    <relationship identifier="r-serving-ai-worker-ai-memory" source="ai-worker" target="ai-memory" xsi:type="Serving">
+      <name xml:lang="en">keeps up to date</name>
+    </relationship>
+    <relationship identifier="r-serving-ai-infra-ai-worker" source="ai-infra" target="ai-worker" xsi:type="Serving" />
+    <relationship identifier="r-flow-ac-app-ac-api" source="ac-app" target="ac-api" xsi:type="Flow">
+      <name xml:lang="en">JSON over HTTPS, with a token when signed in</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-app-ac-auth0" source="ac-app" target="ac-auth0" xsi:type="Flow">
+      <name xml:lang="en">sign in</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-api-ac-auth0" source="ac-api" target="ac-auth0" xsi:type="Flow">
+      <name xml:lang="en">name and confirmed address</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-osm-ac-api" source="ac-osm" target="ac-api" xsi:type="Flow">
+      <name xml:lang="en">cafes and streets</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-google-ac-api" source="ac-google" target="ac-api" xsi:type="Flow">
+      <name xml:lang="en">where a link leads</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-app-ac-ga" source="ac-app" target="ac-ga" xsi:type="Flow">
+      <name xml:lang="en">visits</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-api-ac-previews" source="ac-api" target="ac-previews" xsi:type="Flow">
+      <name xml:lang="en">drinks, areas and recipes</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-api-ac-chat" source="ac-api" target="ac-chat" xsi:type="Flow">
+      <name xml:lang="en">pictures</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-auth0-ac-mail" source="ac-auth0" target="ac-mail" xsi:type="Flow">
+      <name xml:lang="en">codes</name>
+    </relationship>
+    <relationship identifier="r-assignment-ac-app-px-choose" source="ac-app" target="px-choose" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-app-px-compare" source="ac-app" target="px-compare" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-api-px-save" source="ac-api" target="px-save" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ai-worker-px-part" source="ai-worker" target="px-part" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ai-worker-px-publish" source="ai-worker" target="px-publish" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ai-memory-px-answer" source="ai-memory" target="px-answer" xsi:type="Assignment" />
+    <relationship identifier="r-triggering-px-choose-px-compare" source="px-choose" target="px-compare" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-compare-px-save" source="px-compare" target="px-save" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-save-px-part" source="px-save" target="px-part" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-part-px-publish" source="px-part" target="px-publish" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-publish-px-answer" source="px-publish" target="px-answer" xsi:type="Triggering" />
+    <relationship identifier="r-access-px-save-do-member" source="px-save" target="do-member" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-save-do-message" source="px-save" target="do-message" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-part-do-message" source="px-part" target="do-message" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-part-do-member" source="px-part" target="do-member" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-part-do-part" source="px-part" target="do-part" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-publish-do-part" source="px-publish" target="do-part" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-publish-do-cafes" source="px-publish" target="do-cafes" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-publish-do-recipes" source="px-publish" target="do-recipes" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-answer-do-cafes" source="px-answer" target="do-cafes" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-answer-do-recipes" source="px-answer" target="do-recipes" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-assignment-ac-app-px-signin" source="ac-app" target="px-signin" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-auth0-px-signin" source="ac-auth0" target="px-signin" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-api-px-token" source="ac-api" target="px-token" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-api-px-profile" source="ac-api" target="px-profile" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-api-px-join" source="ac-api" target="px-join" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-api-px-role" source="ac-api" target="px-role" xsi:type="Assignment" />
+    <relationship identifier="r-triggering-px-signin-px-token" source="px-signin" target="px-token" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-token-px-profile" source="px-token" target="px-profile" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-profile-px-join" source="px-profile" target="px-join" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-join-px-role" source="px-join" target="px-role" xsi:type="Triggering" />
+    <relationship identifier="r-serving-ac-mail-px-signin" source="ac-mail" target="px-signin" xsi:type="Serving" />
+    <relationship identifier="r-access-px-signin-do-token" source="px-signin" target="do-token" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-token-do-token" source="px-token" target="do-token" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-profile-do-links" source="px-profile" target="do-links" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-access-px-join-do-links" source="px-join" target="do-links" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-access-px-profile-do-member" source="px-profile" target="do-member" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-join-do-member" source="px-join" target="do-member" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-role-do-member" source="px-role" target="do-member" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-triggering-te-push-tp-test" source="te-push" target="tp-test" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-tp-test-px-write" source="tp-test" target="px-write" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-write-tp-publish" source="px-write" target="tp-publish" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-px-read-px-draw" source="px-read" target="px-draw" xsi:type="Triggering" />
+    <relationship identifier="r-serving-no-actions-ac-previews" source="no-actions" target="ac-previews" xsi:type="Serving" />
+    <relationship identifier="r-assignment-ac-previews-px-write" source="ac-previews" target="px-write" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-actions-tp-publish" source="no-actions" target="tp-publish" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-actions-tp-test" source="no-actions" target="tp-test" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-chat-px-read" source="ac-chat" target="px-read" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-ac-api-px-draw" source="ac-api" target="px-draw" xsi:type="Assignment" />
+    <relationship identifier="r-access-px-write-do-page" source="px-write" target="do-page" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-write-do-recipes" source="px-write" target="do-recipes" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-read-do-page" source="px-read" target="do-page" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-access-px-draw-do-picture" source="px-draw" target="do-picture" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-access-px-draw-do-cafes" source="px-draw" target="do-cafes" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-composition-no-device-sw-browser" source="no-device" target="sw-browser" xsi:type="Composition" />
+    <relationship identifier="r-assignment-no-swa-ar-app" source="no-swa" target="ar-app" xsi:type="Assignment" />
+    <relationship identifier="r-composition-no-aca-sw-dotnet" source="no-aca" target="sw-dotnet" xsi:type="Composition" />
+    <relationship identifier="r-assignment-sw-dotnet-ar-image" source="sw-dotnet" target="ar-image" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-members" source="no-storage" target="ar-members" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-lookups" source="no-storage" target="ar-lookups" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-catalogue" source="no-storage" target="ar-catalogue" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-read" source="no-storage" target="ar-read" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-mod" source="no-storage" target="ar-mod" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-queue" source="no-storage" target="ar-queue" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-photos" source="no-storage" target="ar-photos" xsi:type="Assignment" />
+    <relationship identifier="r-assignment-no-storage-ar-backups" source="no-storage" target="ar-backups" xsi:type="Assignment" />
+    <relationship identifier="r-aggregation-lo-azure-no-swa" source="lo-azure" target="no-swa" xsi:type="Aggregation" />
+    <relationship identifier="r-aggregation-lo-azure-no-aca" source="lo-azure" target="no-aca" xsi:type="Aggregation" />
+    <relationship identifier="r-aggregation-lo-azure-no-mail" source="lo-azure" target="no-mail" xsi:type="Aggregation" />
+    <relationship identifier="r-aggregation-lo-azure-no-storage" source="lo-azure" target="no-storage" xsi:type="Aggregation" />
+    <relationship identifier="r-flow-no-swa-no-device" source="no-swa" target="no-device" xsi:type="Flow">
+      <name xml:lang="en">app over HTTPS</name>
+    </relationship>
+    <relationship identifier="r-flow-no-device-no-aca" source="no-device" target="no-aca" xsi:type="Flow">
+      <name xml:lang="en">API over HTTPS</name>
+    </relationship>
+    <relationship identifier="r-flow-no-device-no-auth0" source="no-device" target="no-auth0" xsi:type="Flow">
+      <name xml:lang="en">sign in</name>
+    </relationship>
+    <relationship identifier="r-flow-no-aca-no-storage" source="no-aca" target="no-storage" xsi:type="Flow">
+      <name xml:lang="en">managed identity</name>
+    </relationship>
+    <relationship identifier="r-flow-no-auth0-no-mail" source="no-auth0" target="no-mail" xsi:type="Flow">
+      <name xml:lang="en">codes</name>
+    </relationship>
+    <relationship identifier="r-flow-no-actions-no-swa" source="no-actions" target="no-swa" xsi:type="Flow">
+      <name xml:lang="en">built app</name>
+    </relationship>
+    <relationship identifier="r-flow-no-actions-no-hub" source="no-actions" target="no-hub" xsi:type="Flow">
+      <name xml:lang="en">API image</name>
+    </relationship>
+    <relationship identifier="r-flow-no-hub-no-aca" source="no-hub" target="no-aca" xsi:type="Flow">
+      <name xml:lang="en">API image</name>
+    </relationship>
+    <relationship identifier="r-realization-do-links-bo-profile" source="do-links" target="bo-profile" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-member-bo-profile" source="do-member" target="bo-profile" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-member-bo-cup" source="do-member" target="bo-cup" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-cafes-bo-cafe" source="do-cafes" target="bo-cafe" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-recipes-bo-recipe" source="do-recipes" target="bo-recipe" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-menus-bo-menu" source="do-menus" target="bo-menu" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-cafes-bo-score" source="do-cafes" target="bo-score" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-recipes-bo-score" source="do-recipes" target="bo-score" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-mod-bo-report" source="do-mod" target="bo-report" xsi:type="Realization" />
+    <relationship identifier="r-realization-do-photos-bo-photo" source="do-photos" target="bo-photo" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-lookups-do-links" source="ar-lookups" target="do-links" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-members-do-member" source="ar-members" target="do-member" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-catalogue-do-cafes" source="ar-catalogue" target="do-cafes" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-catalogue-do-recipes" source="ar-catalogue" target="do-recipes" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-catalogue-do-menus" source="ar-catalogue" target="do-menus" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-read-do-part" source="ar-read" target="do-part" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-mod-do-mod" source="ar-mod" target="do-mod" xsi:type="Realization" />
+    <relationship identifier="r-realization-ar-photos-do-photos" source="ar-photos" target="do-photos" xsi:type="Realization" />
+    <relationship identifier="r-association-do-part-bo-score" source="do-part" target="bo-score" xsi:type="Association" />
+    <relationship identifier="r-aggregation-pl-before-ac-pg" source="pl-before" target="ac-pg" xsi:type="Aggregation" />
+    <relationship identifier="r-aggregation-pl-before-no-pg" source="pl-before" target="no-pg" xsi:type="Aggregation" />
+    <relationship identifier="r-aggregation-pl-revamp-ac-api" source="pl-revamp" target="ac-api" xsi:type="Aggregation" />
+    <relationship identifier="r-aggregation-pl-revamp-no-storage" source="pl-revamp" target="no-storage" xsi:type="Aggregation" />
+    <relationship identifier="r-triggering-pl-before-pl-revamp" source="pl-before" target="pl-revamp" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-pl-revamp-pl-later" source="pl-revamp" target="pl-later" xsi:type="Triggering" />
+    <relationship identifier="r-association-ga-data-pl-before" source="ga-data" target="pl-before" xsi:type="Association" />
+    <relationship identifier="r-association-ga-data-pl-revamp" source="ga-data" target="pl-revamp" xsi:type="Association" />
+    <relationship identifier="r-association-ga-people-pl-revamp" source="ga-people" target="pl-revamp" xsi:type="Association" />
+    <relationship identifier="r-association-ga-people-pl-before" source="ga-people" target="pl-before" xsi:type="Association" />
+    <relationship identifier="r-association-ga-next-pl-later" source="ga-next" target="pl-later" xsi:type="Association" />
+    <relationship identifier="r-association-ga-next-pl-revamp" source="ga-next" target="pl-revamp" xsi:type="Association" />
+    <relationship identifier="r-triggering-wp-access-wp-copy" source="wp-access" target="wp-copy" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-wp-copy-wp-mail" source="wp-copy" target="wp-mail" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-wp-mail-wp-deploy" source="wp-mail" target="wp-deploy" xsi:type="Triggering" />
+    <relationship identifier="r-triggering-wp-deploy-wp-off" source="wp-deploy" target="wp-off" xsi:type="Triggering" />
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="view-1-motivation" xsi:type="Diagram" viewpoint="Motivation">
+        <name xml:lang="en">1. Motivation</name>
+        <documentation xml:lang="en">Why Coffee Codex exists, and which principles and requirements follow from that.</documentation>
+        <node identifier="v1-st-drinkers" elementRef="st-drinkers" xsi:type="Element" x="30" y="30" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-st-home" elementRef="st-home" xsi:type="Element" x="230" y="30" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-st-cafes" elementRef="st-cafes" xsi:type="Element" x="430" y="30" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-st-team" elementRef="st-team" xsi:type="Element" x="830" y="30" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-st-members" elementRef="st-members" xsi:type="Element" x="1030" y="30" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-dr-find" elementRef="dr-find" xsi:type="Element" x="30" y="152" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-dr-halves" elementRef="dr-halves" xsi:type="Element" x="230" y="152" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-dr-feedback" elementRef="dr-feedback" xsi:type="Element" x="430" y="152" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-dr-trust" elementRef="dr-trust" xsi:type="Element" x="630" y="152" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-dr-money" elementRef="dr-money" xsi:type="Element" x="830" y="152" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-dr-privacy" elementRef="dr-privacy" xsi:type="Element" x="1030" y="152" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-go-find" elementRef="go-find" xsi:type="Element" x="30" y="274" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-go-make" elementRef="go-make" xsi:type="Element" x="230" y="274" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-go-improve" elementRef="go-improve" xsi:type="Element" x="430" y="274" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-go-rank" elementRef="go-rank" xsi:type="Element" x="630" y="274" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-go-free" elementRef="go-free" xsi:type="Element" x="830" y="274" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-go-data" elementRef="go-data" xsi:type="Element" x="1030" y="274" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-pr-drink" elementRef="pr-drink" xsi:type="Element" x="30" y="396" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-pr-kinds" elementRef="pr-kinds" xsi:type="Element" x="230" y="396" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-pr-kind" elementRef="pr-kind" xsi:type="Element" x="430" y="396" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-pr-real" elementRef="pr-real" xsi:type="Element" x="630" y="396" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-pr-nopay" elementRef="pr-nopay" xsi:type="Element" x="830" y="396" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-pr-little" elementRef="pr-little" xsi:type="Element" x="1030" y="396" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-rq-list" elementRef="rq-list" xsi:type="Element" x="30" y="518" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-rq-link" elementRef="rq-link" xsi:type="Element" x="230" y="518" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-rq-notes" elementRef="rq-notes" xsi:type="Element" x="430" y="518" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-rq-once" elementRef="rq-once" xsi:type="Element" x="630" y="518" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-co-hosting" elementRef="co-hosting" xsi:type="Element" x="830" y="518" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v1-rq-print" elementRef="rq-print" xsi:type="Element" x="1030" y="518" w="176" h="66">
+          <style>
+            <fillColor r="220" g="214" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="v1-r-association-st-drinkers-dr-find" relationshipRef="r-association-st-drinkers-dr-find" xsi:type="Relationship" source="v1-st-drinkers" target="v1-dr-find" />
+        <connection identifier="v1-r-influence-dr-find-go-find" relationshipRef="r-influence-dr-find-go-find" xsi:type="Relationship" source="v1-dr-find" target="v1-go-find" />
+        <connection identifier="v1-r-realization-pr-drink-go-find" relationshipRef="r-realization-pr-drink-go-find" xsi:type="Relationship" source="v1-pr-drink" target="v1-go-find" />
+        <connection identifier="v1-r-realization-rq-list-pr-drink" relationshipRef="r-realization-rq-list-pr-drink" xsi:type="Relationship" source="v1-rq-list" target="v1-pr-drink" />
+        <connection identifier="v1-r-association-st-home-dr-halves" relationshipRef="r-association-st-home-dr-halves" xsi:type="Relationship" source="v1-st-home" target="v1-dr-halves" />
+        <connection identifier="v1-r-influence-dr-halves-go-make" relationshipRef="r-influence-dr-halves-go-make" xsi:type="Relationship" source="v1-dr-halves" target="v1-go-make" />
+        <connection identifier="v1-r-realization-pr-kinds-go-make" relationshipRef="r-realization-pr-kinds-go-make" xsi:type="Relationship" source="v1-pr-kinds" target="v1-go-make" />
+        <connection identifier="v1-r-realization-rq-link-pr-kinds" relationshipRef="r-realization-rq-link-pr-kinds" xsi:type="Relationship" source="v1-rq-link" target="v1-pr-kinds" />
+        <connection identifier="v1-r-association-st-cafes-dr-feedback" relationshipRef="r-association-st-cafes-dr-feedback" xsi:type="Relationship" source="v1-st-cafes" target="v1-dr-feedback" />
+        <connection identifier="v1-r-influence-dr-feedback-go-improve" relationshipRef="r-influence-dr-feedback-go-improve" xsi:type="Relationship" source="v1-dr-feedback" target="v1-go-improve" />
+        <connection identifier="v1-r-realization-pr-kind-go-improve" relationshipRef="r-realization-pr-kind-go-improve" xsi:type="Relationship" source="v1-pr-kind" target="v1-go-improve" />
+        <connection identifier="v1-r-realization-rq-notes-pr-kind" relationshipRef="r-realization-rq-notes-pr-kind" xsi:type="Relationship" source="v1-rq-notes" target="v1-pr-kind" />
+        <connection identifier="v1-r-influence-dr-trust-go-rank" relationshipRef="r-influence-dr-trust-go-rank" xsi:type="Relationship" source="v1-dr-trust" target="v1-go-rank" />
+        <connection identifier="v1-r-realization-pr-real-go-rank" relationshipRef="r-realization-pr-real-go-rank" xsi:type="Relationship" source="v1-pr-real" target="v1-go-rank" />
+        <connection identifier="v1-r-realization-rq-once-pr-real" relationshipRef="r-realization-rq-once-pr-real" xsi:type="Relationship" source="v1-rq-once" target="v1-pr-real" />
+        <connection identifier="v1-r-association-st-team-dr-money" relationshipRef="r-association-st-team-dr-money" xsi:type="Relationship" source="v1-st-team" target="v1-dr-money" />
+        <connection identifier="v1-r-influence-dr-money-go-free" relationshipRef="r-influence-dr-money-go-free" xsi:type="Relationship" source="v1-dr-money" target="v1-go-free" />
+        <connection identifier="v1-r-realization-pr-nopay-go-free" relationshipRef="r-realization-pr-nopay-go-free" xsi:type="Relationship" source="v1-pr-nopay" target="v1-go-free" />
+        <connection identifier="v1-r-realization-co-hosting-pr-nopay" relationshipRef="r-realization-co-hosting-pr-nopay" xsi:type="Relationship" source="v1-co-hosting" target="v1-pr-nopay" />
+        <connection identifier="v1-r-association-st-members-dr-privacy" relationshipRef="r-association-st-members-dr-privacy" xsi:type="Relationship" source="v1-st-members" target="v1-dr-privacy" />
+        <connection identifier="v1-r-influence-dr-privacy-go-data" relationshipRef="r-influence-dr-privacy-go-data" xsi:type="Relationship" source="v1-dr-privacy" target="v1-go-data" />
+        <connection identifier="v1-r-realization-pr-little-go-data" relationshipRef="r-realization-pr-little-go-data" xsi:type="Relationship" source="v1-pr-little" target="v1-go-data" />
+        <connection identifier="v1-r-realization-rq-print-pr-little" relationshipRef="r-realization-rq-print-pr-little" xsi:type="Relationship" source="v1-rq-print" target="v1-pr-little" />
+        <connection identifier="v1-r-association-st-drinkers-dr-trust" relationshipRef="r-association-st-drinkers-dr-trust" xsi:type="Relationship" source="v1-st-drinkers" target="v1-dr-trust">
+          <bendpoint x="170" y="124" />
+          <bendpoint x="718" y="124" />
+        </connection>
+      </view>
+      <view identifier="view-2-business" xsi:type="Diagram" viewpoint="Business Process Cooperation">
+        <name xml:lang="en">2. Business</name>
+        <documentation xml:lang="en">Who does what, and which services they get.</documentation>
+        <node identifier="v2-ro-visitor" elementRef="ro-visitor" xsi:type="Element" x="30" y="40" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-ro-member" elementRef="ro-member" xsi:type="Element" x="230" y="40" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-ro-mod" elementRef="ro-mod" xsi:type="Element" x="830" y="40" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-ro-admin" elementRef="ro-admin" xsi:type="Element" x="1030" y="40" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bs-find" elementRef="bs-find" xsi:type="Element" x="30" y="200" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bs-log" elementRef="bs-log" xsi:type="Element" x="230" y="200" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bs-make" elementRef="bs-make" xsi:type="Element" x="430" y="200" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bs-share" elementRef="bs-share" xsi:type="Element" x="630" y="200" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bs-clean" elementRef="bs-clean" xsi:type="Element" x="830" y="200" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bs-run" elementRef="bs-run" xsi:type="Element" x="1030" y="200" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bp-find" elementRef="bp-find" xsi:type="Element" x="30" y="330" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bp-log" elementRef="bp-log" xsi:type="Element" x="230" y="330" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bp-recipe" elementRef="bp-recipe" xsi:type="Element" x="430" y="330" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bp-share" elementRef="bp-share" xsi:type="Element" x="630" y="330" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bp-mod" elementRef="bp-mod" xsi:type="Element" x="830" y="330" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bp-admin" elementRef="bp-admin" xsi:type="Element" x="1030" y="330" w="176" h="62">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-drink" elementRef="bo-drink" xsi:type="Element" x="30" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-cafe" elementRef="bo-cafe" xsi:type="Element" x="180" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-score" elementRef="bo-score" xsi:type="Element" x="330" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-cup" elementRef="bo-cup" xsi:type="Element" x="480" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-recipe" elementRef="bo-recipe" xsi:type="Element" x="630" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-menu" elementRef="bo-menu" xsi:type="Element" x="780" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-report" elementRef="bo-report" xsi:type="Element" x="930" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v2-bo-profile" elementRef="bo-profile" xsi:type="Element" x="1080" y="520" w="130" h="56">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="v2-r-specialization-ro-member-ro-visitor" relationshipRef="r-specialization-ro-member-ro-visitor" xsi:type="Relationship" source="v2-ro-member" target="v2-ro-visitor" />
+        <connection identifier="v2-r-specialization-ro-mod-ro-member" relationshipRef="r-specialization-ro-mod-ro-member" xsi:type="Relationship" source="v2-ro-mod" target="v2-ro-member" />
+        <connection identifier="v2-r-specialization-ro-admin-ro-mod" relationshipRef="r-specialization-ro-admin-ro-mod" xsi:type="Relationship" source="v2-ro-admin" target="v2-ro-mod" />
+        <connection identifier="v2-r-serving-bs-find-ro-visitor" relationshipRef="r-serving-bs-find-ro-visitor" xsi:type="Relationship" source="v2-bs-find" target="v2-ro-visitor" />
+        <connection identifier="v2-r-serving-bs-log-ro-visitor" relationshipRef="r-serving-bs-log-ro-visitor" xsi:type="Relationship" source="v2-bs-log" target="v2-ro-visitor">
+          <bendpoint x="280" y="160" />
+          <bendpoint x="150" y="160" />
+        </connection>
+        <connection identifier="v2-r-serving-bs-make-ro-visitor" relationshipRef="r-serving-bs-make-ro-visitor" xsi:type="Relationship" source="v2-bs-make" target="v2-ro-visitor">
+          <bendpoint x="518" y="146" />
+          <bendpoint x="170" y="146" />
+        </connection>
+        <connection identifier="v2-r-serving-bs-share-ro-visitor" relationshipRef="r-serving-bs-share-ro-visitor" xsi:type="Relationship" source="v2-bs-share" target="v2-ro-visitor">
+          <bendpoint x="718" y="132" />
+          <bendpoint x="190" y="132" />
+        </connection>
+        <connection identifier="v2-r-serving-bs-log-ro-member" relationshipRef="r-serving-bs-log-ro-member" xsi:type="Relationship" source="v2-bs-log" target="v2-ro-member">
+          <bendpoint x="350" y="150" />
+        </connection>
+        <connection identifier="v2-r-serving-bs-clean-ro-mod" relationshipRef="r-serving-bs-clean-ro-mod" xsi:type="Relationship" source="v2-bs-clean" target="v2-ro-mod" />
+        <connection identifier="v2-r-serving-bs-run-ro-admin" relationshipRef="r-serving-bs-run-ro-admin" xsi:type="Relationship" source="v2-bs-run" target="v2-ro-admin" />
+        <connection identifier="v2-r-realization-bp-find-bs-find" relationshipRef="r-realization-bp-find-bs-find" xsi:type="Relationship" source="v2-bp-find" target="v2-bs-find" />
+        <connection identifier="v2-r-realization-bp-log-bs-log" relationshipRef="r-realization-bp-log-bs-log" xsi:type="Relationship" source="v2-bp-log" target="v2-bs-log" />
+        <connection identifier="v2-r-realization-bp-recipe-bs-make" relationshipRef="r-realization-bp-recipe-bs-make" xsi:type="Relationship" source="v2-bp-recipe" target="v2-bs-make" />
+        <connection identifier="v2-r-realization-bp-share-bs-share" relationshipRef="r-realization-bp-share-bs-share" xsi:type="Relationship" source="v2-bp-share" target="v2-bs-share" />
+        <connection identifier="v2-r-realization-bp-mod-bs-clean" relationshipRef="r-realization-bp-mod-bs-clean" xsi:type="Relationship" source="v2-bp-mod" target="v2-bs-clean" />
+        <connection identifier="v2-r-realization-bp-admin-bs-run" relationshipRef="r-realization-bp-admin-bs-run" xsi:type="Relationship" source="v2-bp-admin" target="v2-bs-run" />
+        <connection identifier="v2-r-access-bp-find-bo-drink" relationshipRef="r-access-bp-find-bo-drink" xsi:type="Relationship" source="v2-bp-find" target="v2-bo-drink">
+          <bendpoint x="80" y="450" />
+        </connection>
+        <connection identifier="v2-r-access-bp-find-bo-cafe" relationshipRef="r-access-bp-find-bo-cafe" xsi:type="Relationship" source="v2-bp-find" target="v2-bo-cafe">
+          <bendpoint x="150" y="440" />
+          <bendpoint x="215" y="440" />
+        </connection>
+        <connection identifier="v2-r-access-bp-find-bo-score" relationshipRef="r-access-bp-find-bo-score" xsi:type="Relationship" source="v2-bp-find" target="v2-bo-score">
+          <bendpoint x="185" y="426" />
+          <bendpoint x="370" y="426" />
+        </connection>
+        <connection identifier="v2-r-access-bp-log-bo-cup" relationshipRef="r-access-bp-log-bo-cup" xsi:type="Relationship" source="v2-bp-log" target="v2-bo-cup">
+          <bendpoint x="330" y="440" />
+          <bendpoint x="520" y="440" />
+        </connection>
+        <connection identifier="v2-r-access-bp-recipe-bo-recipe" relationshipRef="r-access-bp-recipe-bo-recipe" xsi:type="Relationship" source="v2-bp-recipe" target="v2-bo-recipe">
+          <bendpoint x="540" y="454" />
+          <bendpoint x="680" y="454" />
+        </connection>
+        <connection identifier="v2-r-access-bp-share-bo-score" relationshipRef="r-access-bp-share-bo-score" xsi:type="Relationship" source="v2-bp-share" target="v2-bo-score">
+          <bendpoint x="660" y="426" />
+          <bendpoint x="420" y="426" />
+        </connection>
+        <connection identifier="v2-r-access-bp-share-bo-recipe" relationshipRef="r-access-bp-share-bo-recipe" xsi:type="Relationship" source="v2-bp-share" target="v2-bo-recipe">
+          <bendpoint x="725" y="450" />
+        </connection>
+        <connection identifier="v2-r-access-bp-mod-bo-menu" relationshipRef="r-access-bp-mod-bo-menu" xsi:type="Relationship" source="v2-bp-mod" target="v2-bo-menu">
+          <bendpoint x="845" y="460" />
+        </connection>
+        <connection identifier="v2-r-access-bp-mod-bo-report" relationshipRef="r-access-bp-mod-bo-report" xsi:type="Relationship" source="v2-bp-mod" target="v2-bo-report">
+          <bendpoint x="970" y="460" />
+        </connection>
+        <connection identifier="v2-r-access-bp-admin-bo-profile" relationshipRef="r-access-bp-admin-bo-profile" xsi:type="Relationship" source="v2-bp-admin" target="v2-bo-profile">
+          <bendpoint x="1130" y="460" />
+        </connection>
+        <connection identifier="v2-r-access-bp-admin-bo-cafe" relationshipRef="r-access-bp-admin-bo-cafe" xsi:type="Relationship" source="v2-bp-admin" target="v2-bo-cafe">
+          <bendpoint x="1060" y="490" />
+          <bendpoint x="265" y="490" />
+        </connection>
+      </view>
+      <view identifier="view-3-layers" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">3. Layers</name>
+        <documentation xml:lang="en">How business, application and technology connect.</documentation>
+        <node identifier="v3-bp-find" elementRef="bp-find" xsi:type="Element" x="230" y="30" w="170" h="60">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-bp-log" elementRef="bp-log" xsi:type="Element" x="420" y="30" w="170" h="60">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-bp-recipe" elementRef="bp-recipe" xsi:type="Element" x="610" y="30" w="170" h="60">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-bp-share" elementRef="bp-share" xsi:type="Element" x="800" y="30" w="170" h="60">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-bp-mod" elementRef="bp-mod" xsi:type="Element" x="990" y="30" w="170" h="60">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-find" elementRef="as-find" xsi:type="Element" x="230" y="140" w="170" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-log" elementRef="as-log" xsi:type="Element" x="420" y="140" w="170" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-recipes" elementRef="as-recipes" xsi:type="Element" x="610" y="140" w="170" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-share" elementRef="as-share" xsi:type="Element" x="800" y="140" w="170" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-admin" elementRef="as-admin" xsi:type="Element" x="990" y="140" w="170" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ac-app" elementRef="ac-app" xsi:type="Element" x="30" y="250" w="1310" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-catalog" elementRef="as-catalog" xsi:type="Element" x="230" y="360" w="210" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-member" elementRef="as-member" xsi:type="Element" x="470" y="360" w="210" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-mod" elementRef="as-mod" xsi:type="Element" x="710" y="360" w="210" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-as-pictures" elementRef="as-pictures" xsi:type="Element" x="950" y="360" w="210" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ac-api" elementRef="ac-api" xsi:type="Element" x="230" y="470" w="930" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ts-web" elementRef="ts-web" xsi:type="Element" x="30" y="590" w="170" h="56">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ts-run" elementRef="ts-run" xsi:type="Element" x="230" y="590" w="210" h="56">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ts-table" elementRef="ts-table" xsi:type="Element" x="470" y="590" w="210" h="56">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ts-queue" elementRef="ts-queue" xsi:type="Element" x="710" y="590" w="210" h="56">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ts-blob" elementRef="ts-blob" xsi:type="Element" x="950" y="590" w="210" h="56">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ts-auth" elementRef="ts-auth" xsi:type="Element" x="1190" y="590" w="150" h="56">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-no-swa" elementRef="no-swa" xsi:type="Element" x="30" y="700" w="170" h="60">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-no-aca" elementRef="no-aca" xsi:type="Element" x="230" y="700" w="210" h="60">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-no-storage" elementRef="no-storage" xsi:type="Element" x="470" y="700" w="690" h="60">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-no-auth0" elementRef="no-auth0" xsi:type="Element" x="1190" y="700" w="150" h="60">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v3-ac-chat" elementRef="ac-chat" xsi:type="Element" x="1185" y="360" w="90" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="v3-r-serving-as-find-bp-find" relationshipRef="r-serving-as-find-bp-find" xsi:type="Relationship" source="v3-as-find" target="v3-bp-find" />
+        <connection identifier="v3-r-realization-ac-app-as-find" relationshipRef="r-realization-ac-app-as-find" xsi:type="Relationship" source="v3-ac-app" target="v3-as-find" />
+        <connection identifier="v3-r-serving-as-log-bp-log" relationshipRef="r-serving-as-log-bp-log" xsi:type="Relationship" source="v3-as-log" target="v3-bp-log" />
+        <connection identifier="v3-r-realization-ac-app-as-log" relationshipRef="r-realization-ac-app-as-log" xsi:type="Relationship" source="v3-ac-app" target="v3-as-log" />
+        <connection identifier="v3-r-serving-as-recipes-bp-recipe" relationshipRef="r-serving-as-recipes-bp-recipe" xsi:type="Relationship" source="v3-as-recipes" target="v3-bp-recipe" />
+        <connection identifier="v3-r-realization-ac-app-as-recipes" relationshipRef="r-realization-ac-app-as-recipes" xsi:type="Relationship" source="v3-ac-app" target="v3-as-recipes" />
+        <connection identifier="v3-r-serving-as-share-bp-share" relationshipRef="r-serving-as-share-bp-share" xsi:type="Relationship" source="v3-as-share" target="v3-bp-share" />
+        <connection identifier="v3-r-realization-ac-app-as-share" relationshipRef="r-realization-ac-app-as-share" xsi:type="Relationship" source="v3-ac-app" target="v3-as-share" />
+        <connection identifier="v3-r-serving-as-admin-bp-mod" relationshipRef="r-serving-as-admin-bp-mod" xsi:type="Relationship" source="v3-as-admin" target="v3-bp-mod" />
+        <connection identifier="v3-r-realization-ac-app-as-admin" relationshipRef="r-realization-ac-app-as-admin" xsi:type="Relationship" source="v3-ac-app" target="v3-as-admin" />
+        <connection identifier="v3-r-serving-as-catalog-ac-app" relationshipRef="r-serving-as-catalog-ac-app" xsi:type="Relationship" source="v3-as-catalog" target="v3-ac-app" />
+        <connection identifier="v3-r-serving-as-member-ac-app" relationshipRef="r-serving-as-member-ac-app" xsi:type="Relationship" source="v3-as-member" target="v3-ac-app" />
+        <connection identifier="v3-r-serving-as-mod-ac-app" relationshipRef="r-serving-as-mod-ac-app" xsi:type="Relationship" source="v3-as-mod" target="v3-ac-app" />
+        <connection identifier="v3-r-realization-ac-api-as-catalog" relationshipRef="r-realization-ac-api-as-catalog" xsi:type="Relationship" source="v3-ac-api" target="v3-as-catalog" />
+        <connection identifier="v3-r-realization-ac-api-as-member" relationshipRef="r-realization-ac-api-as-member" xsi:type="Relationship" source="v3-ac-api" target="v3-as-member" />
+        <connection identifier="v3-r-realization-ac-api-as-mod" relationshipRef="r-realization-ac-api-as-mod" xsi:type="Relationship" source="v3-ac-api" target="v3-as-mod" />
+        <connection identifier="v3-r-realization-ac-api-as-pictures" relationshipRef="r-realization-ac-api-as-pictures" xsi:type="Relationship" source="v3-ac-api" target="v3-as-pictures" />
+        <connection identifier="v3-r-serving-as-pictures-ac-chat" relationshipRef="r-serving-as-pictures-ac-chat" xsi:type="Relationship" source="v3-as-pictures" target="v3-ac-chat" />
+        <connection identifier="v3-r-serving-ts-web-ac-app" relationshipRef="r-serving-ts-web-ac-app" xsi:type="Relationship" source="v3-ts-web" target="v3-ac-app" />
+        <connection identifier="v3-r-serving-ts-run-ac-api" relationshipRef="r-serving-ts-run-ac-api" xsi:type="Relationship" source="v3-ts-run" target="v3-ac-api" />
+        <connection identifier="v3-r-serving-ts-table-ac-api" relationshipRef="r-serving-ts-table-ac-api" xsi:type="Relationship" source="v3-ts-table" target="v3-ac-api" />
+        <connection identifier="v3-r-serving-ts-queue-ac-api" relationshipRef="r-serving-ts-queue-ac-api" xsi:type="Relationship" source="v3-ts-queue" target="v3-ac-api" />
+        <connection identifier="v3-r-serving-ts-blob-ac-api" relationshipRef="r-serving-ts-blob-ac-api" xsi:type="Relationship" source="v3-ts-blob" target="v3-ac-api" />
+        <connection identifier="v3-r-serving-ts-auth-ac-app" relationshipRef="r-serving-ts-auth-ac-app" xsi:type="Relationship" source="v3-ts-auth" target="v3-ac-app">
+          <bendpoint x="1290" y="450" />
+        </connection>
+        <connection identifier="v3-r-serving-ts-auth-ac-api" relationshipRef="r-serving-ts-auth-ac-api" xsi:type="Relationship" source="v3-ts-auth" target="v3-ac-api">
+          <bendpoint x="1225" y="497" />
+        </connection>
+        <connection identifier="v3-r-realization-no-swa-ts-web" relationshipRef="r-realization-no-swa-ts-web" xsi:type="Relationship" source="v3-no-swa" target="v3-ts-web" />
+        <connection identifier="v3-r-realization-no-aca-ts-run" relationshipRef="r-realization-no-aca-ts-run" xsi:type="Relationship" source="v3-no-aca" target="v3-ts-run" />
+        <connection identifier="v3-r-realization-no-auth0-ts-auth" relationshipRef="r-realization-no-auth0-ts-auth" xsi:type="Relationship" source="v3-no-auth0" target="v3-ts-auth" />
+        <connection identifier="v3-r-realization-no-storage-ts-table" relationshipRef="r-realization-no-storage-ts-table" xsi:type="Relationship" source="v3-no-storage" target="v3-ts-table" />
+        <connection identifier="v3-r-realization-no-storage-ts-queue" relationshipRef="r-realization-no-storage-ts-queue" xsi:type="Relationship" source="v3-no-storage" target="v3-ts-queue" />
+        <connection identifier="v3-r-realization-no-storage-ts-blob" relationshipRef="r-realization-no-storage-ts-blob" xsi:type="Relationship" source="v3-no-storage" target="v3-ts-blob" />
+      </view>
+      <view identifier="view-4-application" xsi:type="Diagram" viewpoint="Application Cooperation">
+        <name xml:lang="en">4. Application</name>
+        <documentation xml:lang="en">The parts of both repositories, and what they exchange with each other and with other systems.</documentation>
+        <node identifier="v4-ac-app" elementRef="ac-app" xsi:type="Element" x="30" y="60" w="250" h="430">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="v4-ap-pages" elementRef="ap-pages" xsi:type="Element" x="50" y="110" w="210" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ap-auth" elementRef="ap-auth" xsi:type="Element" x="50" y="184" w="210" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ap-guest" elementRef="ap-guest" xsi:type="Element" x="50" y="258" w="210" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ap-share" elementRef="ap-share" xsi:type="Element" x="50" y="332" w="210" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ap-i18n" elementRef="ap-i18n" xsi:type="Element" x="50" y="406" w="210" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="v4-ac-api" elementRef="ac-api" xsi:type="Element" x="440" y="60" w="470" h="430">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="v4-ai-http" elementRef="ai-http" xsi:type="Element" x="460" y="110" w="430" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ai-app" elementRef="ai-app" xsi:type="Element" x="460" y="196" w="205" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ai-domain" elementRef="ai-domain" xsi:type="Element" x="460" y="300" w="205" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ai-cards" elementRef="ai-cards" xsi:type="Element" x="685" y="196" w="205" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ai-memory" elementRef="ai-memory" xsi:type="Element" x="685" y="282" w="205" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ai-worker" elementRef="ai-worker" xsi:type="Element" x="685" y="368" w="205" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v4-ai-infra" elementRef="ai-infra" xsi:type="Element" x="460" y="404" w="205" h="58">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="v4-ac-auth0" elementRef="ac-auth0" xsi:type="Element" x="1080" y="60" w="190" h="62">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v4-ac-osm" elementRef="ac-osm" xsi:type="Element" x="1080" y="190" w="190" h="62">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v4-ac-google" elementRef="ac-google" xsi:type="Element" x="1080" y="310" w="190" h="62">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v4-ac-ga" elementRef="ac-ga" xsi:type="Element" x="30" y="560" w="250" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v4-ac-previews" elementRef="ac-previews" xsi:type="Element" x="440" y="560" w="205" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v4-ac-chat" elementRef="ac-chat" xsi:type="Element" x="700" y="560" w="210" h="56">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v4-ac-mail" elementRef="ac-mail" xsi:type="Element" x="1080" y="430" w="190" h="62">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="v4-r-serving-ai-app-ai-http" relationshipRef="r-serving-ai-app-ai-http" xsi:type="Relationship" source="v4-ai-app" target="v4-ai-http" />
+        <connection identifier="v4-r-serving-ai-cards-ai-http" relationshipRef="r-serving-ai-cards-ai-http" xsi:type="Relationship" source="v4-ai-cards" target="v4-ai-http" />
+        <connection identifier="v4-r-serving-ai-domain-ai-app" relationshipRef="r-serving-ai-domain-ai-app" xsi:type="Relationship" source="v4-ai-domain" target="v4-ai-app" />
+        <connection identifier="v4-r-serving-ai-memory-ai-cards" relationshipRef="r-serving-ai-memory-ai-cards" xsi:type="Relationship" source="v4-ai-memory" target="v4-ai-cards" />
+        <connection identifier="v4-r-serving-ai-app-ai-infra" relationshipRef="r-serving-ai-app-ai-infra" xsi:type="Relationship" source="v4-ai-app" target="v4-ai-infra">
+          <bendpoint x="450" y="225" />
+          <bendpoint x="450" y="433" />
+        </connection>
+        <connection identifier="v4-r-serving-ai-memory-ai-http" relationshipRef="r-serving-ai-memory-ai-http" xsi:type="Relationship" source="v4-ai-memory" target="v4-ai-http">
+          <bendpoint x="901" y="311" />
+          <bendpoint x="901" y="139" />
+        </connection>
+        <connection identifier="v4-r-serving-ai-worker-ai-memory" relationshipRef="r-serving-ai-worker-ai-memory" xsi:type="Relationship" source="v4-ai-worker" target="v4-ai-memory" />
+        <connection identifier="v4-r-serving-ai-infra-ai-worker" relationshipRef="r-serving-ai-infra-ai-worker" xsi:type="Relationship" source="v4-ai-infra" target="v4-ai-worker" />
+        <connection identifier="v4-r-flow-ac-app-ac-api" relationshipRef="r-flow-ac-app-ac-api" xsi:type="Relationship" source="v4-ac-app" target="v4-ac-api">
+          <bendpoint x="360" y="275" />
+        </connection>
+        <connection identifier="v4-r-flow-ac-app-ac-auth0" relationshipRef="r-flow-ac-app-ac-auth0" xsi:type="Relationship" source="v4-ac-app" target="v4-ac-auth0">
+          <bendpoint x="155" y="30" />
+          <bendpoint x="1175" y="30" />
+        </connection>
+        <connection identifier="v4-r-flow-ac-api-ac-auth0" relationshipRef="r-flow-ac-api-ac-auth0" xsi:type="Relationship" source="v4-ac-api" target="v4-ac-auth0" />
+        <connection identifier="v4-r-flow-ac-osm-ac-api" relationshipRef="r-flow-ac-osm-ac-api" xsi:type="Relationship" source="v4-ac-osm" target="v4-ac-api" />
+        <connection identifier="v4-r-flow-ac-google-ac-api" relationshipRef="r-flow-ac-google-ac-api" xsi:type="Relationship" source="v4-ac-google" target="v4-ac-api" />
+        <connection identifier="v4-r-flow-ac-app-ac-ga" relationshipRef="r-flow-ac-app-ac-ga" xsi:type="Relationship" source="v4-ac-app" target="v4-ac-ga" />
+        <connection identifier="v4-r-flow-ac-api-ac-previews" relationshipRef="r-flow-ac-api-ac-previews" xsi:type="Relationship" source="v4-ac-api" target="v4-ac-previews" />
+        <connection identifier="v4-r-flow-ac-api-ac-chat" relationshipRef="r-flow-ac-api-ac-chat" xsi:type="Relationship" source="v4-ac-api" target="v4-ac-chat" />
+        <connection identifier="v4-r-flow-ac-auth0-ac-mail" relationshipRef="r-flow-ac-auth0-ac-mail" xsi:type="Relationship" source="v4-ac-auth0" target="v4-ac-mail">
+          <bendpoint x="1310" y="91" />
+          <bendpoint x="1310" y="461" />
+        </connection>
+      </view>
+      <view identifier="view-5-logging-a-cup" xsi:type="Diagram" viewpoint="Application Usage">
+        <name xml:lang="en">5. Logging a cup</name>
+        <documentation xml:lang="en">How one cup becomes a rating that everyone sees. Saving is quick, and everything shared is worked out afterwards.</documentation>
+        <node identifier="v5-ac-app" elementRef="ac-app" xsi:type="Element" x="30" y="40" w="376" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-ac-api" elementRef="ac-api" xsi:type="Element" x="430" y="40" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-ai-worker" elementRef="ai-worker" xsi:type="Element" x="630" y="40" w="376" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-ai-memory" elementRef="ai-memory" xsi:type="Element" x="1030" y="40" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-px-choose" elementRef="px-choose" xsi:type="Element" x="30" y="170" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-px-compare" elementRef="px-compare" xsi:type="Element" x="230" y="170" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-px-save" elementRef="px-save" xsi:type="Element" x="430" y="170" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-px-part" elementRef="px-part" xsi:type="Element" x="630" y="170" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-px-publish" elementRef="px-publish" xsi:type="Element" x="830" y="170" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-px-answer" elementRef="px-answer" xsi:type="Element" x="1030" y="170" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-do-member" elementRef="do-member" xsi:type="Element" x="330" y="350" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-do-message" elementRef="do-message" xsi:type="Element" x="530" y="350" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-do-part" elementRef="do-part" xsi:type="Element" x="730" y="350" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-do-cafes" elementRef="do-cafes" xsi:type="Element" x="930" y="320" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-do-recipes" elementRef="do-recipes" xsi:type="Element" x="930" y="390" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v5-note-1" xsi:type="Label" x="330" y="470" w="176" h="56">
+          <label xml:lang="en">In the same save: the person sees their list at once.</label>
+        </node>
+        <node identifier="v5-note-2" xsi:type="Label" x="730" y="470" w="376" h="56">
+          <label xml:lang="en">About 5 to 10 seconds later, plus up to 30 on another copy of the API: everyone sees it.</label>
+        </node>
+        <connection identifier="v5-r-assignment-ac-app-px-choose" relationshipRef="r-assignment-ac-app-px-choose" xsi:type="Relationship" source="v5-ac-app" target="v5-px-choose" />
+        <connection identifier="v5-r-assignment-ac-app-px-compare" relationshipRef="r-assignment-ac-app-px-compare" xsi:type="Relationship" source="v5-ac-app" target="v5-px-compare" />
+        <connection identifier="v5-r-assignment-ac-api-px-save" relationshipRef="r-assignment-ac-api-px-save" xsi:type="Relationship" source="v5-ac-api" target="v5-px-save" />
+        <connection identifier="v5-r-assignment-ai-worker-px-part" relationshipRef="r-assignment-ai-worker-px-part" xsi:type="Relationship" source="v5-ai-worker" target="v5-px-part" />
+        <connection identifier="v5-r-assignment-ai-worker-px-publish" relationshipRef="r-assignment-ai-worker-px-publish" xsi:type="Relationship" source="v5-ai-worker" target="v5-px-publish" />
+        <connection identifier="v5-r-assignment-ai-memory-px-answer" relationshipRef="r-assignment-ai-memory-px-answer" xsi:type="Relationship" source="v5-ai-memory" target="v5-px-answer" />
+        <connection identifier="v5-r-triggering-px-choose-px-compare" relationshipRef="r-triggering-px-choose-px-compare" xsi:type="Relationship" source="v5-px-choose" target="v5-px-compare" />
+        <connection identifier="v5-r-triggering-px-compare-px-save" relationshipRef="r-triggering-px-compare-px-save" xsi:type="Relationship" source="v5-px-compare" target="v5-px-save" />
+        <connection identifier="v5-r-triggering-px-save-px-part" relationshipRef="r-triggering-px-save-px-part" xsi:type="Relationship" source="v5-px-save" target="v5-px-part" />
+        <connection identifier="v5-r-triggering-px-part-px-publish" relationshipRef="r-triggering-px-part-px-publish" xsi:type="Relationship" source="v5-px-part" target="v5-px-publish" />
+        <connection identifier="v5-r-triggering-px-publish-px-answer" relationshipRef="r-triggering-px-publish-px-answer" xsi:type="Relationship" source="v5-px-publish" target="v5-px-answer" />
+        <connection identifier="v5-r-access-px-save-do-member" relationshipRef="r-access-px-save-do-member" xsi:type="Relationship" source="v5-px-save" target="v5-do-member">
+          <bendpoint x="470" y="290" />
+        </connection>
+        <connection identifier="v5-r-access-px-save-do-message" relationshipRef="r-access-px-save-do-message" xsi:type="Relationship" source="v5-px-save" target="v5-do-message">
+          <bendpoint x="570" y="290" />
+        </connection>
+        <connection identifier="v5-r-access-px-part-do-message" relationshipRef="r-access-px-part-do-message" xsi:type="Relationship" source="v5-px-part" target="v5-do-message">
+          <bendpoint x="670" y="290" />
+        </connection>
+        <connection identifier="v5-r-access-px-part-do-member" relationshipRef="r-access-px-part-do-member" xsi:type="Relationship" source="v5-px-part" target="v5-do-member">
+          <bendpoint x="718" y="270" />
+          <bendpoint x="718" y="450" />
+          <bendpoint x="418" y="450" />
+        </connection>
+        <connection identifier="v5-r-access-px-part-do-part" relationshipRef="r-access-px-part-do-part" xsi:type="Relationship" source="v5-px-part" target="v5-do-part">
+          <bendpoint x="770" y="290" />
+        </connection>
+        <connection identifier="v5-r-access-px-publish-do-part" relationshipRef="r-access-px-publish-do-part" xsi:type="Relationship" source="v5-px-publish" target="v5-do-part">
+          <bendpoint x="870" y="290" />
+        </connection>
+        <connection identifier="v5-r-access-px-publish-do-cafes" relationshipRef="r-access-px-publish-do-cafes" xsi:type="Relationship" source="v5-px-publish" target="v5-do-cafes">
+          <bendpoint x="970" y="280" />
+        </connection>
+        <connection identifier="v5-r-access-px-publish-do-recipes" relationshipRef="r-access-px-publish-do-recipes" xsi:type="Relationship" source="v5-px-publish" target="v5-do-recipes">
+          <bendpoint x="918" y="280" />
+          <bendpoint x="918" y="417" />
+        </connection>
+        <connection identifier="v5-r-access-px-answer-do-cafes" relationshipRef="r-access-px-answer-do-cafes" xsi:type="Relationship" source="v5-px-answer" target="v5-do-cafes">
+          <bendpoint x="1070" y="280" />
+        </connection>
+        <connection identifier="v5-r-access-px-answer-do-recipes" relationshipRef="r-access-px-answer-do-recipes" xsi:type="Relationship" source="v5-px-answer" target="v5-do-recipes">
+          <bendpoint x="1150" y="417" />
+        </connection>
+      </view>
+      <view identifier="view-6-signing-in" xsi:type="Diagram" viewpoint="Application Usage">
+        <name xml:lang="en">6. Signing in</name>
+        <documentation xml:lang="en">How a person is recognised, and what is kept about them.</documentation>
+        <node identifier="v6-ac-app" elementRef="ac-app" xsi:type="Element" x="30" y="40" w="190" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-ac-auth0" elementRef="ac-auth0" xsi:type="Element" x="250" y="40" w="190" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-ac-api" elementRef="ac-api" xsi:type="Element" x="500" y="40" w="700" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-ac-mail" elementRef="ac-mail" xsi:type="Element" x="250" y="360" w="190" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-px-signin" elementRef="px-signin" xsi:type="Element" x="140" y="170" w="190" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-px-token" elementRef="px-token" xsi:type="Element" x="500" y="170" w="160" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-px-profile" elementRef="px-profile" xsi:type="Element" x="680" y="170" w="160" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-px-join" elementRef="px-join" xsi:type="Element" x="860" y="170" w="160" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-px-role" elementRef="px-role" xsi:type="Element" x="1040" y="170" w="160" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-do-token" elementRef="do-token" xsi:type="Element" x="480" y="360" w="160" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-do-links" elementRef="do-links" xsi:type="Element" x="680" y="360" w="190" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-do-member" elementRef="do-member" xsi:type="Element" x="960" y="360" w="190" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v6-note-1" xsi:type="Label" x="680" y="460" w="470" h="50">
+          <label xml:lang="en">Passwords and addresses stay in Auth0. The address link is a keyed fingerprint (HMAC) that leads to one profile.</label>
+        </node>
+        <connection identifier="v6-r-assignment-ac-app-px-signin" relationshipRef="r-assignment-ac-app-px-signin" xsi:type="Relationship" source="v6-ac-app" target="v6-px-signin">
+          <bendpoint x="180" y="130" />
+        </connection>
+        <connection identifier="v6-r-assignment-ac-auth0-px-signin" relationshipRef="r-assignment-ac-auth0-px-signin" xsi:type="Relationship" source="v6-ac-auth0" target="v6-px-signin">
+          <bendpoint x="290" y="130" />
+        </connection>
+        <connection identifier="v6-r-assignment-ac-api-px-token" relationshipRef="r-assignment-ac-api-px-token" xsi:type="Relationship" source="v6-ac-api" target="v6-px-token" />
+        <connection identifier="v6-r-assignment-ac-api-px-profile" relationshipRef="r-assignment-ac-api-px-profile" xsi:type="Relationship" source="v6-ac-api" target="v6-px-profile" />
+        <connection identifier="v6-r-assignment-ac-api-px-join" relationshipRef="r-assignment-ac-api-px-join" xsi:type="Relationship" source="v6-ac-api" target="v6-px-join" />
+        <connection identifier="v6-r-assignment-ac-api-px-role" relationshipRef="r-assignment-ac-api-px-role" xsi:type="Relationship" source="v6-ac-api" target="v6-px-role" />
+        <connection identifier="v6-r-triggering-px-signin-px-token" relationshipRef="r-triggering-px-signin-px-token" xsi:type="Relationship" source="v6-px-signin" target="v6-px-token" />
+        <connection identifier="v6-r-triggering-px-token-px-profile" relationshipRef="r-triggering-px-token-px-profile" xsi:type="Relationship" source="v6-px-token" target="v6-px-profile" />
+        <connection identifier="v6-r-triggering-px-profile-px-join" relationshipRef="r-triggering-px-profile-px-join" xsi:type="Relationship" source="v6-px-profile" target="v6-px-join" />
+        <connection identifier="v6-r-triggering-px-join-px-role" relationshipRef="r-triggering-px-join-px-role" xsi:type="Relationship" source="v6-px-join" target="v6-px-role" />
+        <connection identifier="v6-r-serving-ac-mail-px-signin" relationshipRef="r-serving-ac-mail-px-signin" xsi:type="Relationship" source="v6-ac-mail" target="v6-px-signin">
+          <bendpoint x="300" y="300" />
+        </connection>
+        <connection identifier="v6-r-access-px-signin-do-token" relationshipRef="r-access-px-signin-do-token" xsi:type="Relationship" source="v6-px-signin" target="v6-do-token">
+          <bendpoint x="315" y="300" />
+          <bendpoint x="505" y="300" />
+        </connection>
+        <connection identifier="v6-r-access-px-token-do-token" relationshipRef="r-access-px-token-do-token" xsi:type="Relationship" source="v6-px-token" target="v6-do-token" />
+        <connection identifier="v6-r-access-px-profile-do-links" relationshipRef="r-access-px-profile-do-links" xsi:type="Relationship" source="v6-px-profile" target="v6-do-links">
+          <bendpoint x="760" y="300" />
+        </connection>
+        <connection identifier="v6-r-access-px-join-do-links" relationshipRef="r-access-px-join-do-links" xsi:type="Relationship" source="v6-px-join" target="v6-do-links">
+          <bendpoint x="865" y="300" />
+        </connection>
+        <connection identifier="v6-r-access-px-profile-do-member" relationshipRef="r-access-px-profile-do-member" xsi:type="Relationship" source="v6-px-profile" target="v6-do-member">
+          <bendpoint x="820" y="320" />
+          <bendpoint x="985" y="320" />
+        </connection>
+        <connection identifier="v6-r-access-px-join-do-member" relationshipRef="r-access-px-join-do-member" xsi:type="Relationship" source="v6-px-join" target="v6-do-member">
+          <bendpoint x="1010" y="300" />
+        </connection>
+        <connection identifier="v6-r-access-px-role-do-member" relationshipRef="r-access-px-role-do-member" xsi:type="Relationship" source="v6-px-role" target="v6-do-member">
+          <bendpoint x="1100" y="300" />
+        </connection>
+      </view>
+      <view identifier="view-7-link-previews" xsi:type="Diagram" viewpoint="Application Usage">
+        <name xml:lang="en">7. Link previews</name>
+        <documentation xml:lang="en">How a link in a chat shows an answer, although chat apps do not run the app.</documentation>
+        <node identifier="v7-no-actions" elementRef="no-actions" xsi:type="Element" x="30" y="40" w="576" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-ac-previews" elementRef="ac-previews" xsi:type="Element" x="230" y="140" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-ac-chat" elementRef="ac-chat" xsi:type="Element" x="680" y="40" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-ac-api" elementRef="ac-api" xsi:type="Element" x="930" y="40" w="176" h="54">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-te-push" elementRef="te-push" xsi:type="Element" x="30" y="240" w="176" h="70">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-px-write" elementRef="px-write" xsi:type="Element" x="230" y="240" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-tp-test" elementRef="tp-test" xsi:type="Element" x="30" y="360" w="176" h="70">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-tp-publish" elementRef="tp-publish" xsi:type="Element" x="430" y="240" w="176" h="70">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-px-read" elementRef="px-read" xsi:type="Element" x="680" y="240" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-px-draw" elementRef="px-draw" xsi:type="Element" x="930" y="240" w="176" h="70">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-do-page" elementRef="do-page" xsi:type="Element" x="430" y="440" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-do-picture" elementRef="do-picture" xsi:type="Element" x="930" y="440" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-do-cafes" elementRef="do-cafes" xsi:type="Element" x="1150" y="440" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-do-recipes" elementRef="do-recipes" xsi:type="Element" x="230" y="530" w="176" h="60">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v7-note-1" xsi:type="Label" x="430" y="530" w="426" h="50">
+          <label xml:lang="en">About 5,900 small pages: 48 drinks, 60 areas and all of Klang Valley, in 2 languages, and the recipes.</label>
+        </node>
+        <connection identifier="v7-r-triggering-te-push-tp-test" relationshipRef="r-triggering-te-push-tp-test" xsi:type="Relationship" source="v7-te-push" target="v7-tp-test" />
+        <connection identifier="v7-r-triggering-tp-test-px-write" relationshipRef="r-triggering-tp-test-px-write" xsi:type="Relationship" source="v7-tp-test" target="v7-px-write">
+          <bendpoint x="270" y="395" />
+        </connection>
+        <connection identifier="v7-r-triggering-px-write-tp-publish" relationshipRef="r-triggering-px-write-tp-publish" xsi:type="Relationship" source="v7-px-write" target="v7-tp-publish" />
+        <connection identifier="v7-r-triggering-px-read-px-draw" relationshipRef="r-triggering-px-read-px-draw" xsi:type="Relationship" source="v7-px-read" target="v7-px-draw" />
+        <connection identifier="v7-r-serving-no-actions-ac-previews" relationshipRef="r-serving-no-actions-ac-previews" xsi:type="Relationship" source="v7-no-actions" target="v7-ac-previews" />
+        <connection identifier="v7-r-assignment-ac-previews-px-write" relationshipRef="r-assignment-ac-previews-px-write" xsi:type="Relationship" source="v7-ac-previews" target="v7-px-write" />
+        <connection identifier="v7-r-assignment-no-actions-tp-publish" relationshipRef="r-assignment-no-actions-tp-publish" xsi:type="Relationship" source="v7-no-actions" target="v7-tp-publish" />
+        <connection identifier="v7-r-assignment-no-actions-tp-test" relationshipRef="r-assignment-no-actions-tp-test" xsi:type="Relationship" source="v7-no-actions" target="v7-tp-test">
+          <bendpoint x="18" y="67" />
+          <bendpoint x="18" y="395" />
+        </connection>
+        <connection identifier="v7-r-assignment-ac-chat-px-read" relationshipRef="r-assignment-ac-chat-px-read" xsi:type="Relationship" source="v7-ac-chat" target="v7-px-read" />
+        <connection identifier="v7-r-assignment-ac-api-px-draw" relationshipRef="r-assignment-ac-api-px-draw" xsi:type="Relationship" source="v7-ac-api" target="v7-px-draw" />
+        <connection identifier="v7-r-access-px-write-do-page" relationshipRef="r-access-px-write-do-page" xsi:type="Relationship" source="v7-px-write" target="v7-do-page">
+          <bendpoint x="370" y="470" />
+        </connection>
+        <connection identifier="v7-r-access-px-write-do-recipes" relationshipRef="r-access-px-write-do-recipes" xsi:type="Relationship" source="v7-px-write" target="v7-do-recipes">
+          <bendpoint x="330" y="420" />
+        </connection>
+        <connection identifier="v7-r-access-px-read-do-page" relationshipRef="r-access-px-read-do-page" xsi:type="Relationship" source="v7-px-read" target="v7-do-page">
+          <bendpoint x="768" y="470" />
+        </connection>
+        <connection identifier="v7-r-access-px-draw-do-picture" relationshipRef="r-access-px-draw-do-picture" xsi:type="Relationship" source="v7-px-draw" target="v7-do-picture" />
+        <connection identifier="v7-r-access-px-draw-do-cafes" relationshipRef="r-access-px-draw-do-cafes" xsi:type="Relationship" source="v7-px-draw" target="v7-do-cafes">
+          <bendpoint x="1238" y="275" />
+        </connection>
+      </view>
+      <view identifier="view-8-technology" xsi:type="Diagram" viewpoint="Technology">
+        <name xml:lang="en">8. Technology</name>
+        <documentation xml:lang="en">Where everything runs, and how a change gets there.</documentation>
+        <node identifier="v8-no-device" elementRef="no-device" xsi:type="Element" x="30" y="250" w="200" h="150">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="v8-sw-browser" elementRef="sw-browser" xsi:type="Element" x="50" y="300" w="160" h="70">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="v8-lo-azure" elementRef="lo-azure" xsi:type="Element" x="340" y="40" w="640" h="540">
+          <style>
+            <fillColor r="250" g="226" b="200" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="v8-no-swa" elementRef="no-swa" xsi:type="Element" x="370" y="90" w="260" h="120">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+            <node identifier="v8-ar-app" elementRef="ar-app" xsi:type="Element" x="390" y="135" w="220" h="54">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+          </node>
+          <node identifier="v8-no-aca" elementRef="no-aca" xsi:type="Element" x="370" y="250" w="260" h="190">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+            <node identifier="v8-sw-dotnet" elementRef="sw-dotnet" xsi:type="Element" x="390" y="295" w="220" h="125">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+              <node identifier="v8-ar-image" elementRef="ar-image" xsi:type="Element" x="410" y="345" w="180" h="54">
+                <style>
+                  <fillColor r="207" g="235" b="196" />
+                  <lineColor r="92" g="92" b="92" />
+                </style>
+              </node>
+            </node>
+          </node>
+          <node identifier="v8-no-mail" elementRef="no-mail" xsi:type="Element" x="370" y="480" w="260" h="70">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v8-no-storage" elementRef="no-storage" xsi:type="Element" x="720" y="90" w="230" h="460">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+            <node identifier="v8-ar-members" elementRef="ar-members" xsi:type="Element" x="740" y="132" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-lookups" elementRef="ar-lookups" xsi:type="Element" x="740" y="183" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-catalogue" elementRef="ar-catalogue" xsi:type="Element" x="740" y="234" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-read" elementRef="ar-read" xsi:type="Element" x="740" y="285" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-mod" elementRef="ar-mod" xsi:type="Element" x="740" y="336" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-queue" elementRef="ar-queue" xsi:type="Element" x="740" y="387" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-photos" elementRef="ar-photos" xsi:type="Element" x="740" y="438" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+            <node identifier="v8-ar-backups" elementRef="ar-backups" xsi:type="Element" x="740" y="489" w="190" h="43">
+              <style>
+                <fillColor r="207" g="235" b="196" />
+                <lineColor r="92" g="92" b="92" />
+              </style>
+            </node>
+          </node>
+        </node>
+        <node identifier="v8-no-auth0" elementRef="no-auth0" xsi:type="Element" x="30" y="480" w="200" h="70">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v8-no-actions" elementRef="no-actions" xsi:type="Element" x="30" y="60" w="200" h="70">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v8-no-hub" elementRef="no-hub" xsi:type="Element" x="1060" y="300" w="170" h="70">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="v8-r-flow-no-swa-no-device" relationshipRef="r-flow-no-swa-no-device" xsi:type="Relationship" source="v8-no-swa" target="v8-no-device">
+          <bendpoint x="285" y="180" />
+          <bendpoint x="285" y="270" />
+        </connection>
+        <connection identifier="v8-r-flow-no-device-no-aca" relationshipRef="r-flow-no-device-no-aca" xsi:type="Relationship" source="v8-no-device" target="v8-no-aca" />
+        <connection identifier="v8-r-flow-no-device-no-auth0" relationshipRef="r-flow-no-device-no-auth0" xsi:type="Relationship" source="v8-no-device" target="v8-no-auth0" />
+        <connection identifier="v8-r-flow-no-aca-no-storage" relationshipRef="r-flow-no-aca-no-storage" xsi:type="Relationship" source="v8-no-aca" target="v8-no-storage" />
+        <connection identifier="v8-r-flow-no-auth0-no-mail" relationshipRef="r-flow-no-auth0-no-mail" xsi:type="Relationship" source="v8-no-auth0" target="v8-no-mail" />
+        <connection identifier="v8-r-flow-no-actions-no-swa" relationshipRef="r-flow-no-actions-no-swa" xsi:type="Relationship" source="v8-no-actions" target="v8-no-swa" />
+        <connection identifier="v8-r-flow-no-actions-no-hub" relationshipRef="r-flow-no-actions-no-hub" xsi:type="Relationship" source="v8-no-actions" target="v8-no-hub">
+          <bendpoint x="130" y="20" />
+          <bendpoint x="1145" y="20" />
+        </connection>
+        <connection identifier="v8-r-flow-no-hub-no-aca" relationshipRef="r-flow-no-hub-no-aca" xsi:type="Relationship" source="v8-no-hub" target="v8-no-aca">
+          <bendpoint x="1145" y="610" />
+          <bendpoint x="655" y="610" />
+          <bendpoint x="655" y="430" />
+        </connection>
+      </view>
+      <view identifier="view-9-data" xsi:type="Diagram" viewpoint="Information Structure">
+        <name xml:lang="en">9. Data</name>
+        <documentation xml:lang="en">Which table or container keeps which data.</documentation>
+        <node identifier="v9-bo-profile" elementRef="bo-profile" xsi:type="Element" x="30" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-cup" elementRef="bo-cup" xsi:type="Element" x="190" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-cafe" elementRef="bo-cafe" xsi:type="Element" x="350" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-recipe" elementRef="bo-recipe" xsi:type="Element" x="510" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-menu" elementRef="bo-menu" xsi:type="Element" x="670" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-score" elementRef="bo-score" xsi:type="Element" x="830" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-report" elementRef="bo-report" xsi:type="Element" x="990" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-bo-photo" elementRef="bo-photo" xsi:type="Element" x="1150" y="40" w="140" h="54">
+          <style>
+            <fillColor r="255" g="243" b="184" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-links" elementRef="do-links" xsi:type="Element" x="30" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-member" elementRef="do-member" xsi:type="Element" x="190" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-cafes" elementRef="do-cafes" xsi:type="Element" x="350" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-recipes" elementRef="do-recipes" xsi:type="Element" x="510" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-menus" elementRef="do-menus" xsi:type="Element" x="670" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-part" elementRef="do-part" xsi:type="Element" x="830" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-mod" elementRef="do-mod" xsi:type="Element" x="990" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-do-photos" elementRef="do-photos" xsi:type="Element" x="1150" y="220" w="140" h="64">
+          <style>
+            <fillColor r="194" g="236" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-ar-lookups" elementRef="ar-lookups" xsi:type="Element" x="30" y="380" w="140" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-ar-members" elementRef="ar-members" xsi:type="Element" x="190" y="380" w="140" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-ar-catalogue" elementRef="ar-catalogue" xsi:type="Element" x="350" y="380" w="460" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-ar-read" elementRef="ar-read" xsi:type="Element" x="830" y="380" w="140" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-ar-mod" elementRef="ar-mod" xsi:type="Element" x="990" y="380" w="140" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-ar-photos" elementRef="ar-photos" xsi:type="Element" x="1150" y="380" w="140" h="54">
+          <style>
+            <fillColor r="207" g="235" b="196" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v9-note-1" xsi:type="Label" x="30" y="470" w="1260" h="50">
+          <label xml:lang="en">Drinks, add-ons, areas, chains and quick notes are lists in the code, so they change with a version. The change message waits in the member-changes queue, and the nightly copy goes to the backups container.</label>
+        </node>
+        <connection identifier="v9-r-realization-do-links-bo-profile" relationshipRef="r-realization-do-links-bo-profile" xsi:type="Relationship" source="v9-do-links" target="v9-bo-profile" />
+        <connection identifier="v9-r-realization-do-member-bo-profile" relationshipRef="r-realization-do-member-bo-profile" xsi:type="Relationship" source="v9-do-member" target="v9-bo-profile">
+          <bendpoint x="215" y="170" />
+          <bendpoint x="140" y="170" />
+        </connection>
+        <connection identifier="v9-r-realization-do-member-bo-cup" relationshipRef="r-realization-do-member-bo-cup" xsi:type="Relationship" source="v9-do-member" target="v9-bo-cup" />
+        <connection identifier="v9-r-realization-do-cafes-bo-cafe" relationshipRef="r-realization-do-cafes-bo-cafe" xsi:type="Relationship" source="v9-do-cafes" target="v9-bo-cafe" />
+        <connection identifier="v9-r-realization-do-recipes-bo-recipe" relationshipRef="r-realization-do-recipes-bo-recipe" xsi:type="Relationship" source="v9-do-recipes" target="v9-bo-recipe" />
+        <connection identifier="v9-r-realization-do-menus-bo-menu" relationshipRef="r-realization-do-menus-bo-menu" xsi:type="Relationship" source="v9-do-menus" target="v9-bo-menu" />
+        <connection identifier="v9-r-realization-do-cafes-bo-score" relationshipRef="r-realization-do-cafes-bo-score" xsi:type="Relationship" source="v9-do-cafes" target="v9-bo-score">
+          <bendpoint x="450" y="184" />
+          <bendpoint x="880" y="184" />
+        </connection>
+        <connection identifier="v9-r-realization-do-recipes-bo-score" relationshipRef="r-realization-do-recipes-bo-score" xsi:type="Relationship" source="v9-do-recipes" target="v9-bo-score">
+          <bendpoint x="610" y="170" />
+          <bendpoint x="860" y="170" />
+        </connection>
+        <connection identifier="v9-r-realization-do-mod-bo-report" relationshipRef="r-realization-do-mod-bo-report" xsi:type="Relationship" source="v9-do-mod" target="v9-bo-report" />
+        <connection identifier="v9-r-realization-do-photos-bo-photo" relationshipRef="r-realization-do-photos-bo-photo" xsi:type="Relationship" source="v9-do-photos" target="v9-bo-photo" />
+        <connection identifier="v9-r-realization-ar-lookups-do-links" relationshipRef="r-realization-ar-lookups-do-links" xsi:type="Relationship" source="v9-ar-lookups" target="v9-do-links" />
+        <connection identifier="v9-r-realization-ar-members-do-member" relationshipRef="r-realization-ar-members-do-member" xsi:type="Relationship" source="v9-ar-members" target="v9-do-member" />
+        <connection identifier="v9-r-realization-ar-catalogue-do-cafes" relationshipRef="r-realization-ar-catalogue-do-cafes" xsi:type="Relationship" source="v9-ar-catalogue" target="v9-do-cafes" />
+        <connection identifier="v9-r-realization-ar-catalogue-do-recipes" relationshipRef="r-realization-ar-catalogue-do-recipes" xsi:type="Relationship" source="v9-ar-catalogue" target="v9-do-recipes" />
+        <connection identifier="v9-r-realization-ar-catalogue-do-menus" relationshipRef="r-realization-ar-catalogue-do-menus" xsi:type="Relationship" source="v9-ar-catalogue" target="v9-do-menus" />
+        <connection identifier="v9-r-realization-ar-read-do-part" relationshipRef="r-realization-ar-read-do-part" xsi:type="Relationship" source="v9-ar-read" target="v9-do-part" />
+        <connection identifier="v9-r-realization-ar-mod-do-mod" relationshipRef="r-realization-ar-mod-do-mod" xsi:type="Relationship" source="v9-ar-mod" target="v9-do-mod" />
+        <connection identifier="v9-r-realization-ar-photos-do-photos" relationshipRef="r-realization-ar-photos-do-photos" xsi:type="Relationship" source="v9-ar-photos" target="v9-do-photos" />
+        <connection identifier="v9-r-association-do-part-bo-score" relationshipRef="r-association-do-part-bo-score" xsi:type="Relationship" source="v9-do-part" target="v9-bo-score" />
+      </view>
+      <view identifier="view-10-migration" xsi:type="Diagram" viewpoint="Implementation and Migration">
+        <name xml:lang="en">10. Migration</name>
+        <documentation xml:lang="en">What changes with the move from Postgres, and in which order. State of 27 December 2026.</documentation>
+        <node identifier="v10-pl-before" elementRef="pl-before" xsi:type="Element" x="30" y="40" w="300" h="190">
+          <style>
+            <fillColor r="221" g="241" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="v10-ac-pg" elementRef="ac-pg" xsi:type="Element" x="50" y="90" w="260" h="50">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v10-no-pg" elementRef="no-pg" xsi:type="Element" x="50" y="160" w="260" h="50">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="v10-pl-revamp" elementRef="pl-revamp" xsi:type="Element" x="480" y="40" w="300" h="190">
+          <style>
+            <fillColor r="221" g="241" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="v10-ac-api" elementRef="ac-api" xsi:type="Element" x="500" y="90" w="260" h="50">
+            <style>
+              <fillColor r="194" g="236" b="247" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="v10-no-storage" elementRef="no-storage" xsi:type="Element" x="500" y="160" w="260" h="50">
+            <style>
+              <fillColor r="207" g="235" b="196" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="v10-pl-later" elementRef="pl-later" xsi:type="Element" x="930" y="40" w="300" h="190">
+          <style>
+            <fillColor r="221" g="241" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-ga-next" elementRef="ga-next" xsi:type="Element" x="950" y="300" w="260" h="70">
+          <style>
+            <fillColor r="221" g="241" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-ga-data" elementRef="ga-data" xsi:type="Element" x="50" y="300" w="260" h="70">
+          <style>
+            <fillColor r="221" g="241" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-ga-people" elementRef="ga-people" xsi:type="Element" x="500" y="300" w="260" h="70">
+          <style>
+            <fillColor r="221" g="241" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-wp-access" elementRef="wp-access" xsi:type="Element" x="30" y="450" w="220" h="66">
+          <style>
+            <fillColor r="251" g="221" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-wp-copy" elementRef="wp-copy" xsi:type="Element" x="275" y="450" w="220" h="66">
+          <style>
+            <fillColor r="251" g="221" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-wp-mail" elementRef="wp-mail" xsi:type="Element" x="520" y="450" w="220" h="66">
+          <style>
+            <fillColor r="251" g="221" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-wp-deploy" elementRef="wp-deploy" xsi:type="Element" x="765" y="450" w="220" h="66">
+          <style>
+            <fillColor r="251" g="221" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-wp-off" elementRef="wp-off" xsi:type="Element" x="1010" y="450" w="220" h="66">
+          <style>
+            <fillColor r="251" g="221" b="221" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="v10-note-1" xsi:type="Label" x="30" y="545" w="1200" h="40">
+          <label xml:lang="en">Each step needs the owner's approval.</label>
+        </node>
+        <connection identifier="v10-r-triggering-pl-before-pl-revamp" relationshipRef="r-triggering-pl-before-pl-revamp" xsi:type="Relationship" source="v10-pl-before" target="v10-pl-revamp" />
+        <connection identifier="v10-r-triggering-pl-revamp-pl-later" relationshipRef="r-triggering-pl-revamp-pl-later" xsi:type="Relationship" source="v10-pl-revamp" target="v10-pl-later" />
+        <connection identifier="v10-r-association-ga-data-pl-before" relationshipRef="r-association-ga-data-pl-before" xsi:type="Relationship" source="v10-ga-data" target="v10-pl-before" />
+        <connection identifier="v10-r-association-ga-data-pl-revamp" relationshipRef="r-association-ga-data-pl-revamp" xsi:type="Relationship" source="v10-ga-data" target="v10-pl-revamp">
+          <bendpoint x="400" y="335" />
+          <bendpoint x="400" y="200" />
+        </connection>
+        <connection identifier="v10-r-association-ga-people-pl-revamp" relationshipRef="r-association-ga-people-pl-revamp" xsi:type="Relationship" source="v10-ga-people" target="v10-pl-revamp" />
+        <connection identifier="v10-r-association-ga-people-pl-before" relationshipRef="r-association-ga-people-pl-before" xsi:type="Relationship" source="v10-ga-people" target="v10-pl-before">
+          <bendpoint x="430" y="335" />
+          <bendpoint x="430" y="185" />
+        </connection>
+        <connection identifier="v10-r-association-ga-next-pl-later" relationshipRef="r-association-ga-next-pl-later" xsi:type="Relationship" source="v10-ga-next" target="v10-pl-later" />
+        <connection identifier="v10-r-association-ga-next-pl-revamp" relationshipRef="r-association-ga-next-pl-revamp" xsi:type="Relationship" source="v10-ga-next" target="v10-pl-revamp">
+          <bendpoint x="855" y="335" />
+          <bendpoint x="855" y="185" />
+        </connection>
+        <connection identifier="v10-r-triggering-wp-access-wp-copy" relationshipRef="r-triggering-wp-access-wp-copy" xsi:type="Relationship" source="v10-wp-access" target="v10-wp-copy" />
+        <connection identifier="v10-r-triggering-wp-copy-wp-mail" relationshipRef="r-triggering-wp-copy-wp-mail" xsi:type="Relationship" source="v10-wp-copy" target="v10-wp-mail" />
+        <connection identifier="v10-r-triggering-wp-mail-wp-deploy" relationshipRef="r-triggering-wp-mail-wp-deploy" xsi:type="Relationship" source="v10-wp-mail" target="v10-wp-deploy" />
+        <connection identifier="v10-r-triggering-wp-deploy-wp-off" relationshipRef="r-triggering-wp-deploy-wp-off" xsi:type="Relationship" source="v10-wp-deploy" target="v10-wp-off" />
+      </view>
+    </diagrams>
+  </views>
+</model>

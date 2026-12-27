@@ -1,3 +1,7 @@
+> **This is the first vision, from March 2026, as it was written.** Since December 2026, Coffee Codex also finds cafes and ranks cups,
+> and members share recipes. The data moved from PostgreSQL to Azure Storage. For today, see [SPEC.md](SPEC.md),
+> [architecture.md](architecture.md) and the [decision records](adr/README.md).
+
 # Coffee Codex — Backend Vision
 
 Repository: coffee-codex-service
