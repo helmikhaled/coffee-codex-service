@@ -50,6 +50,9 @@ public sealed class Place
     /// <summary>What people had here, and which drinks they say it serves.</summary>
     public List<DrinkServed> Served { get; set; } = [];
 
+    /// <summary>Places that look the same, but a moderator says are not.</summary>
+    public List<Guid> DifferentFrom { get; set; } = [];
+
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
