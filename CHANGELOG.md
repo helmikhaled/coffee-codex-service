@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.6
+
+### Fixed
+
+- More added cafes show for "near me", when Google writes their street in another way than the map
+
 ## 1.0.5
 
 ### Fixed

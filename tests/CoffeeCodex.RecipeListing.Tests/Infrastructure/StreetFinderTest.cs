@@ -28,6 +28,11 @@ public sealed class StreetFinderTest
     [InlineData("70,Jalan SS2/67, SS2, 47300 Petaling Jaya", "Jalan SS 2/67")]
     [InlineData("9, Jln PJU1A/42", "Jalan PJU 1A/42")]
     [InlineData("9, Jalan PJU 1A/42", "Jalan PJU 1A/42")]
+    [InlineData("13, Jalan Plumbum U 7/U, Seksyen 7, 40000 Shah Alam", "Jalan Plumbum U7/U")]
+    [InlineData("34, Jalan Selasih J U12/J, Shah Alam", "Jalan Selasih J U12/J")]
+    [InlineData("1-11-G , Jalan Jalil Perkasa 13 Arked Esplanad, Bukit Jalil", "Jalan Jalil Perkasa 13")]
+    [InlineData("26，jalan PJU 5/10 Dataran Sunway, Kota Damansara", "jalan PJU 5/10")]
+    [InlineData("4, Lrg Enggang 17, Taman Keramat", "Lorong Enggang 17")]
     public async Task FindMiddle_WritesSectionsAsTheMapDoes(string address, string street)
     {
         var map = new FakeMap { Answer = $$"""[{"category":"highway","name":"{{street}}","boundingbox":["3.13","3.131","101.67","101.671"]}]""" };
@@ -74,6 +79,16 @@ public sealed class StreetFinderTest
         Assert.Equal((3.1108, 101.5834), (Math.Round(latitude, 4), Math.Round(longitude, 4)));
         Assert.Equal(questions, map.Asked.Count);
         Assert.Contains("&q=Dana 1 Commercial Centre&viewbox=101.", map.Asked[^1]);
+    }
+
+    [Fact]
+    public async Task FindMiddle_WithoutTheFirstStreet_AsksForTheSecond()
+    {
+        var map = new FakeMap { Answer = FakeMap.Telawi };
+
+        Assert.NotNull(await Finder(map).FindMiddleAsync("Kopi", "13 Jalan Barat, Off, Jln Telawi 3, 59100 Kuala Lumpur", "bangsar", default));
+        Assert.Contains("&street=Jalan Barat&", map.Asked[0]);
+        Assert.Contains("&street=Jalan Telawi 3&", map.Asked[1]);
     }
 
     [Fact]

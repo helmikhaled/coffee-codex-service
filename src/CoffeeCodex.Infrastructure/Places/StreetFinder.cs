@@ -13,6 +13,9 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
     /// <summary>The middle of a longer street says too little about where a cafe on it is.</summary>
     private const double MaxStreetKm = 2;
 
+    /// <summary>"13 Jalan Barat, Off, Jln Imbi" has two.</summary>
+    private const int MaxStreets = 2;
+
     /// <summary>Someone may be waiting, a second for each.</summary>
     private const int MaxBuildings = 2;
 
@@ -54,9 +57,12 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         limit.CancelAfter(TimeSpan.FromSeconds(6));
         try
         {
-            if (Street(address) is { } street && await FindMiddleAsync("street", street, area, limit.Token) is { } middle)
+            foreach (var street in Streets(address).Take(MaxStreets))
             {
-                return middle;
+                if (await FindMiddleAsync("street", street, area, limit.Token) is { } middle)
+                {
+                    return middle;
+                }
             }
 
             foreach (var building in Buildings(name, address).Take(MaxBuildings))
@@ -115,14 +121,22 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
             .Where(part => !Towns.Contains(SearchText.From(part)))
             .DistinctBy(part => SearchText.From(part));
 
-    /// <summary>"2, Jln Galloway, 50150 Kuala Lumpur" gives "Jalan Galloway", and "38, Jalan SS21/58" gives "Jalan SS 21/58".</summary>
-    private static string? Street(string? address) =>
-        StreetName().Match(address ?? string.Empty) is { Success: true } match
-            ? WithSpace(ShortForStreet().Replace(match.Value.Trim(), "Jalan "))
-            : null;
+    /// <summary>
+    /// "2, Jln Galloway, 50150 Kuala Lumpur" gives "Jalan Galloway", and "13 Arked Esplanad" after a street gives only the "13".
+    /// </summary>
+    private static IEnumerable<string> Streets(string? address) =>
+        StreetName().Matches(address ?? string.Empty)
+            .Select(match => ShortForStreet().Replace(match.Value.Trim(), "Jalan "))
+            .Select(street => ShortForLane().Replace(street, "Lorong "))
+            .Select(street => AsOnTheMap(TextAfterNumber().Replace(street, "$1")))
+            .DistinctBy(street => SearchText.From(street));
 
-    /// <summary>The map writes a space between the letters and number of a section, and finds nothing without it.</summary>
-    private static string WithSpace(string street) => SectionWithoutSpace().Replace(street, "$1 ");
+    /// <summary>
+    /// The map finds nothing when a space is missing or too many: it has "Jalan SS 21/58" for "Jalan SS21/58", and
+    /// "Jalan Plumbum U7/U" for "Jalan Plumbum U 7/U".
+    /// </summary>
+    private static string AsOnTheMap(string street) =>
+        LetterAndSpace().Replace(SectionWithoutSpace().Replace(street, "$1 "), "$1");
 
     private async Task<T?> AskAsync<T>(string question, CancellationToken cancellationToken)
         where T : class
@@ -142,11 +156,18 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         }
     }
 
-    [GeneratedRegex(@"\b(jalan|jln\.?|lorong|persiaran|lebuh|lebuhraya|lingkaran|changkat|medan)\s+((?!\b[0-9]{5}\b)[^,])+", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\b(jalan|jln\.?|lorong|lrg\.?|persiaran|lebuh|lebuhraya|lingkaran|changkat|medan)\s+((?!\b[0-9]{5}\b)[^,，])+", RegexOptions.IgnoreCase)]
     private static partial Regex StreetName();
 
     [GeneratedRegex(@"\b(ss|pjs|pju|usj|bu|bk)(?=[0-9])", RegexOptions.IgnoreCase)]
     private static partial Regex SectionWithoutSpace();
+
+    /// <summary>Streets in Shah Alam have the number of their section: "U 7/U", and also "A 9/A".</summary>
+    [GeneratedRegex(@"\b([a-z])\s+(?=[0-9]+/[a-z0-9])", RegexOptions.IgnoreCase)]
+    private static partial Regex LetterAndSpace();
+
+    [GeneratedRegex(@"^(.*?[0-9][a-z0-9/]*)\s+[a-z]{3,}\b.*$", RegexOptions.IgnoreCase)]
+    private static partial Regex TextAfterNumber();
 
     /// <summary>Units, floors, postcodes, sections of a town, and councils.</summary>
     [GeneratedRegex(@"\b(unit|lot|block|blok|level|floor|tingkat|seksyen|section|council|majlis|taman)\b|\b[0-9]{5}\b|^(ss|pjs|pju|usj)\s*[0-9]+$|^[a-z]{0,3}[0-9]*(-[a-z0-9]+)+$", RegexOptions.IgnoreCase)]
@@ -154,6 +175,9 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
 
     [GeneratedRegex(@"^jln\.?\s+", RegexOptions.IgnoreCase)]
     private static partial Regex ShortForStreet();
+
+    [GeneratedRegex(@"^lrg\.?\s+", RegexOptions.IgnoreCase)]
+    private static partial Regex ShortForLane();
 
     private sealed record Answer([property: JsonPropertyName("address")] Parts? Address);
 
@@ -174,7 +198,7 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         public bool HasName(string text) => (OtherNames?.Values ?? Enumerable.Empty<string>())
             .Append(Name ?? string.Empty)
             .SelectMany(name => name.Split(" - ").Append(name))
-            .Any(name => SearchText.From(WithSpace(name)) == text);
+            .Any(name => SearchText.From(AsOnTheMap(name)) == text);
     }
 }
 
