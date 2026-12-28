@@ -19,6 +19,10 @@ public sealed class PlaceModerationController(IPlaceModeration places) : Control
         return NoContent();
     }
 
+    [HttpPost("address/check")]
+    public Task<AddressCheckDto> CheckAddress(Guid id, [FromBody] CheckAddressCommand command, CancellationToken cancellationToken) =>
+        places.CheckAddressAsync(id, command, cancellationToken);
+
     [HttpPut("address")]
     public async Task<IActionResult> SetAddress(Guid id, [FromBody] SetPlaceAddressCommand command, CancellationToken cancellationToken)
     {

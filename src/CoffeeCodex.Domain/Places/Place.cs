@@ -32,6 +32,9 @@ public sealed class Place
     /// <summary>The position is the middle of its street or building, from the address, and not the place itself.</summary>
     public bool IsStreetPosition { get; set; }
 
+    /// <summary>Someone typed the position, maybe from another map, so the open list leaves it out.</summary>
+    public bool IsTypedPosition { get; set; }
+
     /// <summary>For example "node/123"; null for places added by members.</summary>
     public string? OsmId { get; set; }
 

@@ -52,6 +52,7 @@ public sealed class ProfileEndpointTest : IDisposable
     [InlineData("GET", "/mod/overview/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111")]
     [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/status")]
     [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/address")]
+    [InlineData("POST", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/address/check")]
     [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/position")]
     [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/different/7f1b1f0e-3f0b-4a55-9d0b-111111111111")]
     [InlineData("PUT", "/mod/members/7f1b1f0e-3f0b-4a55-9d0b-111111111111/left-out")]
