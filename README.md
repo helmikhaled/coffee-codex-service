@@ -179,7 +179,8 @@ On a server, set `Accounts__EmailKey` to a random text of at least 32 characters
 fingerprints of email addresses, and the API does not start without it.
 
 To use a real storage account instead, set `Storage__Account` to its name and sign in with `az login`. You need the
-Storage Table, Blob and Queue Data Contributor roles on it.
+Storage Table, Blob and Queue Data Contributor roles on it. Set `Storage__ReadOnly=true` as well to look at live data
+without any chance to change it.
 
 The plan for the "Rank Every Cup" revamp is in [docs/SPEC.md](docs/SPEC.md).
 

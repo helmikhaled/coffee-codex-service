@@ -47,6 +47,8 @@ public sealed class ProfileEndpointTest : IDisposable
     [InlineData("PUT", "/me/recipes/7f1b1f0e-3f0b-4a55-9d0b-111111111111")]
     [InlineData("GET", "/mod/recipes")]
     [InlineData("GET", "/mod/young-scores")]
+    [InlineData("GET", "/mod/overview/places")]
+    [InlineData("GET", "/mod/overview/recipes")]
     [InlineData("PUT", "/mod/members/7f1b1f0e-3f0b-4a55-9d0b-111111111111/left-out")]
     [InlineData("POST", "/mod/recipes/7f1b1f0e-3f0b-4a55-9d0b-111111111111/review")]
     [InlineData("GET", "/me/cups")]
@@ -94,6 +96,25 @@ public sealed class ProfileEndpointTest : IDisposable
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.NotEqual(mine.Id, (await GetMeAsync(MemberSubject)).Id);
         Assert.Equal(other.Id, (await GetMeAsync("auth0|other")).Id);
+    }
+
+    [Theory]
+    [InlineData("places")]
+    [InlineData("recipes")]
+    public async Task Overview_IsForModeratorsOnly_AndChecksWhatIsAsked(string list)
+    {
+        await GetMeAsync(MemberSubject);
+        await GetMeAsync(AuthTestTokenFactory.AdminSubject);
+        Assert.Equal(HttpStatusCode.Forbidden, await GetStatusAsync(string.Empty, MemberSubject));
+        Assert.Equal(HttpStatusCode.OK, await GetStatusAsync("?search=kopi&sort=Status&descending=false&attention=true&page=2", AuthTestTokenFactory.AdminSubject));
+        Assert.Equal(HttpStatusCode.BadRequest, await GetStatusAsync("?sort=Nothing", AuthTestTokenFactory.AdminSubject));
+        Assert.Equal(HttpStatusCode.BadRequest, await GetStatusAsync("?sort=99", AuthTestTokenFactory.AdminSubject));
+
+        async Task<HttpStatusCode> GetStatusAsync(string query, string subject)
+        {
+            using var response = await SendAsync(HttpMethod.Get, $"/mod/overview/{list}{query}", subject);
+            return response.StatusCode;
+        }
     }
 
     [Fact]

@@ -53,6 +53,7 @@ internal sealed record Contribution(
                         .Select(cup => new PaidPrice(cup.DrinkId!.Value, cup.Price!.Value, cup.CreatedAt))
                         .ToList())
                 {
+                    Cups = place.Count(),
                     Drinks = drinks[place.Key].ToList(),
                 })
                 .ToList(),
@@ -82,6 +83,9 @@ internal sealed record Contribution(
 /// <param name="Prices">The latest one of each drink.</param>
 internal sealed record PlaceCups(Guid PlaceId, IReadOnlyList<PaidPrice> Prices)
 {
+    /// <summary>Also the private ones. A row from before this was counted has at least one.</summary>
+    public int Cups { get; init; } = 1;
+
     public IReadOnlyList<DrinkScore> Drinks { get; init; } = [];
 }
 

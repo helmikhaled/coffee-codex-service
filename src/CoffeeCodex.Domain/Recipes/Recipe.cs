@@ -69,6 +69,13 @@ public sealed class Recipe
 
     public List<string> Tags { get; set; } = [];
 
+    /// <summary>Whether it is new, or its author changed it after a moderator last looked.</summary>
+    public bool NeedsReview() => Status == RecipeStatus.Pending
+        || (Status == RecipeStatus.Live
+            && OwnerProfileId is not null
+            && UpdatedAt > CreatedAt
+            && !(ReviewedAt >= UpdatedAt));
+
     /// <summary>The photos that everyone may see.</summary>
     public List<RecipeImage> GetShownImages() => EarlierImages ?? Images.FindAll(image => image.IsApproved);
 

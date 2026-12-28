@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0
+
+### Added
+
+- An overview of every cafe and recipe for moderators, with what needs attention and why
+- A read-only setting, to look at live data from your own computer without changing it
+
 ## 1.0.6
 
 ### Fixed
