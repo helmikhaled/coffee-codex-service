@@ -14,6 +14,9 @@ public sealed partial record SamePlace(string Name, string AreaSlug, string? Add
     private readonly string? _street = Street(Address);
     private readonly bool _isChain = MapPlace.KindOf(Name) == PlaceKind.ChainOutlet;
 
+    /// <summary>Only places with the same key can be the same.</summary>
+    public string NameKey => _name;
+
     /// <summary>Whether the names are the same, without the area that people add to the end.</summary>
     public bool HasNameOf(Place place) => _name == NameWithoutArea(place.Name, place.AreaSlug);
 

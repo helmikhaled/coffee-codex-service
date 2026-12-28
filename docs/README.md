@@ -57,6 +57,7 @@ Built means that the code and its tests are in this repository.
 | [024 Find a cafe by its building](specs/024-find-by-building/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs), [NightlyJob](../src/CoffeeCodex.Infrastructure/ReadModels/NightlyJob.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
 | [025 Spaces in street names](specs/025-street-name-spaces/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
 | [026 Addresses as Google writes them](specs/026-address-spelling/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
+| [027 Overview for moderators](specs/027-admin-overview/prd.md) | Built | [Overview](../src/CoffeeCodex.Infrastructure/Moderation/Overview.cs) | [OverviewTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/OverviewTest.cs) |
 
 ## Where SPEC.md and the code differ
 

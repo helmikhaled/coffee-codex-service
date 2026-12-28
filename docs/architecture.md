@@ -71,7 +71,7 @@ The projects follow Clean Architecture. References only point inwards, except th
 | `/recipes`, `/drinks`, `/add-ons`, `/areas`, `/search`, `/places`, `/cups/latest`, `/photos` | Everyone | Reading |
 | `/share/{en or ms}/drinks/{drink}/{area}.jpg` | Chat apps | Preview pictures |
 | `/me` | Members | Profile, cups, places, recipes, photos, answers and reports |
-| `/mod` | Moderators | Recipes to review, reports, scores from new accounts, menus |
+| `/mod` | Moderators | Every cafe and recipe, recipes to review, reports, scores from new accounts, menus |
 | `/admin` | Admins | People and the cafe import |
 | `/health`, `/version` | Operations | Whether it runs, and which version |
 

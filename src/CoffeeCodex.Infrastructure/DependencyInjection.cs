@@ -39,7 +39,7 @@ public static class DependencyInjection
         services.AddSingleton<ReadModelBuilder>();
         services.AddSingleton<NightlyJob>();
         services.AddSingleton<ReadModelWorker>();
-        if (configuration["Storage:RunWorker"] != "false")
+        if (configuration["Storage:RunWorker"] != "false" && !StorageSetup.IsReadOnly(configuration))
         {
             services.AddHostedService(provider => provider.GetRequiredService<ReadModelWorker>());
         }
@@ -59,6 +59,7 @@ public static class DependencyInjection
         services.AddScoped<IReportService, ReportService>();
         services.AddScoped<IAccountDeletion, AccountDeletion>();
         services.AddScoped<IYoungScores, YoungScores>();
+        services.AddScoped<IOverview, Overview>();
         services.AddScoped<IDrinkCards, DrinkCards>();
         services.AddSingleton<IEmailReader>(new EmailReader(configuration));
         services.AddHttpClient<IIdentityProfileReader, Auth0IdentityProfileReader>(client =>

@@ -166,11 +166,7 @@ internal sealed class RecipeService(
         var recipes = await catalogue.Recipes.RefreshAsync(cancellationToken);
         return recipes.Values
             .Select(row => row.Value)
-            .Where(recipe => recipe.Status == RecipeStatus.Pending
-                || (recipe.Status == RecipeStatus.Live
-                    && recipe.OwnerProfileId is not null
-                    && recipe.UpdatedAt > recipe.CreatedAt
-                    && !(recipe.ReviewedAt >= recipe.UpdatedAt)))
+            .Where(recipe => recipe.NeedsReview())
             .OrderBy(recipe => recipe.UpdatedAt)
             .Take(QueueLimit)
             .Select(recipe => ToReview(recipe, recipes))
