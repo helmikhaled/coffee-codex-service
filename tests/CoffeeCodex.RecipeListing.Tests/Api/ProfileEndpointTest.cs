@@ -49,6 +49,11 @@ public sealed class ProfileEndpointTest : IDisposable
     [InlineData("GET", "/mod/young-scores")]
     [InlineData("GET", "/mod/overview/places")]
     [InlineData("GET", "/mod/overview/recipes")]
+    [InlineData("GET", "/mod/overview/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111")]
+    [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/status")]
+    [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/address")]
+    [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/position")]
+    [InlineData("PUT", "/mod/places/7f1b1f0e-3f0b-4a55-9d0b-111111111111/different/7f1b1f0e-3f0b-4a55-9d0b-111111111111")]
     [InlineData("PUT", "/mod/members/7f1b1f0e-3f0b-4a55-9d0b-111111111111/left-out")]
     [InlineData("POST", "/mod/recipes/7f1b1f0e-3f0b-4a55-9d0b-111111111111/review")]
     [InlineData("GET", "/me/cups")]
@@ -107,12 +112,28 @@ public sealed class ProfileEndpointTest : IDisposable
         await GetMeAsync(AuthTestTokenFactory.AdminSubject);
         Assert.Equal(HttpStatusCode.Forbidden, await GetStatusAsync(string.Empty, MemberSubject));
         Assert.Equal(HttpStatusCode.OK, await GetStatusAsync("?search=kopi&sort=Status&descending=false&attention=true&page=2", AuthTestTokenFactory.AdminSubject));
+        Assert.Equal(HttpStatusCode.NotFound, await GetStatusAsync($"/{Guid.NewGuid()}", AuthTestTokenFactory.AdminSubject));
         Assert.Equal(HttpStatusCode.BadRequest, await GetStatusAsync("?sort=Nothing", AuthTestTokenFactory.AdminSubject));
         Assert.Equal(HttpStatusCode.BadRequest, await GetStatusAsync("?sort=99", AuthTestTokenFactory.AdminSubject));
 
         async Task<HttpStatusCode> GetStatusAsync(string query, string subject)
         {
             using var response = await SendAsync(HttpMethod.Get, $"/mod/overview/{list}{query}", subject);
+            return response.StatusCode;
+        }
+    }
+
+    [Fact]
+    public async Task PlaceModeration_IsForModeratorsOnly()
+    {
+        await GetMeAsync(MemberSubject);
+        await GetMeAsync(AuthTestTokenFactory.AdminSubject);
+        Assert.Equal(HttpStatusCode.Forbidden, await HideAsync(MemberSubject));
+        Assert.Equal(HttpStatusCode.NotFound, await HideAsync(AuthTestTokenFactory.AdminSubject));
+
+        async Task<HttpStatusCode> HideAsync(string subject)
+        {
+            using var response = await SendAsync(HttpMethod.Put, $"/mod/places/{Guid.NewGuid()}/status", subject, new { status = "Hidden" });
             return response.StatusCode;
         }
     }

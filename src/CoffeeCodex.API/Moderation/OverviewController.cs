@@ -23,6 +23,11 @@ public sealed class OverviewController(IOverview overview) : ControllerBase
         [FromQuery, Range(1, 50)] int pageSize = 20) =>
         overview.GetPlacesAsync(new(search, sort, descending, attention, page, pageSize), cancellationToken);
 
+    /// <summary>One cafe, with the others that may be the same.</summary>
+    [HttpGet("/mod/overview/places/{id:guid}")]
+    public async Task<ActionResult<PlaceDetailDto>> GetPlace(Guid id, CancellationToken cancellationToken) =>
+        await overview.GetPlaceAsync(id, cancellationToken) is { } place ? place : NotFound();
+
     /// <param name="attention">Only the recipes that a moderator may want to look at.</param>
     [HttpGet("/mod/overview/recipes")]
     public Task<OverviewPageDto<RecipeOverviewDto>> GetRecipes(

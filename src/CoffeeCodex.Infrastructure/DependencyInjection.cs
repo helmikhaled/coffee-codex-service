@@ -60,6 +60,7 @@ public static class DependencyInjection
         services.AddScoped<IAccountDeletion, AccountDeletion>();
         services.AddScoped<IYoungScores, YoungScores>();
         services.AddScoped<IOverview, Overview>();
+        services.AddScoped<IPlaceModeration, PlaceModeration>();
         services.AddScoped<IDrinkCards, DrinkCards>();
         services.AddSingleton<IEmailReader>(new EmailReader(configuration));
         services.AddHttpClient<IIdentityProfileReader, Auth0IdentityProfileReader>(client =>

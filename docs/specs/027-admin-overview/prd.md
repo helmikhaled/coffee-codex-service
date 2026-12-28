@@ -8,28 +8,48 @@ look into the storage.
 ## What changes
 
 `GET /mod/overview/places` and `GET /mod/overview/recipes` give moderators and admins every cafe and recipe, whatever its status. Both
-take a search, a column to sort by, a direction and a page, and work from the copies in memory. They change nothing.
+take a search, a column to sort by, a direction and a page, and work from the copies in memory.
 
 With `attention=true` they give only what someone may want to look at. Each row says why:
 
 | Reason | For | When |
 | --- | --- | --- |
 | `Reported` | Both | A report waits for a moderator |
-| `Hidden` | Cafes | It is hidden |
 | `NoPosition` | Cafes | It never shows for "near me" |
 | `OutsideKlangValley` | Cafes | By the rule of [spec 023](../023-klang-valley-and-near-me/prd.md) |
 | `MaybeTwice` | Cafes | Another cafe is the same by the rule that refuses a cafe that is already listed |
 | `WaitsForApproval`, `NewPictures`, `Changed` | Recipes | It is in the queue of recipes to review |
 
-A closed cafe is only there when it is reported. A recipe whose author deleted their account is not in the list.
+A closed or hidden cafe is only there when it is reported: someone has already decided. A recipe whose author deleted their account is not in the list.
 
-**A new stored value.** What a person's cups add now also has the number of cups at each cafe. A row from before counts one cup a cafe until
+### Putting a cafe right
+
+`GET /mod/overview/places/{id}` gives one cafe and the ones that may be the same, with the metres between them. Moderators change it with:
+
+| Request | What it does |
+| --- | --- |
+| `PUT /mod/places/{id}/status` | Shows it, marks it as closed, or hides it. With `sameAs`, the cafe that stays must still be shown, so that two moderators never hide both |
+| `PUT /mod/places/{id}/address` | Saves the address and looks for its street again. An exact position stays, the middle of the old street does not |
+| `PUT /mod/places/{id}/position` | Saves where someone at the cafe stands, in Klang Valley only |
+| `PUT /mod/places/{id}/different/{otherId}` | Both are real, so they no longer count as `MaybeTwice` |
+
+Each goes to the moderation log with what it was before, and none deletes anything. Address and position are only for cafes that people
+added: the next import would undo them for the others.
+
+### Stored values
+
+A cafe has a list of the ones it is not the same as (`DifferentFrom`).
+
+What a person's cups add now also has the number of cups at each cafe. A row from before counts one cup a cafe until
 that person logs again. `rebuild-read-models` counts them all at once.
 
-**Read-only storage.** With `Storage__ReadOnly=true` a developer can look at the live data from their own computer. Only reading leaves
+### Read-only storage
+
+With `Storage__ReadOnly=true` a developer can look at the live data from their own computer. Only reading leaves
 the computer, and the background work does not run. Whatever needs saving fails, such as a first sign-in.
 
 ## Not included
 
-- Changing anything from the overview
+- Changing the name or the area of a cafe
+- Moving cups from one cafe to another
 - A warning for cafes without cups or recipes without brews: the site is new, so that is nearly all of them. Sort by the column instead.

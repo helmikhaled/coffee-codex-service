@@ -43,12 +43,11 @@ public sealed class OverviewTest : IAsyncLifetime
         });
 
         var all = await PlacesAsync();
-        Assert.Equal((9, 6), (all.TotalCount, all.AttentionCount));
+        Assert.Equal((9, 5), (all.TotalCount, all.AttentionCount));
         var page = await PlacesAsync(attention: true);
-        Assert.Equal((6, 6), (page.TotalCount, page.AttentionCount));
+        Assert.Equal((5, 5), (page.TotalCount, page.AttentionCount));
         Assert.Equal(
             [
-                ("Kopi Hidden", Attention.Hidden),
                 ("Kopi Lost", Attention.NoPosition),
                 ("Kopi Penang", Attention.OutsideKlangValley),
                 ("Kopi Reported", Attention.Reported),

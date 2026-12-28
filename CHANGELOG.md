@@ -7,6 +7,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - An overview of every cafe and recipe for moderators, with what needs attention and why
+- Moderators can put a cafe right: listed twice, wrong address, no position, closed or hidden
 - A read-only setting, to look at live data from your own computer without changing it
 
 ## 1.0.6
