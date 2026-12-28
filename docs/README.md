@@ -56,6 +56,7 @@ Built means that the code and its tests are in this repository.
 | [023 Klang Valley and near me](specs/023-klang-valley-and-near-me/prd.md) | Built | [KlangValley](../src/CoffeeCodex.Application/Places/KlangValley.cs), [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs), [StreetPositions](../src/CoffeeCodex.Infrastructure/Places/StreetPositions.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs), [CupServiceTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/CupServiceTest.cs) |
 | [024 Find a cafe by its building](specs/024-find-by-building/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs), [NightlyJob](../src/CoffeeCodex.Infrastructure/ReadModels/NightlyJob.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
 | [025 Spaces in street names](specs/025-street-name-spaces/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
+| [026 Addresses as Google writes them](specs/026-address-spelling/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
 
 ## Where SPEC.md and the code differ
 
