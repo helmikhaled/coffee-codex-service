@@ -160,8 +160,8 @@ internal sealed class PlaceImporter(
                 place.Kind,
                 StartingLists.AreaName(place.AreaSlug),
                 place.Address,
-                place.IsStreetPosition ? null : place.Latitude,
-                place.IsStreetPosition ? null : place.Longitude,
+                place.IsStreetPosition || place.IsTypedPosition ? null : place.Latitude,
+                place.IsStreetPosition || place.IsTypedPosition ? null : place.Longitude,
                 place.HoursText))
             .ToList());
 

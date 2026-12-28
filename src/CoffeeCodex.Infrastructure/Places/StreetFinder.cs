@@ -46,42 +46,55 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
         string name,
         string? address,
         string areaSlug,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) =>
+        (await LookUpAsync(name, address, areaSlug, cancellationToken)).Middle;
+
+    /// <summary>The same, and what came of each name.</summary>
+    public async Task<StreetLookUp> LookUpAsync(string name, string? address, string areaSlug, CancellationToken cancellationToken)
     {
+        var (unknown, tooLong, hasAnswer) = (new List<string>(), new List<string>(), true);
         if (StartingLists.FindArea(areaSlug) is not { } area)
         {
-            return null;
+            return new StreetLookUp(null, null, unknown, tooLong, hasAnswer);
         }
 
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         limit.CancelAfter(TimeSpan.FromSeconds(6));
         try
         {
-            foreach (var street in Streets(address).Take(MaxStreets))
+            var wanted = Streets(address).Take(MaxStreets).Select(street => (Field: "street", Name: street))
+                .Concat(Buildings(name, address).Take(MaxBuildings).Select(building => (Field: "q", Name: building)));
+            foreach (var (field, text) in wanted)
             {
-                if (await FindMiddleAsync("street", street, area, limit.Token) is { } middle)
+                if (await FindBoxesAsync(field, text, area, limit.Token) is not { } boxes)
                 {
-                    return middle;
+                    hasAnswer = false;
                 }
-            }
-
-            foreach (var building in Buildings(name, address).Take(MaxBuildings))
-            {
-                if (await FindMiddleAsync("q", building, area, limit.Token) is { } found)
+                else if (boxes.Count == 0)
                 {
-                    return found;
+                    unknown.Add(text);
+                }
+                else if (FindMiddle(boxes) is { } middle)
+                {
+                    return new StreetLookUp(middle, text, unknown, tooLong, hasAnswer);
+                }
+                else
+                {
+                    tooLong.Add(text);
                 }
             }
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
             // Took too long, which is no reason to keep the person waiting.
+            hasAnswer = false;
         }
 
-        return null;
+        return new StreetLookUp(null, null, unknown, tooLong, hasAnswer);
     }
 
-    private async Task<(double Latitude, double Longitude)?> FindMiddleAsync(
+    /// <summary>South, north, west and east of each part with that name. Null when the map does not answer.</summary>
+    private async Task<List<double[]>?> FindBoxesAsync(
         string field,
         string wanted,
         StartingLists.AreaItem area,
@@ -92,19 +105,16 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
                 CultureInfo.InvariantCulture,
                 $"search?format=jsonv2&countrycodes=my&limit=20&namedetails=1&bounded=1&{field}={Uri.EscapeDataString(wanted)}&viewbox={area.Longitude - AreaDegrees},{area.Latitude + AreaDegrees},{area.Longitude + AreaDegrees},{area.Latitude - AreaDegrees}"),
             cancellationToken);
-
-        // Four numbers: south, north, west and east.
         var text = SearchText.From(wanted);
-        var boxes = found?
+        return found?
             .Where(item => field == "street" ? item.Category == "highway" : item.Category is not ("highway" or "place" or "boundary"))
             .Where(item => item.Box is { Length: 4 } && item.HasName(text))
             .Select(item => Array.ConvertAll(item.Box!, side => double.Parse(side, CultureInfo.InvariantCulture)))
             .ToList();
-        if (boxes is not { Count: > 0 })
-        {
-            return null;
-        }
+    }
 
+    private static (double Latitude, double Longitude)? FindMiddle(List<double[]> boxes)
+    {
         var (south, north, west, east) = (boxes.Min(box => box[0]), boxes.Max(box => box[1]), boxes.Min(box => box[2]), boxes.Max(box => box[3]));
         return MapPlace.DistanceKm(south, west, north, east) <= MaxStreetKm ? ((south + north) / 2, (west + east) / 2) : null;
     }
@@ -201,6 +211,18 @@ internal sealed partial class StreetFinder(HttpClient http, StreetQueue queue)
             .Any(name => SearchText.From(AsOnTheMap(name)) == text);
     }
 }
+
+/// <param name="Middle">Null when nothing was found.</param>
+/// <param name="Name">Of the street or building that was found.</param>
+/// <param name="Unknown">Names that the map does not have in the area.</param>
+/// <param name="TooLong">Streets that are on the map, but too long for their middle to say much.</param>
+/// <param name="HasAnswer">False when the map did not answer every question.</param>
+internal sealed record StreetLookUp(
+    (double Latitude, double Longitude)? Middle,
+    string? Name,
+    IReadOnlyList<string> Unknown,
+    IReadOnlyList<string> TooLong,
+    bool HasAnswer);
 
 /// <summary>One question at a time, and at most one a second.</summary>
 internal sealed class StreetQueue(TimeProvider clock)

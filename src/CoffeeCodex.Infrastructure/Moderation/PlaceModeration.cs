@@ -39,16 +39,21 @@ internal sealed class PlaceModeration(
         await ChangeAsync(subject, id, "place.status", note, place => place.Status = command.Status, cancellationToken);
     }
 
+    public async Task<AddressCheckDto> CheckAddressAsync(Guid id, CheckAddressCommand command, CancellationToken cancellationToken)
+    {
+        var address = ReadAddress(command.Address);
+        var place = await FindAddedAsync(id, cancellationToken);
+        var found = await streets.LookUpAsync(place.Name, address, place.AreaSlug, cancellationToken);
+        return new AddressCheckDto(found.Middle?.Latitude, found.Middle?.Longitude, found.Name, found.Unknown, found.TooLong, found.HasAnswer);
+    }
+
     public async Task SetAddressAsync(string subject, Guid id, SetPlaceAddressCommand command, CancellationToken cancellationToken)
     {
-        var address = command.Address?.Trim();
-        if (address is not { Length: > 0 and <= AddressMaxLength } || KlangValley.IsOutside(null, null, address))
-        {
-            throw new RefusedException(RefusalReason.Invalid, "Give an address in Klang Valley.");
-        }
-
+        var address = ReadAddress(command.Address);
+        (double Latitude, double Longitude)? street = command is { Latitude: { } latitude, Longitude: { } longitude }
+            ? ReadPosition(latitude, longitude)
+            : null;
         var place = await FindAddedAsync(id, cancellationToken);
-        var street = await streets.FindMiddleAsync(place.Name, address, place.AreaSlug, cancellationToken);
         await ChangeAsync(
             subject,
             id,
@@ -69,22 +74,17 @@ internal sealed class PlaceModeration(
 
     public async Task SetPositionAsync(string subject, Guid id, SetPlacePositionCommand command, CancellationToken cancellationToken)
     {
-        if (!double.IsFinite(command.Latitude)
-            || !double.IsFinite(command.Longitude)
-            || KlangValley.IsOutside(command.Latitude, command.Longitude, null))
-        {
-            throw new RefusedException(RefusalReason.Invalid, "You are not in Klang Valley.");
-        }
-
+        var position = ReadPosition(command.Latitude, command.Longitude);
         var place = await FindAddedAsync(id, cancellationToken);
         await ChangeAsync(
             subject,
             id,
             "place.position",
-            place is { Latitude: { } latitude, Longitude: { } longitude }
-                ? string.Create(CultureInfo.InvariantCulture, $"Was: {latitude:F5}, {longitude:F5}")
+            place is { Latitude: { } earlierLatitude, Longitude: { } earlierLongitude }
+                ? string.Create(CultureInfo.InvariantCulture, $"Was: {earlierLatitude:F5}, {earlierLongitude:F5}")
                 : "Was: none",
-            place => (place.Latitude, place.Longitude, place.IsStreetPosition) = (command.Latitude, command.Longitude, false),
+            place => (place.Latitude, place.Longitude, place.IsStreetPosition, place.IsTypedPosition) =
+                (position.Latitude, position.Longitude, false, command.IsTyped),
             cancellationToken);
     }
 
@@ -105,6 +105,16 @@ internal sealed class PlaceModeration(
             place => place.DifferentFrom = [.. place.DifferentFrom.Append(otherId).Distinct()],
             cancellationToken);
     }
+
+    private static string ReadAddress(string? typed) =>
+        typed?.Trim() is { Length: > 0 and <= AddressMaxLength } address && !KlangValley.IsOutside(null, null, address)
+            ? address
+            : throw new RefusedException(RefusalReason.Invalid, "Give an address in Klang Valley.");
+
+    private static (double Latitude, double Longitude) ReadPosition(double latitude, double longitude) =>
+        double.IsFinite(latitude) && double.IsFinite(longitude) && !KlangValley.IsOutside(latitude, longitude, null)
+            ? (latitude, longitude)
+            : throw new RefusedException(RefusalReason.Invalid, "This spot is not in Klang Valley.");
 
     private async Task<Place> FindAsync(Guid id, CancellationToken cancellationToken) =>
         (await catalogue.Places.RefreshAsync(cancellationToken)).GetValueOrDefault(id)?.Value
