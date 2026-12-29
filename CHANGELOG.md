@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.1
+
+### Fixed
+
+- The preview picture of a Dirty Latte has no ice, like the drink in the app
+
 ## 1.1.0
 
 ### Added
