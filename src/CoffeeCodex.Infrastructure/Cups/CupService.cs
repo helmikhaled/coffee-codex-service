@@ -105,7 +105,7 @@ internal sealed class CupService(
         var band = ranked.Where(cup => cup.Reaction == command.Reaction).ToList();
         var answers = command.Comparisons ?? [];
         var step = RankingRules.Place(band.ConvertAll(cup => cup.Id), answers);
-        if (step.CompareWith is { } otherId)
+        if (step.CompareWith is { } otherId && !command.SaveFirst)
         {
             var other = await ToDtosAsync([band.Single(cup => cup.Id == otherId)], cancellationToken);
             return new LogCupResult(other[0], step.Accepted, null, ranked.Count);
@@ -122,14 +122,56 @@ internal sealed class CupService(
             Note = note,
             QuickNotes = command.QuickNotes ?? [],
             IsPrivate = command.IsPrivate,
-            Comparisons = answers.Take(step.Accepted).Select(answer => new Comparison(answer.OtherId, answer.Result)).ToList(),
+            Comparisons = Kept(answers, step),
             CreatedAt = UtcNow,
         };
-        band.Insert(step.Position!.Value, saved);
-        ranked = [.. ranked.Where(cup => cup.Reaction != command.Reaction), .. band];
-        await SaveAsync(member, ranked, [Change.Add(Members.CupKey(saved.Id), saved)], cancellationToken);
+        return await PutInPlaceAsync(member, ranked, band, saved, step, Change.Add(Members.CupKey(saved.Id), saved), cancellationToken);
+    }
 
-        return new LogCupResult(null, step.Accepted, (await ToDtosAsync([saved], cancellationToken))[0], ranked.Count);
+    public Task<LogCupResult?> CompareAsync(
+        string subject,
+        Guid cupId,
+        IReadOnlyList<ComparisonAnswer> answers,
+        CancellationToken cancellationToken) =>
+        TableStorage.RetryAsync(
+            async () =>
+            {
+                var member = await members.LoadAsync(subject, cancellationToken);
+                var ranked = member.GetRanked();
+                if (ranked.Find(cup => cup.Id == cupId) is not { } cup)
+                {
+                    return null;
+                }
+
+                ranked.Remove(cup);
+                var band = ranked.Where(other => other.Reaction == cup.Reaction).ToList();
+                var step = RankingRules.Place(band.ConvertAll(other => other.Id), answers);
+                cup.Comparisons = Kept(answers, step);
+                return await PutInPlaceAsync(member, ranked, band, cup, step, Change.Put(Members.CupKey(cup.Id), cup), cancellationToken);
+            },
+            cancellationToken);
+
+    private static List<Comparison> Kept(IReadOnlyList<ComparisonAnswer> answers, PlacingStep step) =>
+        answers.Take(step.Accepted).Select(answer => new Comparison(answer.OtherId, answer.Result)).ToList();
+
+    /// <param name="ranked">Everything on the list without the cup, which changes here.</param>
+    /// <param name="band">The cups of it with the same reaction, best first.</param>
+    private async Task<LogCupResult> PutInPlaceAsync(
+        Member member,
+        List<CheckIn> ranked,
+        List<CheckIn> band,
+        CheckIn cup,
+        PlacingStep step,
+        Change change,
+        CancellationToken cancellationToken)
+    {
+        band.Insert(step.Position, cup);
+        ranked = [.. ranked.Where(other => other.Reaction != cup.Reaction), .. band];
+        await SaveAsync(member, ranked, [change], cancellationToken);
+
+        var asked = band.Find(other => other.Id == step.CompareWith);
+        var dtos = await ToDtosAsync(asked is null ? [cup] : [cup, asked], cancellationToken);
+        return new LogCupResult(dtos.ElementAtOrDefault(1), step.Accepted, dtos[0], ranked.Count);
     }
 
     public Task<ImportCupsResult> ImportAsync(

@@ -30,6 +30,47 @@ public sealed class CupServiceTest : IAsyncLifetime
     public async Task DisposeAsync() => await _app.DisposeAsync();
 
     [Fact]
+    public async Task Log_SavingFirst_KeepsTheCupWithoutAnswers_AndAnswersMoveIt()
+    {
+        var (first, second, third) = (await AddPlaceAsync("One"), await AddPlaceAsync("Two"), await AddPlaceAsync("Three"));
+        await SaveFirstAsync("ali", first);
+        var saved = await SaveFirstAsync("ali", second);
+        Assert.Equal(("Two", "One", 2), (saved.Saved!.Place, saved.CompareWith!.Place, saved.ListCount));
+        Assert.Equal(["Two", "One"], (await ListAsync("ali")).Select(cup => cup.Place));
+
+        // The list has the cup once, wherever the answers put it.
+        var moved = await CompareAsync("ali", saved.Saved.Id, [new(saved.CompareWith.Id, ComparisonResult.Worse)]);
+        Assert.Equal((null, 2, 2), (moved!.CompareWith, moved.Saved!.Rank, moved.ListCount));
+        Assert.Equal(["One", "Two"], (await ListAsync("ali")).Select(cup => cup.Place));
+        Assert.Equal(moved.Saved.Score, (await ListAsync("ali"))[1].Score);
+
+        // Leaving after the first of two questions keeps what was answered.
+        var last = await SaveFirstAsync("ali", third);
+        Assert.Equal((2, "Two"), (last.Saved!.Rank, last.CompareWith!.Place));
+        var half = await CompareAsync("ali", last.Saved.Id, [new(last.CompareWith.Id, ComparisonResult.Better)]);
+        Assert.Equal(("One", 1, 1), (half!.CompareWith!.Place, half.AcceptedComparisons, half.Saved!.Rank));
+        var done = await CompareAsync(
+            "ali",
+            last.Saved.Id,
+            [new(last.CompareWith.Id, ComparisonResult.Better), new(half.CompareWith.Id, ComparisonResult.Worse)]);
+        Assert.Equal((null, 2), (done!.CompareWith, done.Saved!.Rank));
+        Assert.Equal(["One", "Three", "Two"], (await ListAsync("ali")).Select(cup => cup.Place));
+
+        var cups = (await _app.MemberAsync("ali")).Cups;
+        Assert.Equal((3, 2), (cups.Count, cups[last.Saved.Id].Comparisons.Count));
+    }
+
+    [Fact]
+    public async Task Compare_ACupOfSomeoneElse_FindsNothing()
+    {
+        await AddPersonAsync("siti");
+        var saved = (await SaveFirstAsync("ali", await AddPlaceAsync("One"))).Saved!;
+        await SaveFirstAsync("siti", await AddPlaceAsync("Two"));
+
+        Assert.Null(await CompareAsync("siti", saved.Id, []));
+    }
+
+    [Fact]
     public void Drinks_KeepTheIdsThatPhonesRemember() =>
         Assert.Equal(Guid.Parse("d25ca391-5c49-1d55-3154-5b1c19f2e5b7"), _latte);
 
@@ -422,7 +463,6 @@ public sealed class CupServiceTest : IAsyncLifetime
         _clock.Now = Noon.AddMinutes(1);
         await LogAsync("ali", new LogCupCommand(null, null, null, Reaction.Fine, "My note", false, [], recipe));
         await LogAsync("siti", Cup(two) with { IsPrivate = true });
-        await LogAsync("siti", two, custom: "Something rude");
 
         var cups = await LatestAsync();
         Assert.Equal(["Slow Drip", "One"], cups.Select(cup => cup.Recipe ?? cup.Place));
@@ -435,6 +475,38 @@ public sealed class CupServiceTest : IAsyncLifetime
         });
         Assert.Empty(await LatestAsync());
     }
+
+    [Fact]
+    public async Task LatestCups_ShowADrinkThatIsNotOnOurList_AsItWasTyped()
+    {
+        var place = await AddPlaceAsync("One");
+        await LogAsync("ali", place, custom: "Mont Blanc");
+        _clock.Now = Noon.AddMinutes(1);
+        await LogAsync("ali", place, custom: "call 012-345 6789");
+
+        var cup = Assert.Single(await LatestAsync());
+        Assert.Equal(("Mont Blanc", null, "One"), (cup.Drink, cup.DrinkSlug, cup.Place));
+
+        await _app.UseAsync(async (IProfileRepository profiles) =>
+        {
+            (await profiles.FindBySubjectAsync("ali", default))!.IsLeftOut = true;
+            return await profiles.TrySaveAsync(default);
+        });
+        Assert.Empty(await LatestAsync());
+    }
+
+    [Theory]
+    [InlineData("Mont Blanc", true)]
+    [InlineData("Kopi Gu You (kaw)", true)]
+    [InlineData("St. Ali No.5, 1:15", true)]
+    [InlineData("Teh 3 Layer 2026", true)]
+    [InlineData("www.example", false)]
+    [InlineData("Latte at example.com", false)]
+    [InlineData("https://t", false)]
+    [InlineData("me@example", false)]
+    [InlineData("call 012-345 6789", false)]
+    public void TypedDrink_IsNotAWayToShareLinksOrNumbers(string name, bool canShow) =>
+        Assert.Equal(canShow, TypedDrink.CanShow(name));
 
     [Theory]
     [InlineData("Dirty Latte", null, "dirty-latte")]
@@ -860,6 +932,12 @@ public sealed class CupServiceTest : IAsyncLifetime
             };
         }
     });
+
+    private Task<LogCupResult> SaveFirstAsync(string person, Guid place) =>
+        UseAsync(cups => cups.LogAsync(person, Cup(place) with { SaveFirst = true }, default));
+
+    private Task<LogCupResult?> CompareAsync(string person, Guid cup, IReadOnlyList<ComparisonAnswer> answers) =>
+        UseAsync(cups => cups.CompareAsync(person, cup, answers, default));
 
     private Task<IReadOnlyList<CupDto>> ListAsync(string person) => UseAsync(cups => cups.GetListAsync(person, default));
 

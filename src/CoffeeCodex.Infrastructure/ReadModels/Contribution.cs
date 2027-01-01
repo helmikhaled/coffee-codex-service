@@ -1,3 +1,4 @@
+using CoffeeCodex.Application.Cups;
 using CoffeeCodex.Domain.Cups;
 using CoffeeCodex.Domain.Places;
 using CoffeeCodex.Domain.Profiles;
@@ -18,7 +19,7 @@ internal sealed record Contribution(
     /// <summary>One person cannot fill the list of latest cups.</summary>
     private const int LatestCups = 3;
 
-    /// <summary>What anyone may see, newest first. A drink that someone typed is left out, as nobody has checked it.</summary>
+    /// <summary>What anyone may see, newest first. A drink may be one that the person typed.</summary>
     public IReadOnlyList<LatestCup> Latest { get; init; } = [];
 
     /// <summary>When the person last had each drink at each place, for cups that anyone may see.</summary>
@@ -64,10 +65,10 @@ internal sealed record Contribution(
             RecipeScores = member.GetRanked()
                 .Where(cup => cup.RecipeId is not null)
                 .ToDictionary(cup => cup.RecipeId!.Value, cup => cup.PersonalScore!.Value),
-            Latest = visible.Where(cup => (cup.DrinkId ?? cup.RecipeId) is not null)
+            Latest = visible.Where(cup => cup.CustomDrink is null || (!member.Profile.IsLeftOut && TypedDrink.CanShow(cup.CustomDrink)))
                 .OrderByDescending(cup => cup.CreatedAt)
                 .Take(LatestCups)
-                .Select(cup => new LatestCup(cup.PlaceId, cup.DrinkId, cup.RecipeId, cup.Reaction, cup.CreatedAt))
+                .Select(cup => new LatestCup(cup.PlaceId, cup.DrinkId, cup.RecipeId, cup.Reaction, cup.CreatedAt) { CustomDrink = cup.CustomDrink })
                 .ToList(),
             Had = visible.Where(cup => cup.PlaceId is not null && cup.DrinkId is not null)
                 .GroupBy(cup => (PlaceId: cup.PlaceId!.Value, DrinkId: cup.DrinkId!.Value), cup => cup.CreatedAt)
@@ -93,7 +94,11 @@ internal sealed record DrinkScore(Guid DrinkId, decimal Score);
 
 internal sealed record DrinkHad(Guid PlaceId, Guid DrinkId, DateTime At);
 
-internal sealed record LatestCup(Guid? PlaceId, Guid? DrinkId, Guid? RecipeId, Reaction Reaction, DateTime LoggedAt);
+internal sealed record LatestCup(Guid? PlaceId, Guid? DrinkId, Guid? RecipeId, Reaction Reaction, DateTime LoggedAt)
+{
+    /// <summary>As the person typed it, when the drink is not on our list.</summary>
+    public string? CustomDrink { get; init; }
+}
 
 /// <summary>What everyone's cups add, in memory.</summary>
 internal sealed class Contributions(TableStorage storage)

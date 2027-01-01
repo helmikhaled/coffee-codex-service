@@ -58,6 +58,7 @@ Built means that the code and its tests are in this repository.
 | [025 Spaces in street names](specs/025-street-name-spaces/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
 | [026 Addresses as Google writes them](specs/026-address-spelling/prd.md) | Built | [StreetFinder](../src/CoffeeCodex.Infrastructure/Places/StreetFinder.cs) | [StreetFinderTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/StreetFinderTest.cs) |
 | [027 Overview for moderators](specs/027-admin-overview/prd.md) | Built | [Overview](../src/CoffeeCodex.Infrastructure/Moderation/Overview.cs), [PlaceModeration](../src/CoffeeCodex.Infrastructure/Moderation/PlaceModeration.cs) | [OverviewTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/OverviewTest.cs), [PlaceModerationTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/PlaceModerationTest.cs) |
+| [028 Save first, compare later](specs/028-save-first/prd.md) | Built | [CupService](../src/CoffeeCodex.Infrastructure/Cups/CupService.cs), [TypedDrink](../src/CoffeeCodex.Application/Cups/TypedDrink.cs) | [CupServiceTest](../tests/CoffeeCodex.RecipeListing.Tests/Infrastructure/CupServiceTest.cs) |
 
 ## Where SPEC.md and the code differ
 
