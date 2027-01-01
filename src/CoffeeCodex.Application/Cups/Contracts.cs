@@ -6,6 +6,9 @@ namespace CoffeeCodex.Application.Cups;
 
 /// <summary>A cup at a place, with a drink, or a home brew of a recipe.</summary>
 /// <param name="Comparisons">The answers so far, in the order they were asked.</param>
+/// <param name="SaveFirst">
+/// Saves the cup at once, and asks afterwards. Apps from before 1.4.0 do not send it, and keep the cup until every question is answered.
+/// </param>
 public sealed record LogCupCommand(
     Guid? PlaceId,
     Guid? DrinkId,
@@ -16,7 +19,11 @@ public sealed record LogCupCommand(
     IReadOnlyList<ComparisonAnswer>? Comparisons,
     Guid? RecipeId = null,
     IReadOnlyList<AddOn>? AddOns = null,
-    IReadOnlyList<QuickNote>? QuickNotes = null);
+    IReadOnlyList<QuickNote>? QuickNotes = null,
+    bool SaveFirst = false);
+
+/// <param name="Comparisons">Every answer so far, in the order they were asked.</param>
+public sealed record CompareCupCommand(IReadOnlyList<ComparisonAnswer>? Comparisons);
 
 /// <param name="Drink">For a home brew, the recipe's title. It has no place, area or drink category.</param>
 public sealed record CupDto(
@@ -38,7 +45,8 @@ public sealed record CupDto(
     IReadOnlyList<AddOn> AddOns,
     IReadOnlyList<QuickNote> QuickNotes);
 
-/// <summary>Either the next question or the saved cup, never both.</summary>
+/// <summary>The saved cup, and the next question if one more answer makes its score more exact.</summary>
+/// <param name="Saved">Null only for an app that does not save first, while there is a question.</param>
 /// <param name="AcceptedComparisons">How many answers to keep before adding the next one.</param>
 /// <param name="ListCount">How many cups are on the person's list.</param>
 public sealed record LogCupResult(CupDto? CompareWith, int AcceptedComparisons, CupDto? Saved, int ListCount);
@@ -93,8 +101,14 @@ public interface ICupService
     /// <summary>Best first.</summary>
     Task<IReadOnlyList<CupDto>> GetListAsync(string subject, CancellationToken cancellationToken);
 
-    /// <summary>Asks for a comparison, or saves the cup when its place on the list is known.</summary>
     Task<LogCupResult> LogAsync(string subject, LogCupCommand command, CancellationToken cancellationToken);
+
+    /// <summary>Moves a cup to where the answers put it. Returns null when it is not on this person's list.</summary>
+    Task<LogCupResult?> CompareAsync(
+        string subject,
+        Guid cupId,
+        IReadOnlyList<ComparisonAnswer> answers,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Adds cups from before the person signed in. They keep their order, and mix with the cups already on the list by score.

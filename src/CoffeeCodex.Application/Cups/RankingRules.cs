@@ -4,10 +4,10 @@ namespace CoffeeCodex.Application.Cups;
 
 public sealed record ComparisonAnswer(Guid OtherId, ComparisonResult Result);
 
-/// <param name="Position">Where the new cup goes in its band, once known.</param>
-/// <param name="CompareWith">The cup to ask about next, when the position is not known yet.</param>
+/// <param name="Position">Where the cup goes in its band, as far as the answers tell.</param>
+/// <param name="CompareWith">The cup to ask about next, which makes the position more exact. Null once it is known.</param>
 /// <param name="Accepted">How many of the answers still fit the list.</param>
-public sealed record PlacingStep(int? Position, Guid? CompareWith, int Accepted);
+public sealed record PlacingStep(int Position, Guid? CompareWith, int Accepted);
 
 /// <summary>How a cup gets its place on someone's list, and its score.</summary>
 public static class RankingRules
@@ -27,7 +27,7 @@ public static class RankingRules
             var middle = (low + high) / 2;
             if (accepted >= answers.Count || answers[accepted].OtherId != band[middle])
             {
-                return new PlacingStep(null, band[middle], accepted);
+                return new PlacingStep(middle, band[middle], accepted);
             }
 
             switch (answers[accepted++].Result)

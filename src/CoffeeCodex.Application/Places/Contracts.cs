@@ -82,6 +82,7 @@ public sealed record DrinkPlacesDto(
 public sealed record LocalText(string En, string Ms);
 
 /// <summary>A cup someone logged, at a place or at home. It never says who.</summary>
+/// <param name="DrinkSlug">Null for a home brew, and for a drink that is not on our list and is shown as it was typed.</param>
 public sealed record LatestCupDto(
     string? Drink,
     string? DrinkSlug,

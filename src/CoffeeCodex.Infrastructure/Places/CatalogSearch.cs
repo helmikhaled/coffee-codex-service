@@ -169,11 +169,11 @@ internal sealed class CatalogSearch(Catalogue catalogue, Contributions contribut
                 Recipe: recipes.GetValueOrDefault(cup.RecipeId ?? Guid.Empty)?.Value,
                 Drink: StartingLists.AllDrinks.FirstOrDefault(drink => drink.Id == cup.DrinkId)))
             .Where(found => found.Cup.RecipeId is null
-                ? found.Drink is not null && found.Place?.Status == PlaceStatus.Active
+                ? (found.Drink?.Name ?? found.Cup.CustomDrink) is not null && found.Place?.Status == PlaceStatus.Active
                 : found.Recipe?.Status == RecipeStatus.Live)
             .Take(LatestLimit)
             .Select(found => new LatestCupDto(
-                found.Drink?.Name,
+                found.Drink?.Name ?? found.Cup.CustomDrink,
                 found.Drink?.Slug,
                 found.Place?.Id,
                 found.Place?.Name,

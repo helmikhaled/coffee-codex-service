@@ -46,7 +46,7 @@ public sealed class RankingRulesTest
 
         var step = RankingRules.Place(band, [new(band[1], ComparisonResult.Worse), new(Guid.NewGuid(), ComparisonResult.Better)]);
 
-        Assert.Equal(new PlacingStep(null, band[2], 1), step);
+        Assert.Equal(new PlacingStep(2, band[2], 1), step);
     }
 
     [Theory]

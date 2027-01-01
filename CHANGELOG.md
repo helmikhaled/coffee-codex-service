@@ -2,6 +2,16 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0
+
+### Added
+
+- A cup can be saved before its comparisons, which move it afterwards
+
+### Changed
+
+- The latest cups include drinks that are not on our list, as they were typed
+
 ## 1.1.1
 
 ### Fixed

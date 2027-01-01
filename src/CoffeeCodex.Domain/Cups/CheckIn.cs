@@ -46,7 +46,7 @@ public sealed class CheckIn
     public Guid? PhotoId { get; set; }
 
     /// <summary>The answers that gave the cup its first place on the list.</summary>
-    public IReadOnlyList<Comparison> Comparisons { get; init; } = [];
+    public IReadOnlyList<Comparison> Comparisons { get; set; } = [];
 
     /// <summary>Follows from the order of the list, so it is not stored.</summary>
     [JsonIgnore]

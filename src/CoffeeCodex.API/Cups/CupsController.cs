@@ -41,6 +41,14 @@ public sealed class CupsController(
     public async Task<ImportCupsResult> Import([FromBody] ImportCupsCommand command, CancellationToken cancellationToken) =>
         await cups.ImportAsync(await member.EnsureProfileAsync(HttpContext, cancellationToken), command, cancellationToken);
 
+    /// <summary>Which cups were better, after the cup is saved. Answering is optional.</summary>
+    [HttpPut("cups/{id:guid}/comparisons")]
+    public async Task<ActionResult<LogCupResult>> Compare(
+        Guid id,
+        [FromBody] CompareCupCommand command,
+        CancellationToken cancellationToken) =>
+        await cups.CompareAsync(User.GetSubject()!, id, command.Comparisons ?? [], cancellationToken) is { } result ? result : NotFound();
+
     [HttpPut("cups/{id:guid}/price")]
     public async Task<IActionResult> SetPrice(
         Guid id,
